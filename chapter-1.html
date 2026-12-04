@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第1章 程序由谁执行 · MyCSAPP</title>
+  <meta name="description" content="MyCSAPP 第1章 程序由谁执行。">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("mycsapp-theme");
+      var theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"> <!-- taste-skill-ignore: 代码字体 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@free-fonts/zhuque-fangsong@1.0.0/zhuque-fangsong.min.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="assets/site.css?v=20261205-1">
+  <link rel="stylesheet" href="assets/chapter.css?v=20261205-1">
+  <link rel="stylesheet" href="assets/book.css?v=20261205-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+  <div class="reading">
+    <aside class="sidebar" data-sidebar>
+      <a class="sidebar__book" href="index.html">
+        <span class="sidebar__name">MyCSAPP</span>
+      </a>
+
+      <button class="sidebar__toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc">
+        目录 <span aria-hidden="true">▾</span>
+      </button>
+
+      <div class="sidebar__drawer" data-drawer>
+        <nav class="sidebar__nav" id="toc" aria-label="全书目录">
+          <ul class="toc">
+            <li><a class="toc__link" href="preface.html">前言</a></li>
+            <li><a class="toc__link" href="chapter-0.html">第0章 在开始之前</a></li>
+            <li><a class="toc__link is-active" href="chapter-1.html">第1章 程序由谁执行</a>
+              <ul class="toc__sub">
+                <li><a class="toc__link" href="chapter-1.html#sec-1">0x00 计算与控制</a></li>
+                <li><a class="toc__link" href="chapter-1.html#sec-2">0x01 存储和缓存</a></li>
+                <li><a class="toc__link" href="chapter-1.html#sec-3">0x02  处理器架构</a></li>
+                <li><a class="toc__link" href="chapter-1.html#sec-4">0x03 并行的实现</a></li>
+              </ul></li>
+            <li><a class="toc__link" href="chapter-2.html">第2章 程序是怎么被运行的</a></li>
+            <li><a class="toc__link" href="chapter-3.html">第3章 程序是怎么排布的</a></li>
+            <li><a class="toc__link" href="chapter-4.html">第4章 程序是怎么连接的</a></li>
+            <li><a class="toc__link" href="chapter-5.html">第5章 安全的思考</a></li>
+            <li><a class="toc__link" href="appendix-a.html">附录 A：最后的最后</a></li>
+            <li><a class="toc__link" href="appendix-b.html">附录 B：CS 自学指北</a></li>
+            <li><a class="toc__link" href="appendix-c.html">附录 C：名词清单</a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__foot">
+          <div class="sidebar__foot-row">
+            <a href="https://github.com/JFAFO/MyCsapp" target="_blank" rel="noreferrer">GitHub</a>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换明暗主题">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.2"></circle>
+                <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <article class="prose">
+        <h1>第1章 程序由谁执行</h1>
+
+<p>这一章要介绍的是底层硬件的结构。实话讲，我对此并不十分熟悉，因为并没有接触过类似电路这样最底层的课程。但是计算机最重要的就是抽象嘛，很多东西并不需要弄清每一个细节。而且，现在软硬件的优化已经深入到了每个角落，因而很难出现只是因为不了解硬件的某个细节导致操作成本陡然增加的情形。所以，不求甚解就好。</p>
+<h2 id="sec-1">0x00 计算与控制</h2>
+<p>在简单介绍编程语言的过程中，可以看出来，计算机要解决的核心操作就是这两个：</p>
+<ul>
+<li>计算，也就是每一步操作的执行</li>
+<li>控制，代表了下一步该执行哪个操作，也就是函数和控制流实现的核心。</li>
+</ul>
+<p>先来说计算，计算本质上就是一个映射。比如说二进制，在忽略高位的情况下，输入两个做加法，输出一个，一共就有四种情况，就像上一章展示的。数学上可以写作：</p>
+<div class="math-display">$$\begin{gathered}
+S = \{0,1\}\\
+S^2\to S
+\end{gathered}$$</div>
+<blockquote>
+<p>空间 $S$ 是由数字0和1组成的空间，空间 $S^2$ 中的每个元素有两个数字，每个数字都来自空间 $S$</p>
+</blockquote>
+<p>十进制的情况也是相似的，但这个时候，空间 $S$ 就有0到9十种可能性。这种情况下的规则就很难完全枚举了。这也就体现出了二进制的另外一个优势，它的映射相对简单，并且人们找到了一个公式化表达其映射规则的方法，称为 <strong>布尔代数（Boolean algebra）</strong> 。</p>
+<blockquote>
+<p><strong>布尔代数</strong> 有如下的三个最基础的操作：</p>
+<ul>
+<li>
+<p><strong>与（and）</strong> ：输入两个，输出一个，两个二进制中只要有一个是0，输出就是0。反之，输出为1，也就是只有两个输入都为1的时候，输出才为1。</p>
+</li>
+<li>
+<p><strong>或（or）</strong> ：输入两个，输出一个，两个二进制中只要有一个是1，输出就是1。反之，输出为0，也就是只有两个输入都为0的时候，输出才为0</p>
+</li>
+<li>
+<p><strong>非（not）</strong> ：输入一个，输出一个，输入与输出正好相反，也就是</p>
+<ul>
+<li>$0\to 1$</li>
+<li>$1 \to 0$</li>
+</ul>
+<blockquote>
+<p>以上三个操作去掉任何一个，都可以用其他的两个组合得到这个缺失的。</p>
+</blockquote>
+</li>
+</ul>
+<p>一般来说，还有一个常用的操作称为 <strong>异或（Exclusive-OR，简称xor）</strong> ，两个输入，一个输出，输入相同的时候输出为0，输入不同的时候输出为1。</p>
+<p>很多情况下，布尔代数会被表示为逻辑的形式，也就是用1代表真，0代表假。这样每个运算其实符合了其语言上的含义。</p>
+<ul>
+<li>比如 “A或B” 是对的代表 A 和 B 有一个是对的，两个同时正确也行。</li>
+</ul>
+</blockquote>
+<p>由这些操作进行组合，即可表示全部的二进制下的，任意位数的映射。这种运算通常称为“门”，比如“与门”，并且还会以图像的形式表现，比如：</p>
+<img class="diagram-light" src="chapter1/chapter1-1-light.svg" alt="img">
+<img class="diagram-dark" src="chapter1/chapter1-1-dark.svg" alt="">
+<blockquote>
+<p>这里有：</p>
+<img class="diagram-light" src="chapter1/chapter1-2-light.svg" alt="逻辑门- 抖音百科">
+<img class="diagram-dark" src="chapter1/chapter1-2-dark.svg" alt="">
+</blockquote>
+<p>再回到计算的场景下，那种不考虑进位的加法实际上就是异或运算。那么更近一步，如果考虑向上进位，但不考虑来自下方的进位，这种电路称为 <strong>半加器（half adder）</strong> ：</p>
+<img class="diagram-light" src="chapter1/chapter1-3-light.svg" alt="半加器电路图（由一个异或门和一个与门组成）, AI generated">
+<img class="diagram-dark" src="chapter1/chapter1-3-dark.svg" alt="">
+<blockquote>
+<p>这里上面的门就是异或</p>
+</blockquote>
+<p>若是考虑来自下方的进位，这样的电路称为 <strong>全加器（full adder）</strong> ：</p>
+<img class="diagram-light" src="chapter1/chapter1-4-light.svg" alt="1bitfulladd [小脚丫STEP开源社区]">
+<img class="diagram-dark" src="chapter1/chapter1-4-dark.svg" alt="">
+<p>只需要把它依次相连，就能实现任意位数的加法了。</p>
+<p>了解完加法，我们似乎得为其他三种基础运算再设计独立的电路，但是计算机的哲学不会允许这样的事情发生。就像函数实现了代码复用一样，这里为其他三种运算也设计了各自的方式，使其能够复用全加器的结构：</p>
+<ul>
+<li>对于减法来说，人们设计了一种新的编码方式来表示二进制的数字，称为 <strong>补码（two's complement）</strong> 。在这种编码下，可以通过轻易的形式变换把减法变成与之等价的加法。</li>
+<li>对于乘法来说，要做的只是叠加加法器的层数，就像列竖式一样。因为每位的乘法只有两种可能，保持原值或者完全不取。</li>
+<li>对于除法来说，计算机模拟了手算的过程，用加减法的交替实现了除法。</li>
+</ul>
+<p>这里的内容展开的话完全够《计算机组成原理》一整个单元的内容，就不再赘述。还有没说到的是小数，在计算机中，小数被拆成2的指数和一个常数的形式，进而就只用按照数学规则进行多次的整数四则运算即可。</p>
+<p>说完计算的部分，控制就很简单了。最直接的情形，对一个与门，维持一个输入为0，那此时无论另一个输入是什么，输出都是0。若维持的值变成1，则输出会完全与另一个输入的值相同。这种情形就可以将这个维持的信号视为控制信号，为0的时候会阻断信号传播，为1的时候会让另一路的顺利信号传输。而稍微复杂的情形如下：</p>
+<img class="diagram-light" src="chapter1/chapter1-5-light.svg" alt="截屏2026-10-19 17.11.17">
+<img class="diagram-dark" src="chapter1/chapter1-5-dark.svg" alt="">
+<ul>
+<li>当控制端 $S_0 = 0$ 时，经过非门（NOT）变成1，它会“打开”上方与门的通道，把数据 $I_0$ 放行到输出端 $Y$。</li>
+<li>当控制端 $S_0 = 1$ 时，它会“打开”下方与门的通道，把数据 $I_1$ 放行到输出端 $Y$ 。</li>
+</ul>
+<p>到这里，控制的含义好像与一开始说的不太一样。一开始的表述是指令级的，而这一部分讲的是硬件层的实现，指令级的控制会在后面 0x02 的部分详细介绍。</p>
+<h2 id="sec-2">0x01 存储和缓存</h2>
+<p>就像在讲述冯诺伊曼架构时提到的，计算机还需要能够保存信息，这样才能实现更加复杂长期的功能。说真的，存储的发展主要是依赖于物理和工艺：最早没有合适存储介质的时候，只能靠维持一段水银柱中的波形进行存储。只有当底层元件的技术进步以后，才留给研究计算机的人一些发挥的空间。</p>
+<p>到目前为止，计算速度普遍都达到了一个相当快的程度，而实现存储的底层技术却很难完美的适配：速度快的价格高且不好扩展，速度慢的又会拖慢性能。因此，人们设计出了多级的存储以平衡可用性、成本、设计复杂度等需求：</p>
+<ul>
+<li>
+<p><strong>寄存器（register）：</strong>它是直接与计算电路相连的存储，也直接受控制电路的直接控制，数量最少（出于成本和电路设计难度的考量）</p>
+</li>
+<li>
+<p><strong>缓存（cache）：</strong>缓存这个翻译可能并不准确，因为这里是特指内存和寄存器之间的缓存。它的读写速度比内存快但比寄存器慢，用来弥补内存和寄存器之间的速度差异。cache 可以理解成内存的部分内容的映射，在收到数据请求后，会先在 cache 中查找内容是否存在（若存在，称为“缓存命中”），不存在的话才会去内存中找。cache 有一套复杂的算法来更新其中的内容以保证最大概率的命中。在实践上，还会有多级的 cache。</p>
+<blockquote>
+<p>虽然听上去很复杂而实际上也确实很复杂，但实际上这个机制对 CPU 或程序来说都是无感的。唯一要注意的可能就是程序中不要频繁地存储位置距离过大的内容，会导致命中率下降。</p>
+</blockquote>
+</li>
+<li>
+<p><strong>内存/主存（main memory）：</strong>是运行时主要的存储空间，寄存器主要是计算时存储中间值的，其他情况下都需要写回内存，而缓存可看作是内存的一部分，至少对外界（指 CPU 或者软件程序员）是这样的。</p>
+</li>
+<li>
+<p><strong>外存（secondary storage）：</strong>是属于 I/O 也就是输入输出设备的一部分，算是计算机的外部。但是它和计算机的关系又相对紧密，在讲操作系统的时候会提到，它是直接由软件完全控制的（比如，U 盘这样的就不是由计算机，而是由人来决定什么时候读取）。</p>
+<blockquote>
+<p>确定英文的时候问了一下 GPT 老师，GPT 告诉我还有一个相近的表达：external storage。原话如下</p>
+<blockquote>
+<p><em>注意：这里的 <code>external storage</code> 不完全等于中文教材里的“外存”，因为它通常更强调物理上的外接存储设备（如移动硬盘、U 盘）。</em></p>
+</blockquote>
+</blockquote>
+</li>
+</ul>
+<p>外存的核心作用就是在断电的时候保存数据，称为 <strong>非易失性存储（non-volatile memory）</strong> ，而前三者，也就是会因为断电而失去数据，称为 <strong>易失性存储（volatile memory）</strong> 。我对外存的技术路线只学过磁盘，了解它感觉没啥意义，所以就简单讲一下非易失性存储：</p>
+<ul>
+<li>
+<p>对寄存器来说，实际上就可以用之前讲过的逻辑门来实现一位的存储，示例如下：</p>
+<img class="diagram-light" src="chapter1/chapter1-6-light.svg" alt="JK触发器-CSDN博客">
+<img class="diagram-dark" src="chapter1/chapter1-6-dark.svg" alt="">
+<ul>
+<li>这里存储的内容是 Q 位置输出的</li>
+<li>电路经过特殊设计，只有中间的信号变化的那一刻，才会根据输入值改变 Q 值，也就是说在通电状态下，Q 的值基本是恒定的（除了可能发生的改写）也就是所谓存储的作用。</li>
+</ul>
+</li>
+<li>
+<p>对于 cache 来说，使用的元件称为 SRAM ，其中也是使用晶体管来构造存储</p>
+</li>
+<li>
+<p>对于内存，使用的元件称为 DRAM ，使用电容进行存储。</p>
+<blockquote>
+<p>对于 cache 和内存来说，它们还需要处理来自 CPU 的地址并返回对应的数据，还有针对 cache 的数据更新算法。所以它还包含了独立的控制的内容，这与寄存器直接在 CPU 中受它控制不同，也就产生了速度差异。</p>
+</blockquote>
+</li>
+</ul>
+<h2 id="sec-3">0x02  处理器架构</h2>
+<p>现在，我们已经了解实现各个功能的基本模块。下面，从原则上来讲，我们就可以来通过它们组成完成的处理器了。但是，请原谅我在这里进行本书中跨度最大的一次抽象，直接讲述处理器的主要组件（也就是“架构”一词的实际含义），毕竟具体的细节是由无数专家历经数代人的时间打磨而成，而且好像也没有完全开源的并且相对新的实现图纸。</p>
+<blockquote>
+<ul>
+<li>在之后的内容中，我们会发现“架构”这层抽象本身也是十分复杂的，因为它涉及到和操作系统交互以及并发等功能实现的种种细节。故而，架构设计本身就成为独立的一个方向。这里以 Arm 架构为例，它是由一家英国公司设计出来的，被授权给各大厂商并被广泛运用在移动和嵌入式设备上。就像盖房子，Arm 架构提供的是图纸，但各个芯片厂商（比如苹果，高通等）有自己的材料和施工工艺，也就是对这个架构设计的具体实现。因此，即使是相同架构的芯片，也可能会有比较大的性能差异。</li>
+<li>这里还是区分一下几个概念：处理器，CPU，芯片<ul>
+<li>处理器和 CPU 大多数场合是一样的概念，但前者包含了更广泛的种类。我们这里介绍的处理器架构，是一类能够执行通用指令的处理器架构，而 CPU 用的就是这种架构。</li>
+<li>但现在的 CPU ，加入了我们后面会提到的并行化方法，内部并不完全按照这里的架构呈现，可能会存在多个这样的结构。同时还有另一些集成，比如，现代 CPU 还会集成一部分 cache 。</li>
+<li>芯片则是更大的概念，经过封装的控制电路都能叫芯片。如果只讨论手机或电脑芯片，CPU 一般来说只是这种芯片的一部分，它还会集成其他架构的处理器在一起。</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+<p>这里，我们需要先了解一下在前两节中被忽略的一种基本功能及其实现：“时间控制”。在计算机运行的过程中，有些步骤存在先后的依赖关系，那如何通过电路中的信号来实现这一点呢？现代的计算机可以通过特定的元件（应该是某种材料在通电后产生的特殊性质）产生快速的周期性的高低电平变化的模型，而另一部分元件可以延后这个变化的频率或者成倍数的增加这个周期，形成如下效果：</p>
+<img class="diagram-light" src="chapter1/chapter1-7-light.svg" alt="Clock frequency divider">
+<img class="diagram-dark" src="chapter1/chapter1-7-dark.svg" alt="">
+<p>因此，可以让一些元件的控制端（类似 JK 触发器控制的实现）连在不同频率的信号下，这样就能实现时间上的区别。</p>
+<p>下面，就是一个处理器架构的主要模块：</p>
+<ul>
+<li>
+<p><strong>算术逻辑单元（Arithmetic Logic Unit，简称ALU）：</strong>这就是将之前说过的加法器、乘法器、除法器合并在一起的产物，形成了一层抽象，对外界只提供以下内容：</p>
+<ul>
+<li>
+<p>两个数据输入端，对应被运算的两个值。</p>
+</li>
+<li>
+<p>一个运算选择端，可以通过输入不同的编码选择要进行的运算。</p>
+</li>
+<li>
+<p>一个数据输出端，用来输出运算的结果。</p>
+</li>
+<li>
+<p>一组信号输出端，又称状态标记位，通常有以下几种：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>标志位</th>
+<th>英文</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ZF</td>
+<td>Zero Flag</td>
+<td>零标志，结果是否为0</td>
+</tr>
+<tr>
+<td>CF</td>
+<td>Carry Flag</td>
+<td>进位标志，是否产生进位或借位</td>
+</tr>
+<tr>
+<td>OF</td>
+<td>Overflow Flag</td>
+<td>溢出标志，有符号数运算是否溢出</td>
+</tr>
+<tr>
+<td>SF</td>
+<td>Sign Flag</td>
+<td>符号标志，结果最高位是否为1</td>
+</tr>
+<tr>
+<td>PF</td>
+<td>Parity Flag</td>
+<td>奇偶标志，结果低8位中1的个数是否为偶数</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<ul>
+<li>
+<p><strong>溢出（overflow）：</strong>这里是指得到的结果大于了编码能表示的上界或者结果小于了编码表示范围的下界，导致产生的编码对应的数值和实际结果的数值不相同。</p>
+<p>这个词也会出现在其他场合，基本上是指超过存储（或者表示）上限的东西（数据、信息等）仍被放入这个空间的情形，一般会带来不好的后果。</p>
+</li>
+<li>
+<p>这里也就解释了比大小并进行控制的原理：先做减法，然后读出 SF 位判断结果的正负并以此进行操作。</p>
+<blockquote>
+<p>用高位是否为1判断正负是源自于补码的原理，这里就不展开了。</p>
+</blockquote>
+</li>
+</ul>
+</blockquote>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>寄存器：</strong>处理器中有很多寄存器，我们这里首先要了解两类，它们也是和底层执行流程直接相关的。</p>
+<ul>
+<li>
+<p><strong>通用寄存器（General-Purpose Register，简称GPR）：</strong> 它负责存储所有“中间流程”产生的数据，以减少写会内存再读出的开销。我们后面会看到，这实际上是一个相当广泛的场景，但这里先举一个简单的例子：</p>
+<ul>
+<li>我们需要从内存三个不同的位置分别读出三个数：$a1、a2、a3$ ，并将 $"a1+a2\times a3"$ 写到内存中第四个位置。</li>
+<li>如果算完乘法就先写入，而后读出，再计算加法，这样开销显然是很大的。</li>
+<li>正确的方式是在第一批读入全部三个数，后两个送入 ALU ，第一个放到寄存器中。乘法结果放到另一个寄存器中，再从寄存器中读取两个值做最后的加法计算。</li>
+</ul>
+<blockquote>
+<p>note：</p>
+<ul>
+<li>一般来说，直接说寄存器就是指得是 CPU 中的这类。</li>
+<li>一般的架构，对每个寄存器的用途还会有更细致的规划，这点后面会提到。</li>
+</ul>
+</blockquote>
+</li>
+<li>
+<p><strong>程序计数器（Program Counter，简称PC）：</strong> 它本质上是一个寄存器，某种程度上，这里可以翻译为“程序指针”。因为它存储的数据永远都是一个地址，这也就对应了在讲述 C 语言时提到的指针的概念。</p>
+<blockquote>
+<p>这里实际上能看出来 C 语言中的一个变量就对应了某个存储空间：内存或者某个寄存器，而这里对应着 PC 的这个假想的变量，其内容就只会是地址编号。</p>
+<ul>
+<li>实际上，任何高级语言都不能将一个变量直接对应到 PC ，更不能直接操控它。</li>
+<li>以上的这种表述只适用于包括 C 在内的部分高级语言，对于诸如 Python 的解释语言，一个简单的变量背后可能是复杂的数据结构。</li>
+</ul>
+</blockquote>
+<p>这个寄存器十分重要，因为它存储了<em>下一条指令的地址</em>。这或许有点儿抽象，因为涉及到了处理器的工作原理，我们之后会说明。</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>控制器（Control Unit，简称CU）：</strong> 这是处理器中负责控制的部分，具体而言，它会按照 <strong>指令寄存器（Instruction Register，简称IR）</strong> 中的内容，控制处理器剩下的部分完成对应操作。</p>
+<blockquote>
+<p><strong>指令寄存器：</strong> 虽然是一个寄存器，但我愿意把它放到控制器中，它负责存储指令供控制器的其他组件读取。</p>
+</blockquote>
+<ul>
+<li>
+<p>这里的 “ 指令（instruction）” 实际上是一组特殊的编码，表示了这一步处理器应该有的操作，人们把每个编码起了一个名字，就得到了<strong>汇编语言（Assembly Language，简称ASM）</strong> 。</p>
+<blockquote>
+<p><strong>汇编语言：</strong> 由处理器架构设定的所有指令（也可称<strong>指令集（Instruction Set Architecture，简称ISA）</strong>）组成的，并用字母加以表示得到的计算机语言。</p>
+<ul>
+<li>指令本身是0和1组成的二进制串。</li>
+<li>汇编和处理器架构本身强相关，不同的架构有不同的汇编语言。</li>
+</ul>
+<blockquote>
+<p>指令集和汇编语言实际上并不完全的等价，汇编语言会在指令集的基础上提供一些简单的功能，比如宏（就是在文件编写时指定用一个字符串替代另一个，变成程序的时候会对字符串做直接的匹配替换），但我这里更多的用“汇编语言”是指代指令集本身。</p>
+</blockquote>
+</blockquote>
+</li>
+</ul>
+<p>控制器当然还有其他复杂的组件，但确实能力有限，无法详细展开了。不过，对于了解来说，已经足够了。</p>
+</li>
+</ul>
+<img class="diagram-light" src="chapter1/chapter1-8-light.svg" alt="image-20261028210554599">
+<img class="diagram-dark" src="chapter1/chapter1-8-dark.svg" alt="">
+<p>所以这些组件是如何完成一条指令的执行的呢？这里拿一个简单的汇编指令做演示：<code>add r1 r2</code> 。这是我魔改过的 x86 汇编，目前只需要知道它的作用是把寄存器 <code>r1</code> 中的值与寄存器 <code>r2</code> 中的值相加，并把结果保存回寄存器 <code>r1</code> 。</p>
+<ul>
+<li>
+<p>首先，处理器会从 PC 所存储的地址处取出这条指令放到 IR 中，然后将 PC 的值加上指令本身的长度并写回，就得到了下一条命令的地址。</p>
+<blockquote>
+<p>这就是 PC 的工作原理，有一些特殊的指令可以直接或间接的给 PC 直接赋值（比如涉及跳转的情形），但通常顺序执行指令的时候，都会遵从以上情形。</p>
+</blockquote>
+</li>
+<li>
+<p>然后，控制器的电路会很快地理解指令，并找到两个要操作的值，并将它们两个加载（这里的实例是值已经在寄存器中，但绝大多数时候，都需要从内存中读取）</p>
+</li>
+<li>
+<p>最后，进行计算，并将值写回。</p>
+</li>
+</ul>
+<p>我在这里把它展现成三个大的步骤，是为了突出“访问内存才是决定整体时间长短的因素”这一观点。这是因为前面提到过的 CPU 与内存之间的巨大速度差异，而这里每一步都涉及一次访问内存（取指令、取数据、写数据），这里事例虽然都在寄存器中，但大多数情况下都会涉及访存。这个划分实际上是不对的，书上的划分一般是：</p>
+<ul>
+<li>取指周期：对应了刚才的第一步。</li>
+<li>间址周期：这是一种特殊情况，与汇编的特性有关。简单来说就是指令提供的不是数值的地址，而是存储数值地址的位置的地址，所以需要先拿到数值真实的地址。</li>
+<li>执行周期：对应了刚才的第二第三步。</li>
+<li>中断周期：这个后面会说。</li>
+</ul>
+<p>这里差不多就是处理器执行指令最核心的部分，很简略，但是也算是足以略知一二，不求甚解了。</p>
+<h2 id="sec-4">0x03 并行的实现</h2>
+<p>在刚才描绘的场景中，处理器好像只会沿着一串指令一直执行下去，但在实际的场景中，电脑却可以一边放音乐一边放视频。这种同一时间同时处理多个任务的能力在计算机中有两个相似的概念，<strong>并发（concurrency）</strong> 和 <strong>并行（parallelism）</strong> 。</p>
+<blockquote>
+<p><strong>并发：</strong> 在一个时间段内，多个任务都被完成了。看上去，这好像并不符合上面的描述（即 <em>同一时间同时处理多个任务</em> ），关于这一点，在讲操作系统会有直观展现。</p>
+<p><strong>并行：</strong>是指两个或两个以上的任务同一时刻真正的在被同时处理的情形。</p>
+</blockquote>
+<p>这两个概念，或者称为目标，是计算器要实现的核心功能之一。因此，在各个层级上，都有相应的努力。在处理器中，一个最简单的想法就是把上一节中提到的模块多复制几份，这样就能同时执行对应数量的程序了。这自然被现在的处理器采用了，芯片上会标注 “ CPU 几核+几核”，这里的“核”也就是“核心”，就是一个能完整取指执行的基本单位。但是，计算机经常面对的是极为相似的场景，比如把表格中的每个值加一或者把所有用户的使用时长数据置为0。这样的场景下，简单的结构复制带来的提升效果有限而成本有很高，我们更希望这个处理器能同时读入这些数据并对它们做同样的操作。</p>
+<p>如果带着这种想法从原始的架构出发，一个直观的想法就是增加 ALU 的数量并重新设计控制器与数据传输的部分。这种架构称为 <strong>单指令多数据（Single Instruction Multiple Data，简称SIMD）</strong> 。</p>
+<img class="diagram-light" src="chapter1/chapter1-9-light.svg" alt="image-20260726151411971">
+<img class="diagram-dark" src="chapter1/chapter1-9-dark.svg" alt="">
+<p>进一步推进这种想法，人们便设计出了 <strong>图形处理器（Graphics Processing Unit，简称GPU）</strong> 。它最早是为了加速图形而产生的，但现在被更广泛的用在 AI 和科学计算等领域。这里就不详细介绍结构了，节选一段我根据大模型回答和斯坦福 CS149 课程记录的笔记吧：</p>
+<blockquote>
+<p>一个 GPU 显卡中包含若干个 SM（Streaming Multiprocessor，流多处理器）</p>
+<ul>
+<li>
+<p>一个 SM 有独立的指令译码器、寄存器、缓存和内存，以及受这个译码器控制的成百上千的 ALU</p>
+<ul>
+<li>
+<p>在实际调度的过程中，一个 SM 中会有若干个 Warp Scheduler（束调度器），用来调度实际的工作任务（也就是 ISPC 中提到的程序实例）</p>
+<blockquote>
+<p>束调度器其实是有一个独立的 decoder，对应 warp 个 ALU 和寄存器，称为一个 sub core</p>
+</blockquote>
+</li>
+<li>
+<p>它调度的单位称为 warp ，一个 warp 是 32 个任务，也就是对应 32 个 ALU（是 NVIDIA 的标准）</p>
+</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+<p>其实还有一条更为艰难也不容易实现的并行道路，处理器执行的指令序列不一定有前后依赖关系，因此我们可以试图在一个指令没有完全结束的时候就开始处理下一条指令：比如上一条指令取指完成后，下一条指令就直接进行取指。这样就能实现类似工厂流水线式的效果，称为 <strong>超标量处理器（superscalar processor）</strong> 。为此，处理器至少需要增加用于缓存的寄存器，同时要解决一系列矛盾与冲突。</p>
+<img class="diagram-light" src="chapter1/chapter1-10-light.svg" alt="基于proteus的一个流水线CPU_文章_普客圈">
+<img class="diagram-dark" src="chapter1/chapter1-10-dark.svg" alt="">
+<p>从以上可看出，计算机在某些地方的设计惊人的简单并符合直觉：想运行的快一点，就增加几个单元进行处理。但是，直接的设计又需要大量复杂的工作来将它真正落地，比如需要设计全新的指令。这样有些矛盾的现象在整个计算机中会经常出现。</p>
+      </article>
+
+      <nav class="pager" aria-label="章节导航">
+        <a class="pager__link" href="chapter-0.html"><span class="pager__label">上一页</span><span class="pager__title">← 第0章 在开始之前</span></a>
+        <a class="pager__link pager__link--next" href="chapter-2.html"><span class="pager__label">下一页</span><span class="pager__title">第2章 程序是怎么被运行的 →</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="assets/site.js?v=20261205-1" defer></script>
+</body>
+</html>

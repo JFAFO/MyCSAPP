@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1150" width="1200" height="1150" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arrow-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1c1b19"/>
+    </marker>
+  </defs>
+
+  <!-- 右：主流程 -->
+  <rect x="700" y="50" width="120" height="50" rx="25" fill="#d9e4ee" stroke="#1c1b19" stroke-width="3.5"/>
+  <text x="760" y="82" text-anchor="middle" font-size="20" fill="#1c1b19">开始</text>
+
+  <path d="M 760 135 L 880 180 L 760 225 L 640 180 Z" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3.5"/>
+  <text x="760" y="185" text-anchor="middle" font-size="18" fill="#1c1b19">页号 &gt; 页表长度？</text>
+
+  <rect x="960" y="155" width="140" height="50" rx="10" fill="#e8e3d7" stroke="#1c1b19" stroke-width="3.5"/>
+  <text x="1030" y="187" text-anchor="middle" font-size="20" fill="#1c1b19">越界中断</text>
+
+  <rect x="660" y="260" width="200" height="50" rx="10" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3.5"/>
+  <text x="760" y="292" text-anchor="middle" font-size="20" fill="#1c1b19">CPU 检索快表</text>
+
+  <path d="M 760 355 L 890 400 L 760 445 L 630 400 Z" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3.5"/>
+  <text x="760" y="405" text-anchor="middle" font-size="18" fill="#1c1b19">页表项在快表中？</text>
+
+  <rect x="660" y="490" width="200" height="50" rx="10" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3.5"/>
+  <text x="760" y="522" text-anchor="middle" font-size="20" fill="#1c1b19">访问页表</text>
+
+  <path d="M 760 595 L 880 640 L 760 685 L 640 640 Z" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3.5"/>
+  <text x="760" y="645" text-anchor="middle" font-size="18" fill="#1c1b19">页在内存？</text>
+
+  <rect x="660" y="730" width="200" height="50" rx="10" fill="#d9e4ee" stroke="#1c1b19" stroke-width="3.5"/>
+  <text x="760" y="762" text-anchor="middle" font-size="20" fill="#1c1b19">修改快表</text>
+
+  <rect x="660" y="830" width="200" height="50" rx="10" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3.5"/>
+  <text x="760" y="862" text-anchor="middle" font-size="20" fill="#1c1b19">修改访问位和修改位</text>
+
+  <rect x="660" y="930" width="200" height="50" rx="10" fill="#e8e3d7" stroke="#1c1b19" stroke-width="3.5"/>
+  <text x="760" y="962" text-anchor="middle" font-size="20" fill="#1c1b19">形成物理地址</text>
+
+  <rect x="680" y="1030" width="160" height="50" rx="25" fill="#d9e4ee" stroke="#1c1b19" stroke-width="3.5"/>
+  <text x="760" y="1062" text-anchor="middle" font-size="20" fill="#1c1b19">地址变换结束</text>
+
+  <!-- 进入缺页中断：放在上部，与「保留 CPU 现场」同高 -->
+  <rect x="410" y="150" width="200" height="60" rx="10" fill="#d9e4ee" stroke="#1c1b19" stroke-width="3.5"/>
+  <text x="510" y="176" text-anchor="middle" font-size="18" fill="#1c1b19">产生缺页中断</text>
+  <text x="510" y="198" text-anchor="middle" font-size="18" fill="#1c1b19">请求调页</text>
+
+  <!-- 左：缺页中断处理 -->
+  <text x="240" y="120" text-anchor="middle" font-size="20" fill="#6b6860">缺页中断处理</text>
+
+  <rect x="100" y="160" width="280" height="45" rx="10" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3"/>
+  <text x="240" y="188" text-anchor="middle" font-size="18" fill="#1c1b19">保留 CPU 现场</text>
+  <rect x="100" y="235" width="280" height="45" rx="10" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3"/>
+  <text x="240" y="263" text-anchor="middle" font-size="18" fill="#1c1b19">从外存找到缺页</text>
+
+  <path d="M 240 310 L 330 350 L 240 390 L 150 350 Z" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3"/>
+  <text x="240" y="356" text-anchor="middle" font-size="18" fill="#1c1b19">内存满？</text>
+
+  <rect x="100" y="420" width="280" height="45" rx="10" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3"/>
+  <text x="240" y="448" text-anchor="middle" font-size="18" fill="#1c1b19">选择一页换出</text>
+
+  <path d="M 240 495 L 330 535 L 240 575 L 150 535 Z" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3"/>
+  <text x="240" y="541" text-anchor="middle" font-size="18" fill="#1c1b19">该页被修改？</text>
+
+  <rect x="100" y="600" width="280" height="45" rx="10" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3"/>
+  <text x="240" y="628" text-anchor="middle" font-size="18" fill="#1c1b19">将该页写回外存</text>
+
+  <rect x="100" y="675" width="280" height="45" rx="10" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3"/>
+  <text x="240" y="703" text-anchor="middle" font-size="18" fill="#1c1b19">OS 命令 CPU 从外存读缺页</text>
+
+  <rect x="100" y="750" width="280" height="45" rx="10" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3"/>
+  <text x="240" y="778" text-anchor="middle" font-size="18" fill="#1c1b19">启动 I/O 硬件</text>
+
+  <rect x="100" y="825" width="280" height="45" rx="10" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3"/>
+  <text x="240" y="853" text-anchor="middle" font-size="18" fill="#1c1b19">将一页从外存换入内存</text>
+
+  <rect x="100" y="900" width="280" height="45" rx="10" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3"/>
+  <text x="240" y="928" text-anchor="middle" font-size="18" fill="#1c1b19">修改页表</text>
+
+  <!-- 连线 -->
+  <g stroke="#1c1b19" stroke-width="3" fill="none" stroke-linejoin="round">
+    <line x1="760" y1="100" x2="760" y2="135" marker-end="url(#arrow-s)"/>
+    <line x1="880" y1="180" x2="960" y2="180" marker-end="url(#arrow-s)"/>
+    <line x1="760" y1="225" x2="760" y2="260" marker-end="url(#arrow-s)"/>
+    <line x1="760" y1="310" x2="760" y2="355" marker-end="url(#arrow-s)"/>
+    <path d="M 890 400 H 1000 V 755 H 860" marker-end="url(#arrow-s)"/>
+    <line x1="760" y1="445" x2="760" y2="490" marker-end="url(#arrow-s)"/>
+    <line x1="760" y1="540" x2="760" y2="595" marker-end="url(#arrow-s)"/>
+    <line x1="760" y1="685" x2="760" y2="730" marker-end="url(#arrow-s)"/>
+    <line x1="760" y1="780" x2="760" y2="830" marker-end="url(#arrow-s)"/>
+    <line x1="760" y1="880" x2="760" y2="930" marker-end="url(#arrow-s)"/>
+    <line x1="760" y1="980" x2="760" y2="1030" marker-end="url(#arrow-s)"/>
+
+    <line x1="240" y1="205" x2="240" y2="235" marker-end="url(#arrow-s)"/>
+    <line x1="240" y1="280" x2="240" y2="310" marker-end="url(#arrow-s)"/>
+    <line x1="240" y1="390" x2="240" y2="420" marker-end="url(#arrow-s)"/>
+    <line x1="240" y1="465" x2="240" y2="495" marker-end="url(#arrow-s)"/>
+    <line x1="240" y1="575" x2="240" y2="600" marker-end="url(#arrow-s)"/>
+    <line x1="240" y1="645" x2="240" y2="675" marker-end="url(#arrow-s)"/>
+    <line x1="240" y1="720" x2="240" y2="750" marker-end="url(#arrow-s)"/>
+    <line x1="240" y1="795" x2="240" y2="825" marker-end="url(#arrow-s)"/>
+    <line x1="240" y1="870" x2="240" y2="900" marker-end="url(#arrow-s)"/>
+
+    <path d="M 330 350 H 400 V 697 H 380" marker-end="url(#arrow-s)"/>
+    <line x1="330" y1="535" x2="400" y2="535"/>
+    <circle cx="400" cy="535" r="5" fill="#1c1b19"/>
+
+    <!-- 页不在内存 → 进入缺页中断 → 保留 CPU 现场 -->
+    <path d="M 640 640 H 560 V 210" marker-end="url(#arrow-s)"/>
+    <line x1="410" y1="180" x2="380" y2="180" marker-end="url(#arrow-s)"/>
+
+    <!-- 修改页表后回到主流程，重新检索快表 -->
+    <path d="M 240 945 V 1100 H 1130 V 240 H 760"/>
+    <circle cx="760" cy="240" r="5" fill="#1c1b19"/>
+  </g>
+
+  <g font-size="16" fill="#6b6860">
+    <text x="900" y="170" text-anchor="middle">是</text>
+    <text x="735" y="245" text-anchor="end">否</text>
+    <text x="920" y="390" text-anchor="middle">是</text>
+    <text x="775" y="465">否</text>
+    <text x="775" y="705">是</text>
+    <text x="610" y="625" text-anchor="middle">否</text>
+    <text x="255" y="405">是</text>
+    <text x="350" y="340">否</text>
+    <text x="255" y="585">是</text>
+    <text x="350" y="525">否</text>
+  </g>
+</svg>

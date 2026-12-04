@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <!-- 区域框 -->
+  <g stroke="#55524b" stroke-width="2.5" stroke-dasharray="7 7" fill="none">
+    <rect x="70" y="120" width="580" height="420" rx="14"/>
+    <rect x="700" y="120" width="340" height="420" rx="14"/>
+  </g>
+  <g font-size="22" fill="#9c978c">
+    <text x="90" y="100">内部子网</text>
+    <text x="720" y="100">外部网络</text>
+  </g>
+
+  <!-- 主机 -->
+  <g stroke="#e8e4d9" stroke-width="3.5">
+    <rect x="110" y="180" width="140" height="60" rx="10" fill="#24282d"/>
+    <rect x="110" y="300" width="140" height="60" rx="10" fill="#24282d"/>
+    <rect x="110" y="420" width="140" height="60" rx="10" fill="#24282d"/>
+  </g>
+  <g text-anchor="middle" font-size="20" fill="#e8e4d9">
+    <text x="180" y="216">主机 A</text>
+    <text x="180" y="336">主机 B</text>
+    <text x="180" y="456">主机 C</text>
+  </g>
+  <g text-anchor="middle" font-size="16" fill="#9c978c">
+    <text x="180" y="265">192.168.1.10</text>
+    <text x="180" y="385">192.168.1.11</text>
+    <text x="180" y="505">192.168.1.12</text>
+  </g>
+
+  <!-- 交换机与路由器 -->
+  <rect x="360" y="290" width="120" height="80" rx="10" fill="#243544" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="420" y="336" text-anchor="middle" font-size="20" fill="#e8e4d9">交换机</text>
+
+  <rect x="520" y="290" width="120" height="100" rx="10" fill="#342f27" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="580" y="320" text-anchor="middle" font-size="20" fill="#e8e4d9">路由器</text>
+  <text x="580" y="348" text-anchor="middle" font-size="16" fill="#9c978c">192.168.1.1</text>
+  <text x="580" y="372" text-anchor="middle" font-size="16" fill="#9c978c">（网关）</text>
+
+  <!-- 公网云 -->
+  <ellipse cx="870" cy="330" rx="130" ry="90" fill="#243544" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="870" y="325" text-anchor="middle" font-size="22" fill="#e8e4d9">公网</text>
+  <text x="870" y="355" text-anchor="middle" font-size="18" fill="#9c978c">Internet</text>
+
+  <!-- 连线 -->
+  <g stroke="#e8e4d9" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 250 210 H 300 V 310 H 360"/>
+    <line x1="250" y1="330" x2="360" y2="330"/>
+    <path d="M 250 450 H 300 V 350 H 360"/>
+    <line x1="480" y1="330" x2="520" y2="330"/>
+    <line x1="640" y1="330" x2="740" y2="330"/>
+  </g>
+
+  <text x="355" y="516" text-anchor="middle" font-size="16" fill="#9c978c">子网 192.168.1.0/24</text>
+  <text x="870" y="190" text-anchor="middle" font-size="16" fill="#9c978c">WAN 接口 203.0.113.50</text>
+</svg>

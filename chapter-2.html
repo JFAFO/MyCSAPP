@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第2章 程序是怎么被运行的 · MyCSAPP</title>
+  <meta name="description" content="MyCSAPP 第2章 程序是怎么被运行的。">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("mycsapp-theme");
+      var theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"> <!-- taste-skill-ignore: 代码字体 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@free-fonts/zhuque-fangsong@1.0.0/zhuque-fangsong.min.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="assets/site.css?v=20261205-1">
+  <link rel="stylesheet" href="assets/chapter.css?v=20261205-1">
+  <link rel="stylesheet" href="assets/book.css?v=20261205-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+  <div class="reading">
+    <aside class="sidebar" data-sidebar>
+      <a class="sidebar__book" href="index.html">
+        <span class="sidebar__name">MyCSAPP</span>
+      </a>
+
+      <button class="sidebar__toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc">
+        目录 <span aria-hidden="true">▾</span>
+      </button>
+
+      <div class="sidebar__drawer" data-drawer>
+        <nav class="sidebar__nav" id="toc" aria-label="全书目录">
+          <ul class="toc">
+            <li><a class="toc__link" href="preface.html">前言</a></li>
+            <li><a class="toc__link" href="chapter-0.html">第0章 在开始之前</a></li>
+            <li><a class="toc__link" href="chapter-1.html">第1章 程序由谁执行</a></li>
+            <li><a class="toc__link is-active" href="chapter-2.html">第2章 程序是怎么被运行的</a>
+              <ul class="toc__sub">
+                <li><a class="toc__link" href="chapter-2.html#sec-1">0x00  存储空间</a></li>
+                <li><a class="toc__link" href="chapter-2.html#sec-2">0x01 汇编语言</a></li>
+                <li><a class="toc__link" href="chapter-2.html#sec-7">0x02 编译和解释</a></li>
+              </ul></li>
+            <li><a class="toc__link" href="chapter-3.html">第3章 程序是怎么排布的</a></li>
+            <li><a class="toc__link" href="chapter-4.html">第4章 程序是怎么连接的</a></li>
+            <li><a class="toc__link" href="chapter-5.html">第5章 安全的思考</a></li>
+            <li><a class="toc__link" href="appendix-a.html">附录 A：最后的最后</a></li>
+            <li><a class="toc__link" href="appendix-b.html">附录 B：CS 自学指北</a></li>
+            <li><a class="toc__link" href="appendix-c.html">附录 C：名词清单</a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__foot">
+          <div class="sidebar__foot-row">
+            <a href="https://github.com/JFAFO/MyCsapp" target="_blank" rel="noreferrer">GitHub</a>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换明暗主题">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.2"></circle>
+                <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <article class="prose">
+        <h1>第2章 程序是怎么被运行的</h1>
+
+<p>现在我们知道了，只需要存储一系列用来表示指令的、可被表为汇编语言的二进制串，并且把 PC 寄存器中的值置为第一条指令的地址，就可以让计算机按照我们的设想执行下去。但是，这些硬件解决了如何实现功能的问题，但却带来了更多需要处理的问题，包括但不限于以下三个角度：</p>
+<ul>
+<li>
+<p>如果我们是直接编写汇编语言（很低效），对于规模比较大的程序，我们需要有一套准则去规范数据应该被放在哪里，应该怎么样编排哪些需要暂时放回内存中的信息。如果只是随意地处理，第一个放在地址 <code>0x00000000</code>，第二个被放在 <code>0x098A6EF0</code>，那对于需要多人经手的大规模项目，无疑是灾难的。</p>
+<blockquote>
+<p>这里首次提到具体的地址，每一个地址编号（这里以 32 位的为例，也就是8位十六进制）对应的是8 bit 也就是1个字节的空间。计算机单次传递或处理的数据量在绝大多数情况下都是以一个字节作为基本单位的。</p>
+</blockquote>
+</li>
+<li>
+<p>当然，现在我们大多不会手写汇编语言了，高级语言（比如 C 语言）需要经过 <strong>编译（compile）</strong> 变成处理器能够直接执行的指令。在这种情况下，就更需要把上面说的准则落实成机器就能判断、执行的规则了。就像在 C 语言中，我们从未指定过变量的实际地址，但它却能顺畅的运行。</p>
+<blockquote>
+<p>这段有一些不严谨的地方，这章后面会先后纠正。</p>
+</blockquote>
+</li>
+<li>
+<p>还有，现在的计算机都普遍具有同时执行多个程序的能力了，也就是之前说的并发性。那怎么保证各个程序占用的内存不会互相侵扰，它们对外界工具的调用不会冲突（比如说两个程序都想调用音响，但音响只有一个）？</p>
+</li>
+</ul>
+<p>对于第三个问题，人们构建了一层称为 <strong>操作系统（operating system，简称OS）</strong> 的软件来解决这个问题。具体而言，它将一个程序表示为一个 <strong>进程（process）</strong> 。教科书上将进程称为 “程序和其拥有资源的总和” ，但我认为从操作系统（实际上是操作系统内核）的视角来看，它不关心进程具体干了什么，只关心进程向它请求的资源能不能以及如何分配给它。这里说到的 “资源” 就是第三点中提到的所有可被程序使用东西（因为都可能引发冲突，所以要由一个主体统一调配），包括但不限于内存空间。以上的内容会在第3章详细展开，在这里，我们只需要知道：操作系统为每个程序提供了一片连续的内存空间，并且编号从0开始。</p>
+<p>在这一章中，主要解决的是前两个问题：高级语言如何被转化为处理器能执行的指令以及它如何使用这片内存空间。</p>
+<h2 id="sec-1">0x00  存储空间</h2>
+<p>让我们先来仔细梳理一下程序在被执行的时候有哪些数据会出现在内存中：全部要被执行的指令，程序中本来就包含的数据（比如所有的说明文字，图形界面的排版布局）和程序执行过程中产生的数据（比如用户的输入）。那这样看来，整个存储空间就至少有三个对应的部分将三者分别存放。然而，关于那些执行过程中产生的数据，这里又有两类：暂时需要的和持续需要的。这里可能会有点抽象，但请允许我先宕开一笔，讲一个好久没有提及的概念：函数。</p>
+<p>我们这里再明确一下，对于严格意义上的函数，我们只关心它的输入和输出而不太关心它执行中的具体行为。原则上，它不应该对外部的变量造成影响，而这些由函数执行中造成的对外界的影响，被称为 <strong>副作用（side effect）</strong> 。之所以会有这样的设定，是源于它的最原始的作用：代码复用。函数所在的这段代码不仅是被在一个程序中调用多次，更有可能作为依赖出现在很多不同的软件或项目中（0x02 节会讲它的实现）。因此，它必须是相对独立的，不依赖除了输入以外的其他外部条件。进而，它内部的变量和数据自然也通常不会（或者说不应该）被外界使用，也就是说它们只需要在函数执行的过程中存在，这就对上了我们提到的 “暂时需要的数据” 。</p>
+<p>为此，我们为这些函数中的数据设定了一类特殊的存储结构，称为 <strong>栈（stack）</strong> 。它的特点是数据只有一个出入口，数据先进后出，就像压入弹夹的子弹，最先放入的最后射出。这样的好处在于，它明确对应了多层函数调用时候的关系（调用者在下方，被调用者在上面），更简洁的标明了每一层的边界。并且在函数调用完成并返回时，我们只需要修改栈的出入口的位置就等价于删除了那个函数的临时变量。</p>
+<img class="diagram-light" src="chapter2/chapter2-1-light.svg" alt="c函数调用过程原理及函数栈帧分析- Maggieisxin - 博客园">
+<img class="diagram-dark" src="chapter2/chapter2-1-dark.svg" alt="">
+<p>下面，我想具体讲讲函数调用时候这段内存中发生的变化：</p>
+<ul>
+<li>计算机对栈会记录两个位置：一个是栈的顶端，就是这个栈唯一的出入口；另一个是栈的底部，它表明了这个函数的空间在这个栈下方的起始位置。所以实际上，一个时刻，程序记录的栈只对应最上层的函数，又称为 <strong>栈帧（frame）</strong> 。</li>
+<li>一个自然的问题就是这个函数结束后应该如何还原调用者的栈帧，答案是存储在栈中。也就是当函数调用发生的时候，会首先将调用者的栈底地址压入栈，然后将栈底地址置为当前的栈顶地址。等到函数结束的时候，再从栈中弹出，并恢复栈帧。</li>
+<li>那自然的，输入输出也可以通过栈的方式传递。在实践上，输出一般通过寄存器的方式传递，而输入因涉及到多个变量，所以有不同的规定方式，但大多情况还是通过栈的方式传参的。</li>
+<li>所以总结一下，一个函数栈帧的开始是传入的参数，下方贴着的位置是上个函数栈帧的底部。而这些临时变量，会存放在栈帧的中间。</li>
+</ul>
+<blockquote>
+<p>这里的栈顶指针和栈底指针在体系结构的设计时会规定具体的寄存器负责，上图就是 x86 架构（和 Arm 类似，x86 是一个处理器架构，这也就体现了上一章中说的： <em>“架构”这层抽象本身也是十分复杂的</em>  ）栈帧具体形态。图里还有说到栈的增长方向是从高地址向低地址，这里也会在第3章说明原因。</p>
+</blockquote>
+<p>对于刚才提到的第二类，或许有人可能会问，直接将需要持续存储的数据放到 main 函数的栈帧中不就可以了？在某种程度上来说，这是对的，写简单的程序时，也完全可以这样做。但是，有一点我们之前没讲到，那就是一个变量对应的可能是一个极其庞大的数据：比如说一个有五百个字符组成的字符串（也就是字符数组），或是我们没讲到的更加复杂的数据结构（结构体或类）。因此，若是全部把它们放到栈里的话，去访问和寻址的开销就太大了。另一方面，如果只靠栈帧，我们就很难实现很多实用的功能，比如让一个函数能够根据输入的条件返回一个新的变量。</p>
+<p>综上，人们开辟出了一套独立于栈帧的数据存储空间，称为 <strong>堆（heap）</strong> 。在 C 语言中，可以通过 <code>malloc</code> 指令实现在堆中分配一片空间，它会返回一个指针。这个指针便可以在任意的函数中被传入或使用。</p>
+<p>因此，我们知道了，存储空间至少要分为：“保存程序指令本身的空间”、“程序具有的信息的空间”、栈、堆。整体的内存布局就如下所示：</p>
+<img class="diagram-light" src="chapter2/chapter2-2-light.svg" alt="cpp_backend_awsome_blog/【NO.348】Linux进程地址空间与进程内存布局详解.md at main ·  0voice/cpp_backend_awsome_blog · GitHub">
+<img class="diagram-dark" src="chapter2/chapter2-2-dark.svg" alt="">
+<ul>
+<li>这里对 <code>bss</code> 段的说明是 “未经初始化的数据” ，这涉及到程序中一类被称为 <strong>全局变量（global variable）</strong> 的变量类型，它可以在程序中的任意位置或任意函数被使用，但它不一定有初始值（可以在程序开始时被赋值，比如游戏登录的身份信息），所以需要单独的区域存储。</li>
+<li>最上面的部分是指在程序的第一个函数开始之前，栈中已经存储了一些由操作系统或者用户传递给程序的信息，它们被提前压入栈中，供程序调用。</li>
+<li><code>text</code> 和 <code>initialized data</code> 就是上面说的第一类和第二类。</li>
+<li>这里的布局还是不够完整，第3章中会对地址空间有更本质的介绍。</li>
+</ul>
+<h2 id="sec-2">0x01 汇编语言</h2>
+<p>在之前的内容中，我们已经或多或少地了解了一些关于汇编语言的知识。虽然它已经变得不那么重要，我们也通常不需要直接跟它打交道，但是我还是想稍微全面的介绍一下一个完整的汇编语言大概有哪些具体的指令，因为这样能够对“芯片层面到底能做什么”产生一个直观的认知。</p>
+<p>目前主要的处理器架构（也就对应着汇编语言）分成两个大的种类：<strong>复杂指令集计算机（Complex Instruction Set Computer，简称CISC）</strong> 和 <strong>精简指令集计算机（Reduced Instruction Set Computer，简称RISC）</strong> ：</p>
+<ul>
+<li>
+<p>CISC 的核心特点是其指令可以变长（也就是长度可以不一样），这就需要对应的译码器有更强大的功能。同时，它的指令支持直接对内存中的数据做直接修改。</p>
+</li>
+<li>
+<p>RISC 的核心特点是指令要求定长（也就是长度相同）且长度一般较短，同时，只有 <code>load</code> 和 <code>store</code> 两个指令能够访问内存。</p>
+<blockquote>
+<p>顾名思义，上面的两个指令分别用来将数据从内存写到寄存器和将数据写回内存。也就是说，想要做加法，必须把数据读到寄存器中，得到的结果放到寄存器后，再写回内存。而 CISC 就可以用一个指令实现以上需要三个 RISC 指令实现的加法。</p>
+</blockquote>
+</li>
+<li>
+<p>CISC 的架构主要有 x86 ，是最早由 Intel 发明并后来兼容了 AMD 的指令，而这两家的 CPU 芯片基本上都采用该架构，主要用于个人电脑和服务器。而 RISC 架构则主要有 Arm 和 RISC-V ，后者是一个开源的架构。</p>
+</li>
+<li>
+<p>CISC 的优势主要在于程序可以更简短，并且具有更好的兼容性。而 RISC ，可以做到更小的能耗。</p>
+</li>
+</ul>
+<p>下面，我将简单的介绍一下 x86 架构下的重要的汇编指令。首先，x86 对寄存器的名称和其固定的功能有一定的规定，表格如下：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>寄存器</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rax</td>
+<td>常用于算术运算、函数返回值</td>
+</tr>
+<tr>
+<td>rbx</td>
+<td>通用寄存器</td>
+</tr>
+<tr>
+<td>rcx</td>
+<td>通用寄存器、循环计数等</td>
+</tr>
+<tr>
+<td>rdx</td>
+<td>通用寄存器、乘除法辅助</td>
+</tr>
+<tr>
+<td>rsi</td>
+<td>源索引、函数参数等</td>
+</tr>
+<tr>
+<td>rdi</td>
+<td>目的索引、函数参数等</td>
+</tr>
+<tr>
+<td>rsp</td>
+<td>栈顶指针</td>
+</tr>
+<tr>
+<td>rbp</td>
+<td>常用于栈帧管理</td>
+</tr>
+<tr>
+<td>rip</td>
+<td>指令指针</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里主要需要关注：</p>
+<ul>
+<li>
+<p>函数返回的时候，通常使用 <code>rax</code> ，也就是将返回值保存在其中，供被调用者读取。</p>
+</li>
+<li>
+<p><code>rip</code> ，这就是 PC 寄存器。</p>
+</li>
+<li>
+<p><code>rbp</code> 虽被称为栈帧管理，实际上就是当前的栈底指针。</p>
+<blockquote>
+<p>在 0x00 节中的图片中，称栈指针为 <code>ebp</code> 和 <code>esp</code> 是因为 x86 神奇的向前兼容机制。具体而言，表格中的寄存器每个都是能存储 64 bit ，但早期的程序很多都是在寄存器只有 32 bit 的处理器上运行的。为了使它能够继续被运行，x86 保留了只使用寄存器低 32 bit 的方式，并且沿用了 32 位时代的寄存器名称为这种使用方式命名（这样指令就能无缝兼容）。类似的，还有只使用低 16 位和低8位的指令和对应名称。这里 32 位下的寄存器命名就是把 64 位下的命名开头的 <code>r</code> 换成了 <code>e</code> 。</p>
+</blockquote>
+</li>
+</ul>
+<p>同时，我们在这里使用 Intel 的汇编语法，也就是：</p>
+<pre><code class="language-assembly">op(就是指令操作) dst(目的位置) src(原位置)
+</code></pre>
+<ul>
+<li>主要是对有两个操作数来说的。</li>
+<li>操作数就是指定的内存地址或者寄存器名称，实际来说，操作数有着多达 11 种的定义方式！这里就简单地理解成只有如上的两种以及立即数（就是一个固定的数值，比如 <code>10</code> ） 。</li>
+<li>可以看出来，汇编的核心操作就是把一个数（或两个数）从指定的位置取出来（除了立即数，剩下的操作数都是一个位置），做完操作后放到另一个（或其中一个）位置，因此立即数就只能做 <code>src</code>。指定的核心多数情况下是“位置”，而不是“值”（立即数就只能当作值，还有特殊的指令会把输入当作值）。</li>
+</ul>
+<h3 id="sec-3">0x00 数据的移动</h3>
+<ul>
+<li>
+<p><code>mov</code> ：把 <code>src</code> 位置的值放到 <code>dst</code> 处</p>
+<p><code>assembly
+mov rax 10</code></p>
+</li>
+<li>
+<p><code>lea</code> ：也就是 Load Effective Address ，将第二个操作数当作数值放到第一个的位置，也就是取地址。</p>
+<p><code>assembly
+mov rax, [rbx]</code></p>
+<blockquote>
+<p>没办法，这里必须要再介绍一种操作数了。<code>[]</code> 符号代表讲这个地址上存储的数值取出来作为指令的参数输入。这与对汇编指令的解析是两个层次：指令接收的是参数，并在大多数情况下将输入作为地址处理。但有的时候，操作数需要被解析才能作为输入，也就是这种情况。这个解析操作数的过程，对应了第一章提到的 CPU 执行周期中的间址周期。</p>
+</blockquote>
+</li>
+<li>
+<p><code>pop</code> ：用来从栈中弹出一个值，放到指定位置。也就是集成了从 <code>rsp</code> 取值和将 <code>rsp</code> 减8（对应 64 位）两个操作。</p>
+<p><code>assembly
+pop rbx(是dst)</code></p>
+</li>
+<li>
+<p><code>push</code> ：用来向栈中压入一个值，也就是集成了将 <code>rsp</code> 加8和向 <code>rsp</code> 中放入值两个操作。</p>
+<p><code>assembly
+push rbx(是src)</code></p>
+</li>
+</ul>
+<h3 id="sec-4">0x01 运算操作</h3>
+<p>运算基本遵循之前讲语法时候的 demo ，也就是把两个数取出（输入解释为地址），进行计算（ <code>dst op src</code> ），得到的结果放到目的操作数代表的位置，具体有以下几个操作：</p>
+<ul>
+<li>
+<p><code>add</code> ：加法</p>
+</li>
+<li>
+<p><code>sub</code> ：减法</p>
+</li>
+<li>
+<p><code>imul</code> ：有符号乘法</p>
+</li>
+<li>
+<p><code>idiv</code> ：有符号除法</p>
+<blockquote>
+<ul>
+<li>
+<p>自然也有无符号的，这里涉及到编解码方式，就不展开了。</p>
+</li>
+<li>
+<p>我们之前好像没说过符号的问题，简单来说，无符号就是把所有的比特位当作一个大的二进制数，恒为正，有符号就是通过各种编码方式来表示有正有负的情形。这里有无符号，就是把放在那里的 bit 当作有符号还是无符号的数去计算。</p>
+</li>
+</ul>
+</blockquote>
+</li>
+<li>
+<p><code>and</code> ：按位做“与”操作，这里就是无视编码规则，每个 bit 直接对应计算，同下。</p>
+</li>
+<li>
+<p><code>or</code> ：按位做“或”操作。</p>
+</li>
+<li>
+<p><code>not</code> ：按位做“非”操作，这个只有一个操作数。</p>
+</li>
+<li>
+<p><code>xor</code> ：按位做“异或”操作，常用于清零寄存器，比如 <code>xor rax rax</code> 。</p>
+</li>
+</ul>
+<h3 id="sec-5">0x02 跳转指令</h3>
+<p>这些指令的核心是根据第1章讲到的 ALU 的标志位信息修改 PC 寄存器也就是 <code>rip</code> 寄存器的值，这里就会展现汇编语言和指令集的区别：写汇编的时候，我们不会或者说无法指定具体的地址。</p>
+<blockquote>
+<p>这里可以理解为系统会自己装载程序（也就是把存储的文件变成运行的程序的过程）并指定具体的地址，还有的原因会在第3章讲到</p>
+</blockquote>
+<p>因而我们会用一些标志来表明我们要跳转到哪个位置，这里的位置就是和其他汇编代码的相对位置，最后的案例会直观的看到这点。</p>
+<p>这些跳转指令判断的是上一次运算的时候结果是不是符合触发它们跳转的条件，具体会由 ALU 标志位综合得到结论（实际上我也不太清楚……），可以有以下这些：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指令</th>
+<th>含义（也就是什么时候发生跳转）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>je / jz</code></td>
+<td>相等 / 结果为零</td>
+</tr>
+<tr>
+<td><code>jne / jnz</code></td>
+<td>不相等 / 结果非零</td>
+</tr>
+<tr>
+<td><code>jg</code></td>
+<td>有符号大于</td>
+</tr>
+<tr>
+<td><code>jge</code></td>
+<td>有符号大于等于</td>
+</tr>
+<tr>
+<td><code>jl</code></td>
+<td>有符号小于</td>
+</tr>
+<tr>
+<td><code>jle</code></td>
+<td>有符号小于等于</td>
+</tr>
+<tr>
+<td><code>ja</code></td>
+<td>无符号大于</td>
+</tr>
+<tr>
+<td><code>jb</code></td>
+<td>无符号小于</td>
+</tr>
+<tr>
+<td><code>jmp</code></td>
+<td>直接跳转</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>其中有符号和无符号的意思是：如果把上次计算当作有/无符号，会是什么样的，和实际的并不一定一样</li>
+</ul>
+<p>还有一点，比如我们想比较大小，却只能看 ALU 的输出，总不能直接使用减法吧，这样会改变存储的值，所以有了 <code>cmp</code> 。它的本质就是做了与 <code>sub</code> 相同的减法，但只更新标志位，不更新结果。所以上面说的大小关系的顺序就是 <code>cmp</code> 输入的顺序，等价于 <code>sub</code> 的被减数和减数的大小关系。</p>
+<p>进而，综合以上，就有如下实例：</p>
+<pre><code class="language-assembly">mov rax, 10
+cmp rax, 20
+jl less
+
+mov rbx, 0
+jmp end
+
+less:
+mov rbx, 1
+
+end:
+</code></pre>
+<h3 id="sec-6">0x03 函数调用</h3>
+<p>为了实现函数和栈的特点，也就是 0x00 节中详细描述的操作，x86 将其集成为了两个特殊的指令。</p>
+<ul>
+<li><code>call</code> ：要进入一个新函数的时候调用，后面会跟着一个操作数。它会将下一条指令的地址压入栈中，然后将输入的值放到 <code>rip</code> 中。</li>
+<li><code>ret</code> ：要返回原函数的时候调用，后面没有操作数。它会从栈中弹出一个数，并将它放到 <code>rip</code> 。</li>
+</ul>
+<p>注意，它们两个不负责清理栈帧并恢复栈帧，也不负责传入参数和构建新栈帧。因此，由高级语言编译成的汇编通常会在函数调用前后有如下结构：</p>
+<pre><code class="language-assembly">main:
+    ; 传递参数,这里的传参方式称为 “cdecl调用”
+    push 20
+    push 10
+
+    ; 调用函数
+    call add
+
+    ; 清理参数
+    add esp, 8
+
+    ret
+
+add:
+    ; 建立新栈帧
+    push ebp
+    mov ebp, esp
+    sub esp, 8
+
+    ; 函数局部变量及运算过程省略
+
+    ; 恢复原栈帧
+    mov esp, ebp
+    pop ebp
+
+    ; 返回调用者
+    ret
+</code></pre>
+<h2 id="sec-7">0x02 编译和解释</h2>
+<p>在了解完汇编后，我们可以开始考虑如何把高级语言转化成机器能直接执行的代码了。首先要明确的是，汇编语言不是真正执行的机器码序列，而单纯的机器码序列也无法在有着操作系统的计算机上直接执行。</p>
+<ul>
+<li>
+<p>第一点在上面的实例中也能看出，毕竟机器码序列是不会有 <code>add</code> 这种标签的</p>
+</li>
+<li>
+<p>关于第二点，关系到我们之前在注释中提到的 “装入” 。具体而言，一个程序在被运行之前首先是计算机上一个静态的、由0和1组成的二进制文件。静态文件中，其内部结构一定会比运行时小且不同，因为不需要栈和堆这种运行时的存储空间。因此，在程序启动的时候，操作系统需要去把文件中的各个部分放到对应的内存中，这就使程序文件具有特定的结构让操作系统能够识别。一段没有任何标识的、本意是机器码序列的 01 串，自然无法被操作系统认可。</p>
+<blockquote>
+<p>这个程序对应的静态文件称为 <strong>可执行文件（executable file）</strong> ，在 Windows 上，它遵循的格式称为 <strong>可移植可执行格式（Portable Executable，简称PE）</strong> ，在 Linux 上，则称为 <strong>可执行与可链接格式（Executable and Linkable Format，简称ELF）</strong>  。这并不是说这个文件一定可以独立运行，也可能是作为一部分参与到另一个程序的运行。</p>
+</blockquote>
+</li>
+</ul>
+<p>进而，如果以 C 语言为例，那 C 代码至少需要如下过程变成可执行文件</p>
+<div class="math-display">$$
+C 语言文件 \to 汇编原文件 \to 可执行文件
+$$</div>
+<p>在实际的计算机中，流程为：</p>
+<img class="diagram-light" src="chapter2/chapter2-3-light.svg" alt="image-20261119210750788">
+<img class="diagram-dark" src="chapter2/chapter2-3-dark.svg" alt="">
+<blockquote>
+<p>这里括号中的是完成对应步骤的工具软件的名称，它和箭头上变化的文件名后缀都是 Linux 操作系统上情形。</p>
+<p>介于我们下一章要讲操作系统，就简单的在这里讲一下计算机的主流操作系统：</p>
+<ul>
+<li>
+<p>Unix：早期最重要的操作系统，它奠定了操作系统应有的功能。它是由发明 C 语言的两位科学家编写，其中有很多优雅而精巧的工程设计。</p>
+</li>
+<li>
+<p>Linux：是一个芬兰人在大学时期参照 Unix 设计哲学从头实现的操作系统，现在被广泛的用到了服务器和大型机上，并且安卓以及其他嵌入式设备（比如手表）几乎都是以 Linux 为基础的。它只提供一个内核（后面讲），所以使用上各个版本差异极大且配置并不完善，故而个人电脑上（尤其是非专业人士）使用很少。</p>
+</li>
+<li>
+<p>macOS：是苹果实现的操作系统，它取得了 Unix 系统的授权，在其基础之上完成。</p>
+</li>
+<li>
+<p>Windows：是微软实现的操作系统，是这四个中唯一完全闭源的操作系统，但据说初始团队大量源于 Unix 的维护团队。</p>
+<blockquote>
+<p>这里稍微说一下开源，其本身含义对传统软件来说就是能够查看原代码，跟是否付费，是否允许二次开发，是否收费都没有关系。而如今大模型的开源指的是权重，有了权重可以部署或使用，但不像软件开源理论上直接从头复刻。模型训练更多的是依靠数据以及算法实践的各种细节（数据也没法全部开源），对于想学习技术的从业者，模型开源远没有软件开源有价值。当然，有些公司会发布很详细的模型技术报告，这里会披露训练的部分细节。</p>
+</blockquote>
+</li>
+</ul>
+</blockquote>
+<ul>
+<li>
+<p><strong>预处理（preprocessing）</strong> 是用来初步处理程序的，比如说，将宏展开为实际的字符串（这在第1章初次提到汇编语言时提到过）。</p>
+</li>
+<li>
+<p><strong>编译</strong> ：一般是指把高级语言转化成汇编语言的过程，通过 <strong>编译器（compiler）</strong> 实现。实际上编译就是指两种语言之间的转换，比如很多后发明的语言就只用把自己的语言翻译成 C 语言，就可以借助 C 语言的编译器变成汇编。本来我想展开讲编译原理，但想到其涉及很多计算理论的知识，再加上我掌握的也并不牢靠，遂作罢。</p>
+</li>
+<li>
+<p><strong>汇编（assemble）</strong> ：是指的把汇编语言变成一个被称为 <strong>可重定位目标文件（relocatable object file）</strong> 的过程，由 <strong>汇编器（assembler）</strong> 实现。</p>
+<blockquote>
+<p>这个可重定位目标文件在 Linux 下的后缀为 <code>.o</code> ，在 Windows 下为 <code>.obj</code> 。</p>
+</blockquote>
+<p>有这样一个中间产物的原因就还是在于复用，具体而言，我们可以在一个程序中多次调用一个函数。那进一步的，能不能够调用别人写的函数呢？最简单的，可以复制一下，但太麻烦了，还需要重新编译。我们之前说过，函数的本质就是一个接口，那我们逻辑上就可以让这个接口以一定的形式暴露给外部的程序，同样的，我们也就可以借此调用别人的函数。这种思想的实现就是这样的一个 <code>.o</code> 文件，它会暴露一些信息给外界，告诉外界自己有哪些接口，或需要哪些。</p>
+</li>
+<li>
+<p><strong>链接（link）</strong> ：它做的就是把所有 <code>.o</code> 文件暴露的信息连接起来，让它们作为一个整体，变成可执行文件。这一步由 <strong>链接器（linker）</strong> 实现。</p>
+<blockquote>
+<p>这一步得到的可执行文件在 Linux 下的后缀默认为 <code>.out</code> ，在 Windows 下为 <code>.exe</code> 。</p>
+</blockquote>
+</li>
+</ul>
+<p>关于复用这一点，还有两种特殊的文件。一是 <strong>静态链接库（static library）</strong> ，在 Linux 下的后缀为 <code>.a</code> ，在 Windows 下为 <code>.lib</code> 。它就是 <code>.o</code> 文件的集合，将其作为链接对象的时候，链接器可以自动匹配其中被需要的一个 <code>.o</code> 文件组成新的可执行文件。二是 <strong>动态链接库（dynamic library）</strong> ，在 Linux 下的后缀为 <code>.so</code> ，在 Windows 下为 <code>.dll</code> 。它涉及一种更加复杂的动态链接，也就是在程序运行的时候，再将包含所需函数的文件引入到程序的地址空间，这里就不展开了。这显然是一种更高效的方法，程序本体可以维持在一个较小的体积。这两种文件都是 ELF 文件或 PE 文件，但它们都无法独立运行。</p>
+<p>到此为止，实际上有一大类高级语言程序的运行方式没有提，它被称为 <strong>解释（interpretation）</strong> 。具体而言，这样运行的源文件不会变成可执行文件，而是直接被另一个程序作为输入执行，这个程序称为 <strong>解释器（interpreter）</strong> 。做一个比喻，人类无法适应《阿凡达》中潘多拉星球的环境，于是就有两种生存方式：一是作出一点牺牲，每天带着面具，坐在机甲里；二是让意识直接进入纳美人的克隆体中，抛弃原来的肉体。编译的方式就像第二种，可执行程序中已经很难看出原来高级程序的影子。而解释就是第一种，解释器就是一架通过原程序操控的机器，帮助它直接和底层交互，同时原程序会被解释器变成一个中间的表达方式（比如在 Python 中称为 bytecode），也就对应了戴面具这个一点牺牲。这类语言的优点就在于能够很快地开始执行，因为它不需要完全的转变。同时，它一份代码就可以在任意有解释器的机器上运行。但是它的执行过程中比较慢，因为指令和底层是通过解释器间接交互的。此外，解释器的执行是逐条进行的，所以它不能像编译一样充分的了解全部的结构、进行优化并找出大多数错误，这也是速度慢的另外一个原因。</p>
+<blockquote>
+<ul>
+<li>C、C++、Go、Rust  ——  编译型语言</li>
+<li>Python、Java  —— 解释型语言</li>
+</ul>
+</blockquote>
+<p>说到解释型语言的可移植性强，不妨让我们想想可执行程序的可移植性如何？首先，需要有相同的处理器架构，这样才能对应相同的机器指令与汇编语言。而在操作系统层面，操作系统需要能够读懂可执行文件的结构，才能正确将其运行。自然的，不同操作系统上的程序也很难兼容。这也就是下载软件安装包时，会有的 “Arm Windows” 、“x86 Windows” 或 “Apple silicon Mac” 、“Intel Mac” （早期 Mac 用 Intel 芯片时底层是 x86 的，后期自己的芯片才是 Arm 的）。</p>
+      </article>
+
+      <nav class="pager" aria-label="章节导航">
+        <a class="pager__link" href="chapter-1.html"><span class="pager__label">上一页</span><span class="pager__title">← 第1章 程序由谁执行</span></a>
+        <a class="pager__link pager__link--next" href="chapter-3.html"><span class="pager__label">下一页</span><span class="pager__title">第3章 程序是怎么排布的 →</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="assets/site.js?v=20261205-1" defer></script>
+</body>
+</html>

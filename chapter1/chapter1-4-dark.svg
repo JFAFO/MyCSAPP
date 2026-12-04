@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <!-- 连线：先画骨架，再画分支，交叉处加跨线小弧 -->
+  <g stroke="#e8e4d9" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- A：越过 B、C 的两条竖线后分叉 -->
+    <path d="M 75 220 H 102 A 8 8 0 0 1 118 220 H 152 A 8 8 0 0 1 168 220 H 400"/>
+    <!-- B：越过 C 的竖线后进左异或门 -->
+    <path d="M 75 305 H 152 A 8 8 0 0 1 168 305 H 247"/>
+    <!-- C：直接进左异或门 -->
+    <line x1="75" y1="355" x2="247" y2="355"/>
+    <!-- B、C 向上分支进顶部与门 -->
+    <path d="M 110 305 V 65 H 240"/>
+    <path d="M 160 355 V 115 H 240"/>
+    <!-- A 的两个分支：上进中部与门，下进右异或门 -->
+    <path d="M 400 220 V 135 H 480"/>
+    <path d="M 400 220 V 280 H 432 A 8 8 0 0 1 448 280 H 487"/>
+    <!-- 左异或门输出：直进右异或门，并向上分支进中部与门 -->
+    <line x1="340" y1="330" x2="487" y2="330"/>
+    <path d="M 440 330 V 185 H 480"/>
+    <!-- 顶部与门输出进或门 -->
+    <path d="M 340 90 H 650 V 110 H 707"/>
+    <!-- 中部与门输出进或门 -->
+    <line x1="580" y1="160" x2="707" y2="160"/>
+    <!-- 输出 -->
+    <line x1="800" y1="135" x2="880" y2="135"/>
+    <line x1="580" y1="305" x2="880" y2="305"/>
+  </g>
+
+  <!-- T 型连接点 -->
+  <circle cx="110" cy="305" r="5" fill="#e8e4d9"/>
+  <circle cx="160" cy="355" r="5" fill="#e8e4d9"/>
+  <circle cx="400" cy="220" r="5" fill="#e8e4d9"/>
+  <circle cx="440" cy="330" r="5" fill="#e8e4d9"/>
+
+  <!-- 顶部与门 -->
+  <path d="M 240 40 H 290 A 50 50 0 0 1 290 140 H 240 Z" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5"/>
+  <!-- 左异或门 -->
+  <path d="M 226 280 Q 246 330 226 380" fill="none" stroke="#e8e4d9" stroke-width="3.5"/>
+  <path d="M 240 280 H 260 A 89 89 0 0 1 340 330 A 89 89 0 0 1 260 380 H 240 Q 260 330 240 280 Z" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5"/>
+  <!-- 中部与门 -->
+  <path d="M 480 110 H 530 A 50 50 0 0 1 530 210 H 480 Z" fill="#243544" stroke="#e8e4d9" stroke-width="3.5"/>
+  <!-- 右异或门 -->
+  <path d="M 466 255 Q 486 305 466 355" fill="none" stroke="#e8e4d9" stroke-width="3.5"/>
+  <path d="M 480 255 H 500 A 89 89 0 0 1 580 305 A 89 89 0 0 1 500 355 H 480 Q 500 305 480 255 Z" fill="#243544" stroke="#e8e4d9" stroke-width="3.5"/>
+  <!-- 或门：上下各走一段直线，再由圆弧收向尖端 -->
+  <path d="M 700 85 H 720 A 89 89 0 0 1 800 135 A 89 89 0 0 1 720 185 H 700 Q 720 135 700 85 Z" fill="#342f27" stroke="#e8e4d9" stroke-width="3.5"/>
+
+  <g font-size="22" fill="#e8e4d9">
+    <text x="60" y="228" text-anchor="end">A</text>
+    <text x="60" y="313" text-anchor="end">B</text>
+    <text x="60" y="363" text-anchor="end">Cin</text>
+    <text x="892" y="143">进位 Cout</text>
+    <text x="892" y="313">和 Sum</text>
+  </g>
+</svg>

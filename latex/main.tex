@@ -1,0 +1,118 @@
+% MyCSAPP 印刷版主文件
+% 编译：latexmk -xelatex main.tex
+\documentclass[UTF8,a4paper,11pt,oneside,fontset=macnew]{ctexbook}
+
+\usepackage{geometry}
+% 数学模式中的中文、中文斜体伪倾斜
+\xeCJKsetup{CJKmath=true,AutoFakeSlant=0.2}
+\setCJKfamilyfont{zhfs}[AutoFakeSlant=0.2]{STFangsong}
+\geometry{a4paper,margin=2.5cm,headheight=15pt}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage[normalem]{ulem}
+\usepackage{xcolor}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+% ---------- Pandoc 输出所需的宏 ----------
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\pandocbounded}[1]{#1}
+\newcounter{none}% pandoc 对无题注表格使用 \LTcaptype{none}
+\makeatletter
+\define@key{Gin}{alt}{}
+\makeatother
+
+% ---------- 图片 ----------
+\graphicspath{{./}{./assets/}}
+\setkeys{Gin}{width=0.9\linewidth,keepaspectratio}
+
+% ---------- 引用块：左侧竖线 ----------
+\newtcolorbox{myquote}{
+  enhanced,
+  breakable,
+  colback=white,
+  frame hidden,
+  borderline west={1.2pt}{0pt}{black!45},
+  left=10pt,right=0pt,top=3pt,bottom=3pt,
+  before skip=7pt,after skip=7pt
+}
+\renewenvironment{quote}{\begin{myquote}}{\end{myquote}}
+
+% ---------- 代码块：黑白细框 ----------
+\lstset{
+  basicstyle=\ttfamily\small,
+  frame=single,
+  framesep=5pt,
+  rulecolor=\color{black!45},
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=2,
+  numbers=none,
+  commentstyle=\upshape\ttfamily,
+  xleftmargin=8pt,
+  xrightmargin=8pt,
+  aboveskip=8pt,
+  belowskip=8pt
+}
+
+% ---------- 标题样式 ----------
+\ctexset{
+  section/format=\Large\bfseries\raggedright,
+  subsection/format=\large\bfseries\raggedright
+}
+
+% ---------- 页眉页脚 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small MyCSAPP}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+\setcounter{tocdepth}{2}
+
+\title{MyCSAPP}
+\author{}
+\date{}
+
+\begin{document}
+
+\frontmatter
+
+% ---------- 封面 ----------
+\begin{titlepage}
+  \centering
+  \vspace*{0.30\textheight}
+  {\fontsize{72}{86}\selectfont MyCSAPP}
+  \vfill
+\end{titlepage}
+
+\tableofcontents
+\include{chapters/00-preface}
+
+\mainmatter
+\include{chapters/01-chapter0}
+\include{chapters/02-chapter1}
+\include{chapters/03-chapter2}
+\include{chapters/04-chapter3}
+\include{chapters/05-chapter4}
+\include{chapters/06-chapter5}
+
+\include{chapters/07-epilogue}
+\include{chapters/08-appendix}
+
+\end{document}

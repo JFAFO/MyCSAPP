@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" width="1100" height="400" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <!-- 标注引线 -->
+  <g stroke="#1c1b19" stroke-width="2.5" stroke-dasharray="4 5" fill="none">
+    <line x1="91" y1="160" x2="91" y2="200"/>
+    <line x1="276" y1="160" x2="276" y2="200"/>
+    <line x1="450" y1="160" x2="450" y2="200"/>
+    <line x1="921" y1="160" x2="921" y2="200"/>
+    <line x1="189" y1="260" x2="189" y2="300"/>
+    <line x1="363" y1="260" x2="363" y2="300"/>
+    <line x1="636" y1="260" x2="636" y2="300"/>
+  </g>
+
+  <!-- URL 的 7 个字段 -->
+  <g stroke="#1c1b19" stroke-width="3">
+    <rect x="35" y="200" width="112" height="60" rx="14" fill="#e8e3d7"/>
+    <rect x="155" y="200" width="68" height="60" rx="14" fill="#d9e4ee"/>
+    <rect x="231" y="200" width="90" height="60" rx="14" fill="#f7f6f2"/>
+    <rect x="329" y="200" width="68" height="60" rx="14" fill="#d9e4ee"/>
+    <rect x="405" y="200" width="90" height="60" rx="14" fill="#e8e3d7"/>
+    <rect x="503" y="200" width="266" height="60" rx="14" fill="#d9e4ee"/>
+    <rect x="777" y="200" width="288" height="60" rx="14" fill="#f7f6f2"/>
+  </g>
+
+  <g text-anchor="middle" font-size="20" fill="#1c1b19">
+    <text x="91" y="237">https://</text>
+    <text x="189" y="237">www.</text>
+    <text x="276" y="237">domain</text>
+    <text x="363" y="237">.com</text>
+    <text x="450" y="237">/shoes</text>
+    <text x="636" y="237">/running-shoes-for-men</text>
+    <text x="921" y="237">?color=black&amp;sort=newest</text>
+  </g>
+
+  <!-- 保留原图英文标注 -->
+  <g text-anchor="middle" font-size="18" fill="#6b6860">
+    <text x="91" y="150">Protocol</text>
+    <text x="276" y="150">Domain</text>
+    <text x="450" y="150">Subfolder</text>
+    <text x="921" y="150">Parameters</text>
+    <text x="189" y="322">Subdomain</text>
+    <text x="363" y="322">TLD</text>
+    <text x="636" y="322">Slug</text>
+  </g>
+</svg>

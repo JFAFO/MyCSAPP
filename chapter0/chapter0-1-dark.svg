@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <g fill="#24282d" stroke="#e8e4d9" stroke-width="3.5">
+    <circle cx="110" cy="72" r="50"/>
+    <circle cx="305" cy="72" r="50"/>
+    <circle cx="500" cy="72" r="50"/>
+    <circle cx="695" cy="72" r="50"/>
+    <circle cx="890" cy="72" r="50"/>
+  </g>
+
+  <g text-anchor="middle" font-size="30" font-weight="600" fill="#e8e4d9">
+    <text x="110" y="83">1</text>
+    <text x="305" y="83">0</text>
+    <text x="500" y="83">1</text>
+    <text x="695" y="83">0</text>
+    <text x="890" y="83">1</text>
+  </g>
+
+  <g stroke="#e8e4d9" stroke-width="3.5">
+    <rect x="35" y="160" width="150" height="76" rx="10" fill="#243544"/>
+    <rect x="230" y="160" width="150" height="76" rx="10" fill="#24282d"/>
+    <rect x="425" y="160" width="150" height="76" rx="10" fill="#243544"/>
+    <rect x="620" y="160" width="150" height="76" rx="10" fill="#24282d"/>
+    <rect x="815" y="160" width="150" height="76" rx="10" fill="#243544"/>
+  </g>
+
+  <g text-anchor="middle" font-size="25" fill="#e8e4d9">
+    <text x="110" y="208">1 × 2⁴</text>
+    <text x="305" y="208">0 × 2³</text>
+    <text x="500" y="208">1 × 2²</text>
+    <text x="695" y="208">0 × 2¹</text>
+    <text x="890" y="208">1 × 2⁰</text>
+  </g>
+
+  <g text-anchor="middle" font-size="28" fill="#9c978c">
+    <text x="207.5" y="210">+</text>
+    <text x="402.5" y="210">+</text>
+    <text x="597.5" y="210">+</text>
+    <text x="792.5" y="210">+</text>
+  </g>
+
+  <g text-anchor="middle" font-size="28" fill="#e8e4d9">
+    <text x="110" y="292">16</text>
+    <text x="305" y="292">0</text>
+    <text x="500" y="292">4</text>
+    <text x="695" y="292">0</text>
+    <text x="890" y="292">1</text>
+  </g>
+
+  <g text-anchor="middle" font-size="26" fill="#9c978c">
+    <text x="207.5" y="292">+</text>
+    <text x="402.5" y="292">+</text>
+    <text x="597.5" y="292">+</text>
+    <text x="792.5" y="292">+</text>
+  </g>
+
+  <text x="500" y="380" text-anchor="middle" font-size="36" font-weight="700" fill="#e8e4d9">21</text>
+</svg>

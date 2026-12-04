@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="1100" height="760" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arrow-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1c1b19"/>
+    </marker>
+  </defs>
+
+  <text x="220" y="60" text-anchor="middle" font-size="21" fill="#1c1b19">页表寄存器（PTR）</text>
+  <rect x="80" y="80" width="280" height="80" rx="8" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3.5"/>
+  <line x1="220" y1="80" x2="220" y2="160" stroke="#1c1b19" stroke-width="2.5"/>
+  <text x="150" y="127" text-anchor="middle" font-size="20" fill="#1c1b19">页表始址</text>
+  <text x="290" y="127" text-anchor="middle" font-size="20" fill="#1c1b19">页表长度</text>
+
+  <text x="900" y="60" text-anchor="middle" font-size="21" fill="#1c1b19">逻辑地址 L</text>
+  <rect x="760" y="80" width="280" height="80" rx="8" fill="#d9e4ee" stroke="#1c1b19" stroke-width="3.5"/>
+  <line x1="870" y1="80" x2="870" y2="160" stroke="#1c1b19" stroke-width="2.5"/>
+  <text x="815" y="127" text-anchor="middle" font-size="20" fill="#1c1b19">页号（3）</text>
+  <text x="955" y="127" text-anchor="middle" font-size="20" fill="#1c1b19">页内地址 d</text>
+
+  <circle cx="220" cy="280" r="28" fill="#e8e3d7" stroke="#1c1b19" stroke-width="3.5"/>
+  <text x="220" y="290" text-anchor="middle" font-size="26" fill="#1c1b19">+</text>
+
+  <!-- 越界判断与 PTR 同高，一条直线接页表长度 -->
+  <circle cx="620" cy="120" r="24" fill="#e8e3d7" stroke="#1c1b19" stroke-width="3.5"/>
+  <text x="620" y="129" text-anchor="middle" font-size="24" fill="#1c1b19">&gt;</text>
+  <text x="620" y="44" text-anchor="middle" font-size="17" fill="#6b6860">越界中断</text>
+
+  <rect x="420" y="300" width="260" height="330" rx="8" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3.5"/>
+  <line x1="420" y1="350" x2="680" y2="350" stroke="#1c1b19" stroke-width="2.5"/>
+  <line x1="420" y1="420" x2="680" y2="420" stroke="#1c1b19" stroke-width="2.5"/>
+  <line x1="420" y1="490" x2="680" y2="490" stroke="#1c1b19" stroke-width="2.5"/>
+  <line x1="420" y1="560" x2="680" y2="560" stroke="#1c1b19" stroke-width="2.5"/>
+  <line x1="550" y1="300" x2="550" y2="630" stroke="#1c1b19" stroke-width="2.5"/>
+  <g text-anchor="middle" font-size="20" fill="#1c1b19">
+    <text x="485" y="333">页号</text><text x="615" y="333">块号</text>
+    <text x="485" y="392">0</text><text x="615" y="392">1</text>
+    <text x="485" y="462">1</text><text x="615" y="462">…</text>
+    <text x="485" y="532">2</text><text x="615" y="532">…</text>
+    <text x="485" y="602">3</text><text x="615" y="602">b</text>
+  </g>
+  <text x="550" y="668" text-anchor="middle" font-size="21" fill="#1c1b19">页表</text>
+
+  <rect x="760" y="560" width="280" height="80" rx="8" fill="#e8e3d7" stroke="#1c1b19" stroke-width="3.5"/>
+  <line x1="880" y1="560" x2="880" y2="640" stroke="#1c1b19" stroke-width="2.5"/>
+  <text x="820" y="607" text-anchor="middle" font-size="20" fill="#1c1b19">块号 b</text>
+  <text x="960" y="607" text-anchor="middle" font-size="20" fill="#1c1b19">页内地址 d</text>
+  <text x="900" y="680" text-anchor="middle" font-size="21" fill="#1c1b19">物理地址</text>
+
+  <g stroke="#1c1b19" stroke-width="3.5" fill="none" stroke-linejoin="round">
+    <line x1="220" y1="160" x2="220" y2="252" marker-end="url(#arrow-s)"/>
+    <!-- 页表长度直进越界判断 -->
+    <line x1="360" y1="120" x2="596" y2="120" marker-end="url(#arrow-s)"/>
+    <!-- 页号先进越界判断，再与页表始址相加 -->
+    <path d="M 815 160 V 280 H 248" marker-end="url(#arrow-s)"/>
+    <line x1="620" y1="280" x2="620" y2="144" marker-end="url(#arrow-s)"/>
+    <circle cx="620" cy="280" r="5" fill="#1c1b19"/>
+    <!-- 相加结果按页号查页表 -->
+    <path d="M 220 308 V 595 H 420" marker-end="url(#arrow-s)"/>
+    <line x1="620" y1="96" x2="620" y2="58" marker-end="url(#arrow-s)"/>
+    <line x1="680" y1="595" x2="760" y2="595" marker-end="url(#arrow-s)"/>
+    <line x1="940" y1="160" x2="940" y2="560" marker-end="url(#arrow-s)"/>
+  </g>
+
+  <g font-size="17" fill="#6b6860">
+    <text x="240" y="245">页表始址</text>
+    <text x="478" y="108" text-anchor="middle">页表长度</text>
+    <text x="830" y="220">页号</text>
+    <text x="955" y="300">页内地址 d</text>
+  </g>
+</svg>

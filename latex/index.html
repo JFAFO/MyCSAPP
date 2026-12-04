@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LaTeX 源码 · MyCSAPP</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem("mycsapp-theme");
+      var theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"> <!-- taste-skill-ignore: 代码字体 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@free-fonts/zhuque-fangsong@1.0.0/zhuque-fangsong.min.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261205-1">
+  <style>
+    body { padding: clamp(80px, 16vh, 160px) 24px; }
+    main { max-width: 640px; margin: 0 auto; }
+    h1 { margin: 0 0 24px; font-size: clamp(32px, 5vw, 51px); font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; }
+    p { margin: 0 0 1.2em; line-height: 1.9; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 0.22em; }
+    .back { margin-top: 40px; color: var(--muted); font-size: 15px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>LaTeX 源码</h1>
+    <p>LaTeX 源码已整理完成，包含 main.tex、chapters、assets 和转换脚本。</p>
+    <p><a href="MyCSAPP-latex.zip" download>下载 LaTeX 源码包（.zip）</a></p>
+    <p class="back"><a href="../index.html">← 返回首页</a></p>
+  </main>
+</body>
+</html>

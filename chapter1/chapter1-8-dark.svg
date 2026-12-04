@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 880" width="1240" height="880" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e8e4d9"/>
+    </marker>
+    <marker id="arrow-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e8e4d9"/>
+    </marker>
+  </defs>
+
+  <!-- 总线 -->
+  <g stroke="#e8e4d9" stroke-width="3.5" stroke-linecap="round">
+    <line x1="200" y1="80" x2="760" y2="80"/>
+    <line x1="200" y1="68" x2="200" y2="92"/>
+    <line x1="760" y1="68" x2="760" y2="92"/>
+    <line x1="820" y1="80" x2="1200" y2="80"/>
+    <line x1="820" y1="68" x2="820" y2="92"/>
+    <line x1="1200" y1="68" x2="1200" y2="92"/>
+    <line x1="510" y1="640" x2="1130" y2="640"/>
+    <line x1="510" y1="628" x2="510" y2="652"/>
+    <line x1="1130" y1="628" x2="1130" y2="652"/>
+  </g>
+  <g text-anchor="middle" font-size="22" fill="#e8e4d9">
+    <text x="480" y="58">数据总线（DBUS）</text>
+    <text x="1010" y="58">指令总线（IBUS）</text>
+    <text x="820" y="626">地址总线</text>
+  </g>
+
+  <!-- 总线接入 -->
+  <g stroke="#e8e4d9" stroke-width="3.5" fill="none" stroke-linejoin="round">
+    <line x1="620" y1="80" x2="620" y2="150" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <line x1="995" y1="80" x2="995" y2="150" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M 1200 80 V 660 H 1130 V 690" marker-end="url(#arrow)"/>
+  </g>
+  <g font-size="16" fill="#9c978c">
+    <text x="1186" y="105" text-anchor="end">指令</text>
+  </g>
+
+  <!-- 左侧数据通路：加宽，占画面约三分之一 -->
+  <rect x="40" y="200" width="440" height="650" rx="20" fill="#131518" stroke="#e8e4d9" stroke-width="3.5"/>
+
+  <!-- 数据总线经 C1 缓冲器接到 ALU -->
+  <g stroke="#e8e4d9" stroke-width="3.5" fill="none" stroke-linejoin="round">
+    <line x1="260" y1="80" x2="260" y2="158"/>
+    <line x1="260" y1="182" x2="260" y2="240" marker-end="url(#arrow)"/>
+    <line x1="225" y1="170" x2="240" y2="170" marker-end="url(#arrow-s)"/>
+  </g>
+  <path d="M 242 182 L 260 158 L 278 182 Z" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5" stroke-linejoin="round"/>
+  <text x="220" y="175" text-anchor="end" font-size="17" fill="#9c978c">C1</text>
+
+  <rect x="110" y="240" width="300" height="100" rx="10" fill="#243544" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="260" y="286" text-anchor="middle" font-size="26" font-weight="600" fill="#e8e4d9">算术逻辑单元</text>
+  <text x="260" y="314" text-anchor="middle" font-size="18" fill="#9c978c">（ALU）</text>
+
+  <rect x="110" y="380" width="300" height="190" rx="10" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="260" y="410" text-anchor="middle" font-size="22" font-weight="600" fill="#e8e4d9">通用寄存器</text>
+  <g stroke="#e8e4d9" stroke-width="2.5">
+    <line x1="110" y1="456" x2="410" y2="456"/>
+    <line x1="110" y1="490" x2="410" y2="490"/>
+    <line x1="110" y1="524" x2="410" y2="524"/>
+  </g>
+  <g text-anchor="middle" font-size="20" fill="#e8e4d9">
+    <text x="260" y="445">R0</text>
+    <text x="260" y="479">R1</text>
+    <text x="260" y="513">R2</text>
+    <text x="260" y="552">R3</text>
+  </g>
+
+  <rect x="110" y="610" width="300" height="70" rx="10" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="260" y="640" text-anchor="middle" font-size="22" fill="#e8e4d9">数据缓冲寄存器</text>
+  <text x="260" y="663" text-anchor="middle" font-size="17" fill="#9c978c">（DR）</text>
+
+  <rect x="110" y="730" width="300" height="70" rx="10" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="260" y="760" text-anchor="middle" font-size="22" fill="#e8e4d9">状态字寄存器</text>
+  <text x="260" y="783" text-anchor="middle" font-size="17" fill="#9c978c">（PSW）</text>
+
+  <g stroke="#e8e4d9" stroke-width="3.5" fill="none" stroke-linejoin="round">
+    <!-- 通用寄存器 → ALU：两条单向通路，箭头朝上（参照原图） -->
+    <line x1="180" y1="380" x2="180" y2="340" marker-end="url(#arrow-s)"/>
+    <line x1="340" y1="380" x2="340" y2="340" marker-end="url(#arrow-s)"/>
+    <circle cx="340" cy="360" r="5" fill="#e8e4d9"/>
+    <!-- DR → 通用寄存器：单向通路，箭头朝上（参照原图） -->
+    <line x1="260" y1="610" x2="260" y2="570" marker-end="url(#arrow-s)"/>
+    <!-- 数据总线 ↔ DR -->
+    <path d="M 260 680 V 710 H 490" marker-start="url(#arrow)"/>
+    <!-- ALU 标志位 → PSW：两条从 ALU 左缘流出，绕到下方进入 PSW -->
+    <path d="M 110 270 H 60 V 830 H 300 V 800" marker-end="url(#arrow)"/>
+    <path d="M 110 310 H 80 V 815 H 180 V 800" marker-end="url(#arrow)"/>
+    <!-- 数据总线竖线，另一路经 C2 缓冲器接 ALU ↔ 通用寄存器通路 -->
+    <line x1="490" y1="80" x2="490" y2="820"/>
+    <line x1="340" y1="360" x2="440" y2="360"/>
+    <line x1="470" y1="360" x2="490" y2="360"/>
+    <line x1="460" y1="396" x2="460" y2="384" marker-end="url(#arrow-s)"/>
+  </g>
+  <path d="M 440 342 L 470 360 L 440 378 Z" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5" stroke-linejoin="round"/>
+  <text x="450" y="332" font-size="17" fill="#9c978c">C2</text>
+  <text x="350" y="826" text-anchor="middle" font-size="18" fill="#9c978c">…</text>
+  <text x="500" y="845" font-size="17" fill="#9c978c">通往 I/O 接口</text>
+
+  <!-- 数据缓存：注释放在接入竖线右侧，不与连线重叠 -->
+  <text x="642" y="138" font-size="18" fill="#9c978c">缓存（cache）</text>
+  <rect x="520" y="150" width="200" height="202" rx="8" fill="#24282d"/>
+  <path d="M 520 158 Q 520 150 528 150 H 712 Q 720 150 720 158 V 192 H 520 Z" fill="#131518"/>
+  <rect x="520" y="150" width="200" height="202" rx="8" fill="none" stroke="#e8e4d9" stroke-width="3.5"/>
+  <g stroke="#e8e4d9" stroke-width="2.5">
+    <line x1="520" y1="192" x2="720" y2="192"/>
+    <line x1="620" y1="150" x2="620" y2="352"/>
+  </g>
+  <g stroke="#55524b" stroke-width="2.5">
+    <line x1="520" y1="232" x2="720" y2="232"/>
+    <line x1="520" y1="272" x2="720" y2="272"/>
+    <line x1="520" y1="312" x2="720" y2="312"/>
+  </g>
+  <g text-anchor="middle" font-size="20" fill="#e8e4d9">
+    <text x="570" y="177" font-weight="600">地址</text>
+    <text x="670" y="177" font-weight="600">数据</text>
+    <text x="570" y="218">5</text>
+    <text x="670" y="218">70</text>
+    <text x="570" y="258">6</text>
+    <text x="670" y="258">100</text>
+    <text x="570" y="298">7</text>
+    <text x="670" y="298">66</text>
+    <text x="570" y="338" fill="#9c978c">…</text>
+    <text x="670" y="338" fill="#9c978c">…</text>
+  </g>
+
+  <!-- 指令缓存：注释放在接入竖线右侧，不与连线重叠 -->
+  <text x="1017" y="138" font-size="18" fill="#9c978c">缓存（cache）</text>
+  <rect x="880" y="150" width="230" height="202" rx="8" fill="#24282d"/>
+  <path d="M 880 158 Q 880 150 888 150 H 1102 Q 1110 150 1110 158 V 192 H 880 Z" fill="#131518"/>
+  <rect x="880" y="150" width="230" height="202" rx="8" fill="none" stroke="#e8e4d9" stroke-width="3.5"/>
+  <g stroke="#e8e4d9" stroke-width="2.5">
+    <line x1="880" y1="192" x2="1110" y2="192"/>
+    <line x1="950" y1="150" x2="950" y2="352"/>
+    <line x1="1030" y1="150" x2="1030" y2="352"/>
+  </g>
+  <g stroke="#55524b" stroke-width="2.5">
+    <line x1="880" y1="232" x2="1110" y2="232"/>
+    <line x1="880" y1="272" x2="1110" y2="272"/>
+    <line x1="880" y1="312" x2="1110" y2="312"/>
+  </g>
+  <g text-anchor="middle" font-size="19" fill="#e8e4d9">
+    <text x="915" y="177" font-weight="600">地址</text>
+    <text x="990" y="177" font-weight="600">操作码</text>
+    <text x="1070" y="177" font-weight="600">地址码</text>
+  </g>
+  <g text-anchor="middle" font-size="18" fill="#e8e4d9">
+    <text x="915" y="218">101</text>
+    <text x="990" y="218">MOV</text>
+    <text x="1070" y="218">R0,R1</text>
+    <text x="915" y="258">102</text>
+    <text x="990" y="258">LAD</text>
+    <text x="1070" y="258">R1,6</text>
+    <text x="915" y="298">103</text>
+    <text x="990" y="298">ADD</text>
+    <text x="1070" y="298">R1,R2</text>
+    <text x="915" y="338" fill="#9c978c">…</text>
+    <text x="990" y="338" fill="#9c978c">…</text>
+    <text x="1070" y="338" fill="#9c978c">…</text>
+  </g>
+
+  <!-- 地址寄存器 / 程序计数器 -->
+  <rect x="530" y="420" width="170" height="70" rx="10" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="615" y="452" text-anchor="middle" font-size="22" fill="#e8e4d9">地址寄存器</text>
+  <text x="615" y="475" text-anchor="middle" font-size="17" fill="#9c978c">（AR）</text>
+
+  <rect x="920" y="420" width="170" height="70" rx="10" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="1005" y="452" text-anchor="middle" font-size="22" fill="#e8e4d9">程序计数器</text>
+  <text x="1005" y="475" text-anchor="middle" font-size="17" fill="#9c978c">（PC）</text>
+
+  <g stroke="#e8e4d9" stroke-width="3.5" fill="none" stroke-linejoin="round">
+    <line x1="615" y1="352" x2="615" y2="420" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <line x1="1005" y1="352" x2="1005" y2="420" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <line x1="615" y1="490" x2="615" y2="640" marker-start="url(#arrow)"/>
+    <line x1="1005" y1="490" x2="1005" y2="640" marker-start="url(#arrow)"/>
+    <line x1="1150" y1="455" x2="1090" y2="455" marker-end="url(#arrow)"/>
+  </g>
+  <circle cx="615" cy="640" r="5.5" fill="#e8e4d9"/>
+  <circle cx="1005" cy="640" r="5.5" fill="#e8e4d9"/>
+  <g font-size="16" fill="#9c978c">
+    <text x="631" y="392">地址</text>
+    <text x="1021" y="392">指令</text>
+    <text x="631" y="548">地址</text>
+    <text x="1021" y="548">地址</text>
+  </g>
+  <text x="1160" y="462" font-size="19" fill="#e8e4d9">+1</text>
+
+  <!-- 控制单元与指令寄存器 -->
+  <rect x="590" y="700" width="160" height="80" rx="10" fill="#342f27" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="670" y="733" text-anchor="middle" font-size="22" fill="#e8e4d9">操作控制器</text>
+  <text x="670" y="756" text-anchor="middle" font-size="17" fill="#9c978c">（OC）</text>
+
+  <rect x="780" y="700" width="150" height="80" rx="10" fill="#342f27" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="855" y="746" text-anchor="middle" font-size="22" fill="#e8e4d9">指令译码器</text>
+
+  <rect x="960" y="690" width="230" height="95" rx="10" fill="#131518" stroke="#e8e4d9" stroke-width="3.5"/>
+  <rect x="975" y="705" width="105" height="40" rx="6" fill="#24282d" stroke="#e8e4d9" stroke-width="2.5"/>
+  <rect x="1090" y="705" width="85" height="40" rx="6" fill="#24282d" stroke="#e8e4d9" stroke-width="2.5"/>
+  <text x="1027" y="731" text-anchor="middle" font-size="19" fill="#e8e4d9">操作码</text>
+  <text x="1132" y="731" text-anchor="middle" font-size="19" fill="#e8e4d9">地址码</text>
+  <text x="1075" y="777" text-anchor="middle" font-size="17" fill="#9c978c">指令寄存器（IR）</text>
+
+  <g stroke="#e8e4d9" stroke-width="3.5" fill="none" stroke-linejoin="round">
+    <line x1="960" y1="740" x2="930" y2="740" marker-end="url(#arrow)"/>
+    <line x1="780" y1="740" x2="750" y2="740" marker-end="url(#arrow)"/>
+    <!-- 操作控制器发出的控制信号 C1…Cn -->
+    <line x1="590" y1="718" x2="560" y2="718" marker-end="url(#arrow-s)"/>
+    <line x1="590" y1="734" x2="560" y2="734" marker-end="url(#arrow-s)"/>
+    <line x1="590" y1="750" x2="560" y2="750" marker-end="url(#arrow-s)"/>
+    <line x1="590" y1="766" x2="560" y2="766" marker-end="url(#arrow-s)"/>
+  </g>
+  <g font-size="16" fill="#9c978c">
+    <text x="590" y="690">控制信号</text>
+    <text x="552" y="723" text-anchor="end">C1</text>
+    <text x="552" y="739" text-anchor="end">C2</text>
+    <text x="552" y="755" text-anchor="end">…</text>
+    <text x="552" y="771" text-anchor="end">Cn</text>
+  </g>
+</svg>

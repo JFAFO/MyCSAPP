@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 480" width="1100" height="480" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <!-- 时钟 -->
+  <path d="M 220 100 V 60 H 280 V 100 H 340 V 60 H 400 V 100 H 460 V 60 H 520 V 100 H 580 V 60 H 640 V 100 H 700 V 60 H 760 V 100 H 820 V 60 H 880 V 100 H 940 V 60 H 1000 V 100 H 1060"
+        fill="none" stroke="#1c1b19" stroke-width="3.5" stroke-linejoin="round"/>
+  <text x="210" y="88" text-anchor="end" font-size="19" fill="#1c1b19">CPU 周期</text>
+
+  <!-- 阶段虚线 -->
+  <g stroke="#a9a59b" stroke-width="1.5" stroke-dasharray="5 7">
+    <line x1="220" y1="110" x2="220" y2="420"/>
+    <line x1="340" y1="110" x2="340" y2="420"/>
+    <line x1="460" y1="110" x2="460" y2="420"/>
+    <line x1="580" y1="110" x2="580" y2="420"/>
+    <line x1="700" y1="110" x2="700" y2="420"/>
+    <line x1="820" y1="110" x2="820" y2="420"/>
+    <line x1="940" y1="110" x2="940" y2="420"/>
+    <line x1="1060" y1="110" x2="1060" y2="420"/>
+  </g>
+
+  <!-- 四条指令 -->
+  <g stroke="#1c1b19" stroke-width="3.5">
+    <rect x="220" y="140" width="120" height="52" rx="6" fill="#f7f6f2"/>
+    <rect x="340" y="140" width="120" height="52" rx="6" fill="#f7f6f2"/>
+    <rect x="460" y="140" width="120" height="52" rx="6" fill="#f7f6f2"/>
+    <rect x="580" y="140" width="120" height="52" rx="6" fill="#f7f6f2"/>
+
+    <rect x="340" y="210" width="120" height="52" rx="6" fill="#f7f6f2"/>
+    <rect x="460" y="210" width="120" height="52" rx="6" fill="#f7f6f2"/>
+    <rect x="580" y="210" width="120" height="52" rx="6" fill="#f7f6f2"/>
+    <rect x="700" y="210" width="120" height="52" rx="6" fill="#f7f6f2"/>
+
+    <rect x="460" y="280" width="120" height="52" rx="6" fill="#f7f6f2"/>
+    <rect x="580" y="280" width="120" height="52" rx="6" fill="#f7f6f2"/>
+    <rect x="700" y="280" width="120" height="52" rx="6" fill="#f7f6f2"/>
+    <rect x="820" y="280" width="120" height="52" rx="6" fill="#f7f6f2"/>
+
+    <rect x="580" y="350" width="120" height="52" rx="6" fill="#f7f6f2"/>
+    <rect x="700" y="350" width="120" height="52" rx="6" fill="#f7f6f2"/>
+    <rect x="820" y="350" width="120" height="52" rx="6" fill="#f7f6f2"/>
+    <rect x="940" y="350" width="120" height="52" rx="6" fill="#f7f6f2"/>
+  </g>
+
+  <g text-anchor="middle" font-size="18" fill="#1c1b19">
+    <text x="280" y="173">取指</text><text x="400" y="173">译码</text><text x="520" y="173">执行</text><text x="640" y="173">写回</text>
+    <text x="400" y="243">取指</text><text x="520" y="243">译码</text><text x="640" y="243">执行</text><text x="760" y="243">写回</text>
+    <text x="520" y="313">取指</text><text x="640" y="313">译码</text><text x="760" y="313">执行</text><text x="880" y="313">写回</text>
+    <text x="640" y="383">取指</text><text x="760" y="383">译码</text><text x="880" y="383">执行</text><text x="1000" y="383">写回</text>
+  </g>
+
+  <g font-size="19" fill="#6b6860" text-anchor="end">
+    <text x="200" y="173">指令 1</text>
+    <text x="320" y="243">指令 2</text>
+    <text x="440" y="313">指令 3</text>
+    <text x="560" y="383">指令 4</text>
+  </g>
+</svg>

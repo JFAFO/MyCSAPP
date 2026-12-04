@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 1240" width="1140" height="1240" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e8e4d9"/>
+    </marker>
+  </defs>
+
+  <!-- Encoder：外层框收紧到贴近内部模块 -->
+  <rect x="100" y="390" width="390" height="500" rx="20" fill="#131518" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="100" y="382" font-size="21" fill="#e8e4d9">Encoder</text>
+  <text x="85" y="628" text-anchor="end" font-size="19" font-weight="600" fill="#9c978c">N×</text>
+
+  <g stroke="#e8e4d9" stroke-width="3.5" fill="#243544">
+    <rect x="160" y="780" width="280" height="70" rx="10"/>
+  </g>
+  <g stroke="#e8e4d9" stroke-width="3.5" fill="#24282d">
+    <rect x="160" y="520" width="280" height="80" rx="10"/>
+  </g>
+  <g stroke="#e8e4d9" stroke-width="3.5" fill="#342f27">
+    <rect x="160" y="700" width="280" height="50" rx="10"/>
+    <rect x="160" y="430" width="280" height="50" rx="10"/>
+  </g>
+  <g text-anchor="middle" font-size="20" fill="#e8e4d9">
+    <text x="300" y="822">Multi-Head Attention</text>
+    <text x="300" y="732">Add &amp; Norm</text>
+    <text x="300" y="568">Feed Forward</text>
+    <text x="300" y="462">Add &amp; Norm</text>
+  </g>
+
+  <!-- Decoder -->
+  <rect x="580" y="290" width="420" height="660" rx="20" fill="#131518" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="940" y="282" text-anchor="end" font-size="21" fill="#e8e4d9">Decoder</text>
+  <text x="1015" y="628" font-size="19" font-weight="600" fill="#9c978c">×N</text>
+
+  <g stroke="#e8e4d9" stroke-width="3.5" fill="#243544">
+    <rect x="660" y="780" width="280" height="70" rx="10"/>
+    <rect x="660" y="570" width="280" height="70" rx="10"/>
+  </g>
+  <g stroke="#e8e4d9" stroke-width="3.5" fill="#24282d">
+    <rect x="660" y="380" width="280" height="80" rx="10"/>
+  </g>
+  <g stroke="#e8e4d9" stroke-width="3.5" fill="#342f27">
+    <rect x="660" y="700" width="280" height="50" rx="10"/>
+    <rect x="660" y="500" width="280" height="50" rx="10"/>
+    <rect x="660" y="310" width="280" height="40" rx="10"/>
+  </g>
+  <g text-anchor="middle" font-size="20" fill="#e8e4d9">
+    <text x="800" y="821" font-size="18">Masked Multi-Head Attention</text>
+    <text x="800" y="732">Add &amp; Norm</text>
+    <text x="800" y="612">Multi-Head Attention</text>
+    <text x="800" y="532">Add &amp; Norm</text>
+    <text x="800" y="428">Feed Forward</text>
+    <text x="800" y="337">Add &amp; Norm</text>
+  </g>
+
+  <g stroke="#e8e4d9" stroke-width="3" fill="none" stroke-linejoin="round">
+    <!-- Encoder Output 绕到 Decoder 的 Multi-Head Attention 底边，分两路进入；只在跨栈内竖线处保留一处跨线小弧 -->
+    <path d="M 300 430 V 270 H 545 V 680 H 792 A 8 8 0 0 1 808 680 H 880 V 640" marker-end="url(#arrow)"/>
+    <path d="M 720 680 V 640" marker-end="url(#arrow)"/>
+
+    <!-- Encoder 栈内箭头 -->
+    <line x1="300" y1="780" x2="300" y2="750" marker-end="url(#arrow)"/>
+    <line x1="300" y1="700" x2="300" y2="600" marker-end="url(#arrow)"/>
+    <line x1="300" y1="520" x2="300" y2="480" marker-end="url(#arrow)"/>
+
+    <!-- Decoder 栈内箭头 -->
+    <line x1="800" y1="780" x2="800" y2="750" marker-end="url(#arrow)"/>
+    <line x1="800" y1="700" x2="800" y2="640" marker-end="url(#arrow)"/>
+    <line x1="800" y1="570" x2="800" y2="550" marker-end="url(#arrow)"/>
+    <line x1="800" y1="500" x2="800" y2="460" marker-end="url(#arrow)"/>
+    <line x1="800" y1="380" x2="800" y2="350" marker-end="url(#arrow)"/>
+    <line x1="800" y1="310" x2="800" y2="250" marker-end="url(#arrow)"/>
+
+    <!-- 底部输入 -->
+    <line x1="300" y1="962" x2="300" y2="850" marker-end="url(#arrow)"/>
+    <line x1="800" y1="962" x2="800" y2="850" marker-end="url(#arrow)"/>
+
+    <!-- 残差连接：Encoder 走左侧，Decoder 走右侧（参照原图） -->
+    <path d="M 300 860 H 130 V 725 H 160" marker-end="url(#arrow)"/>
+    <path d="M 300 610 H 130 V 455 H 160" marker-end="url(#arrow)"/>
+    <path d="M 800 860 H 975 V 725 H 940" marker-end="url(#arrow)"/>
+    <path d="M 800 660 H 975 V 525 H 940" marker-end="url(#arrow)"/>
+    <path d="M 800 490 H 975 V 330 H 940" marker-end="url(#arrow)"/>
+  </g>
+  <text x="425" y="255" text-anchor="middle" font-size="17" font-weight="600" fill="#9c978c">Encoder Output</text>
+
+  <!-- Positional Encoding：标注放在分组框之外，不压框线 -->
+  <circle cx="300" cy="990" r="28" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="300" y="999" text-anchor="middle" font-size="24" fill="#e8e4d9">+</text>
+  <line x1="190" y1="990" x2="272" y2="990" stroke="#e8e4d9" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="185" y="996" text-anchor="end" font-size="18" font-weight="600" fill="#9c978c">Positional Encoding</text>
+
+  <circle cx="800" cy="990" r="28" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="800" y="999" text-anchor="middle" font-size="24" fill="#e8e4d9">+</text>
+  <line x1="910" y1="990" x2="828" y2="990" stroke="#e8e4d9" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="915" y="996" font-size="18" font-weight="600" fill="#9c978c">Positional Encoding</text>
+
+  <!-- 嵌入与输入输出 -->
+  <rect x="200" y="1040" width="200" height="60" rx="10" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="300" y="1077" text-anchor="middle" font-size="20" fill="#e8e4d9">Input Embedding</text>
+  <rect x="700" y="1040" width="200" height="60" rx="10" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="800" y="1077" text-anchor="middle" font-size="20" fill="#e8e4d9">Output Embedding</text>
+
+  <g stroke="#e8e4d9" stroke-width="3" fill="none">
+    <line x1="300" y1="1140" x2="300" y2="1100" marker-end="url(#arrow)"/>
+    <line x1="800" y1="1140" x2="800" y2="1100" marker-end="url(#arrow)"/>
+    <line x1="300" y1="1040" x2="300" y2="1018" marker-end="url(#arrow)"/>
+    <line x1="800" y1="1040" x2="800" y2="1018" marker-end="url(#arrow)"/>
+  </g>
+  <text x="300" y="1178" text-anchor="middle" font-size="20" fill="#e8e4d9">Inputs</text>
+  <text x="800" y="1178" text-anchor="middle" font-size="20" fill="#e8e4d9">Outputs (shifted right)</text>
+
+  <!-- 顶部输出 -->
+  <rect x="700" y="200" width="200" height="50" rx="10" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="800" y="232" text-anchor="middle" font-size="20" fill="#e8e4d9">Linear</text>
+  <rect x="700" y="120" width="200" height="50" rx="10" fill="#243544" stroke="#e8e4d9" stroke-width="3.5"/>
+  <text x="800" y="152" text-anchor="middle" font-size="20" fill="#e8e4d9">Softmax</text>
+  <g stroke="#e8e4d9" stroke-width="3" fill="none">
+    <line x1="800" y1="200" x2="800" y2="170" marker-end="url(#arrow)"/>
+    <line x1="800" y1="120" x2="800" y2="100" marker-end="url(#arrow)"/>
+  </g>
+  <text x="800" y="82" text-anchor="middle" font-size="20" fill="#e8e4d9">Output Probabilities</text>
+</svg>

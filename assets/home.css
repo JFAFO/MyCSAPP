@@ -1,0 +1,166 @@
+/* 首页：入口标题、前言 */
+
+/* ---------- 顶部 ---------- */
+.site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  justify-content: flex-end;
+  padding: 18px var(--page-pad);
+  color: var(--ink);
+}
+
+/* ---------- 入口：中间偏左的标题 ---------- */
+.intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100svh;
+  padding: 0 var(--page-pad) 20vh clamp(24px, 18vw, 260px);
+  text-align: left;
+}
+
+.intro .wrap {
+  width: 100%;
+  max-width: none;
+  padding-inline: 0;
+}
+
+.intro__title {
+  margin: 0;
+  font-size: clamp(56px, 10vw, 160px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+/* 向下滑动的引导 */
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: var(--step-small);
+  transform: translateX(-50%);
+}
+
+.scroll-cue svg {
+  width: 14px;
+  height: 22px;
+  animation: cue-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes cue-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* ---------- 通用章节 ---------- */
+.section {
+  padding-block: clamp(72px, 9vw, 120px);
+}
+
+.section-title {
+  margin: 0 0 clamp(28px, 4vw, 48px);
+  font-size: clamp(30px, 3vw, 36px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- 前言 ---------- */
+.preface-section {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.preface-section .section-title {
+  margin-bottom: 0;
+}
+
+.preface-text {
+  max-width: 750px;
+}
+
+.preface-text p {
+  margin: 0 0 1.45em;
+  font-size: calc(var(--prose-size) * var(--reading-zoom));
+  line-height: 1.9;
+}
+
+.preface-link {
+  margin-top: 32px;
+}
+
+/* ---------- 页脚 ---------- */
+.footer {
+  padding-block: 48px 28px;
+}
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer__name {
+  font-size: var(--step-sub);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.footer .text-link {
+  color: var(--ink);
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 900px) {
+  .preface-section {
+    grid-template-columns: 1fr;
+  }
+
+  .preface-section .section-title {
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro {
+    align-items: flex-start;
+    padding: 88px 20px 120px;
+  }
+
+  .intro__title {
+    font-size: 16vw;
+  }
+
+  .section {
+    padding-block: 64px;
+  }
+
+  .footer__inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue svg {
+    animation: none;
+  }
+}

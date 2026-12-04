@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>附录 A：最后的最后 · MyCSAPP</title>
+  <meta name="description" content="MyCSAPP 附录 A：最后的最后。">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("mycsapp-theme");
+      var theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"> <!-- taste-skill-ignore: 代码字体 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@free-fonts/zhuque-fangsong@1.0.0/zhuque-fangsong.min.css">
+  
+  <link rel="stylesheet" href="assets/site.css?v=20261205-1">
+  <link rel="stylesheet" href="assets/chapter.css?v=20261205-1">
+  <link rel="stylesheet" href="assets/book.css?v=20261205-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+  <div class="reading">
+    <aside class="sidebar" data-sidebar>
+      <a class="sidebar__book" href="index.html">
+        <span class="sidebar__name">MyCSAPP</span>
+      </a>
+
+      <button class="sidebar__toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc">
+        目录 <span aria-hidden="true">▾</span>
+      </button>
+
+      <div class="sidebar__drawer" data-drawer>
+        <nav class="sidebar__nav" id="toc" aria-label="全书目录">
+          <ul class="toc">
+            <li><a class="toc__link" href="preface.html">前言</a></li>
+            <li><a class="toc__link" href="chapter-0.html">第0章 在开始之前</a></li>
+            <li><a class="toc__link" href="chapter-1.html">第1章 程序由谁执行</a></li>
+            <li><a class="toc__link" href="chapter-2.html">第2章 程序是怎么被运行的</a></li>
+            <li><a class="toc__link" href="chapter-3.html">第3章 程序是怎么排布的</a></li>
+            <li><a class="toc__link" href="chapter-4.html">第4章 程序是怎么连接的</a></li>
+            <li><a class="toc__link" href="chapter-5.html">第5章 安全的思考</a></li>
+            <li><a class="toc__link is-active" href="appendix-a.html">附录 A：最后的最后</a></li>
+            <li><a class="toc__link" href="appendix-b.html">附录 B：CS 自学指北</a></li>
+            <li><a class="toc__link" href="appendix-c.html">附录 C：名词清单</a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__foot">
+          <div class="sidebar__foot-row">
+            <a href="https://github.com/JFAFO/MyCsapp" target="_blank" rel="noreferrer">GitHub</a>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换明暗主题">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.2"></circle>
+                <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <article class="prose">
+        <h1>附录 A：最后的最后</h1>
+
+<p>我花了很长时间思考应该在最后写一些什么，但直到动笔时也没有想清楚，还是跟一团浆糊一样。或者说，在整个过程中，我也一直在怀疑自己，怀疑自己的语言和内容，怀疑自己这么做的意义。但无论怎么说，都已经写到了这里，那就继续把剩下这些讲出来吧。</p>
+<p>先聊一聊前面的内容。我在课上听这些知识的时候，一头雾水，学到最后通过种种努力基本弄明白后，又觉得是老师的水平太低了。直到自己想把这些讲给别人听，才发现讲清楚这些确实不是一件容易的事。这可能就是这个学科的特点，很难找出一个能够称之为脉络的东西。即使按照正统的发展顺序讲，也只会让基础扎实的人有所收获，初学者会更加的一头雾水。一方面是因为所有的知识一步步深挖下去都与底层的数学物理相关，另一方面也是因为理论与实现中有着巨大的鸿沟。计算机太容易实践了，现在谁没有一台电脑呢？所以老师便毫无顾忌地布置各种实践任务，而这样复杂的系统也就直接在新生面前展开了。没办法，也只能这样，遇着什么不懂的就去学浅浅的一点。等到经历足够的挫折，搞懂了足够多的一点点，你自己开始能将这些慢慢地拼在一起，这时候就可以入门了。这个过程实在是太难受了，对我来说也是如此。我希望能够加速这个拼凑的过程，所以就有了这些内容作为一个大纲。但是，这个积累的过程也是必须的，因而这个大纲注定是残缺的，因为它需要受挫、探究的过程去补全。我一开始想在前面增加一些偏向工业实现方面的内容，但最后还是选择了保持简单。或许有余力但不想接触实践也无需接触实践的读者可以再了解一下下面这些，能够在保持“纸上谈兵”状态的基础上有更深入的认识：</p>
+<ul>
+<li>对底层和操作系统来说，自认为第2章写得相对完整了，而想深入了解操作系统又一定要读代码。所以可以进一步看一下补码的编码规则和运算的具体实现方式，或是命令行和 shell 的实现方式。</li>
+<li>对网络来说，可以了解一下 IP 地址的具体规则、CDN、以及服务器组织这些，比如负载均衡这些。</li>
+<li>最后一章，第一部分基本就是数学，第二部分就是分析代码。唯有关于 AI 的部分，可以深入了解、体验一下 agent，或是从头了解一下发展（需要的数学相对浅）。</li>
+</ul>
+<p>说到最后一章，这好像背离了我在前言中“让初中数学背景的人能读懂”的初衷，但这也实在是没办法。从简单的函数过渡到微积分可是花费了人类上千年的时间，我也没有能力简短地讲清楚。在表达上，从头到尾的文字更是有各种不自然的地方。只能希望有内容能够帮到大家，一点就够了。</p>
+<p>在我开始写第五章的时候，马斯克在推特上确认了 Anthropic 在密码学上可能取得重大成果的小道消息。有人说是针对大整数分解的特定算法，能够破解 RSA 加密 …… AI 已经毫无争议地成为了我们日常生活的一部分，并且推动着这个世界朝着一种难以预测的方向前进。之前 AI 爆破数学的时候，我好像还能事不关己，确实是解决了难题，但真正影响生活还很远。但在这里，如果它真正找到了破解公钥体系的方法，造成的影响就不好估量了，这是对整个社会认证体系的冲击。当然我相信社会能够做出调整应对这种变化，毕竟从 RSA 在五六十年前出现以来，密码学没有停止发展，但这个对社会冲击的余波落到个体身上所带来的不幸已经无法避免了。虽然但是，我个人对 AI 的发展还是没有特别乐观。感觉现在的大模型已经在语言空间上有能力去实现全部的智能，而对于与物理世界相关的部分，却进展有限。这里不光是指具身智能这种能够直接进行交互的，也包括与物理规律相关的研究。因为能获取的数据有限，语言模型不能很好地去拟合生成相关的内容。另一方面，模型本身的可靠性也不足以支撑更广泛的应用，这是 Transformer 本身的原因，可解释性方面的研究也是十分初级。此外，大模型在数学上取得的成果也是这些公司耗费了很大的开销采集数据而实现的，但这种能力提升的模式真的能迁移到其他领域上吗？模型能力的泛化和多领域能力的保持仍然是需要研究的问题。当然，我也期待看到在算法、架构、或模型交互上重大革新，否则感觉很难再出现像 agent 出现时那种开天辟地的场面。但即使 AI 停滞在当前的水平，也带来了很多的变化，并且受到一部分人群的反对。我总感觉，那些让我们讨厌的，远在 AI 之前就已经影响着、改变着这个世界了。</p>
+<p>在电影《大独裁者》中，卓别林饰演的理发师发表了他最后的演讲：“我们飞速发展，却又固步自封。本该给我们带来富足的机械，却让大家陷入贫困。我们的知识使我们自负消极。我们圆滑却刻板无情，我们思虑多但感受少。” 这本是反战的宣言，但好像成为了我们时代的写照。又或者说，战争好像从未停止。哲学家们可能会有理论去描述，但我对此一无所知。我看到的是互联网上的征伐，有些人为存在而辩护，有些人为辩护而存在，而逻辑、道德这些，又不知道被放到了哪里。所有人都在戏谑地调侃，所有人又都在被冒犯，没有了绝对的大手，又互相掐起了脖子。我不知道问题出在哪，但或许人类就是一种需要“塔塔开”的生物。那在现实中呢？沉默着、坚硬着的不知是制度还是人。有的人想做出改变，又像流星一样对撞在一起，重新变成一坨凝滞的、静止的。比如在大学里，这种东西叫考核。学生需要考核，老师更需要考核，老师的考核也会变成对学生的考核。人家也有道理啊，你不完成指标怎么给你名额/经费，怎么说明你没有浪费。但是，学校的创立难道是为了避免浪费吗？那怎么又成了如今的图景？或许是我们的国家还是不够富足吧，让条件变得好一点才是更多人的目标。无论如何，最后就形成了这样的局面。社会也在宣传这样通过各种“考核”的人，却鲜少提及考核的过程或者失败的那些人。对社会的前进来说，这也许不重要，但这一切又只是为了前进吗？</p>
+<p>最后，聊一聊我自己吧。我算是幸运地成长在一个各种资源都很丰富的大城市，高考之前都还挺顺的，上了很好的高中。其实高考也还可以，考的这个学校至少在计算机行业算是有口皆碑。但是，真正“阻碍”我的是来自内心的东西，差不多算是《在轮下》的优绩主义遗毒、《局外人》的荒诞和空虚以及“他人即地狱”的疏离和敏感（其实对这些也没有特别了解或全部看懂，但就是借此表达一下）。对于这些，我的父母没有办法帮助我，他们从小城市和农村通过高考来到这里，经历了可以说是中国历史上最快发展的一段时间，自然难以理解。而这些文学作品，很遗憾，我的阅读能力也不足以让我从其中获得慰藉。当然，我不是没有朋友，但这种半睡半醒时才会愈发浓郁的哀伤自然更是难以诉说。那就任由时间流逝吧，慢慢沉淀为心底里的悲凉。</p>
+<p>本来想讨论些更具体的社会现象或个人经历，比如和 AI 恋爱这种，但是写的时候又觉得怎么都不对。可能就像上一段展现的，对我来说，有些表达，无论是批评还是赞美，就是写不出来，就是会有一种没来由的羞于启齿。也就是只能这样了，无论如何，祝看到这里的读者能拥有相对幸福的人生。</p>
+<p class="date">2026.12.4</p>
+      </article>
+
+      <nav class="pager" aria-label="章节导航">
+        <a class="pager__link" href="chapter-5.html"><span class="pager__label">上一页</span><span class="pager__title">← 第5章 安全的思考</span></a>
+        <a class="pager__link pager__link--next" href="appendix-b.html"><span class="pager__label">下一页</span><span class="pager__title">附录 B：CS 自学指北 →</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="assets/site.js?v=20261205-1" defer></script>
+</body>
+</html>

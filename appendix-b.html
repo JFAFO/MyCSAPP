@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>附录 B：CS 自学指北 · MyCSAPP</title>
+  <meta name="description" content="MyCSAPP 附录 B：CS 自学指北。">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("mycsapp-theme");
+      var theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"> <!-- taste-skill-ignore: 代码字体 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@free-fonts/zhuque-fangsong@1.0.0/zhuque-fangsong.min.css">
+  
+  <link rel="stylesheet" href="assets/site.css?v=20261205-1">
+  <link rel="stylesheet" href="assets/chapter.css?v=20261205-1">
+  <link rel="stylesheet" href="assets/book.css?v=20261205-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+  <div class="reading">
+    <aside class="sidebar" data-sidebar>
+      <a class="sidebar__book" href="index.html">
+        <span class="sidebar__name">MyCSAPP</span>
+      </a>
+
+      <button class="sidebar__toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc">
+        目录 <span aria-hidden="true">▾</span>
+      </button>
+
+      <div class="sidebar__drawer" data-drawer>
+        <nav class="sidebar__nav" id="toc" aria-label="全书目录">
+          <ul class="toc">
+            <li><a class="toc__link" href="preface.html">前言</a></li>
+            <li><a class="toc__link" href="chapter-0.html">第0章 在开始之前</a></li>
+            <li><a class="toc__link" href="chapter-1.html">第1章 程序由谁执行</a></li>
+            <li><a class="toc__link" href="chapter-2.html">第2章 程序是怎么被运行的</a></li>
+            <li><a class="toc__link" href="chapter-3.html">第3章 程序是怎么排布的</a></li>
+            <li><a class="toc__link" href="chapter-4.html">第4章 程序是怎么连接的</a></li>
+            <li><a class="toc__link" href="chapter-5.html">第5章 安全的思考</a></li>
+            <li><a class="toc__link" href="appendix-a.html">附录 A：最后的最后</a></li>
+            <li><a class="toc__link is-active" href="appendix-b.html">附录 B：CS 自学指北</a></li>
+            <li><a class="toc__link" href="appendix-c.html">附录 C：名词清单</a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__foot">
+          <div class="sidebar__foot-row">
+            <a href="https://github.com/JFAFO/MyCsapp" target="_blank" rel="noreferrer">GitHub</a>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换明暗主题">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.2"></circle>
+                <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <article class="prose">
+        <h1>附录 B：CS 自学指北</h1>
+
+<p>这部分的内容是写给希望系统学习计算机相关知识的读者。我没能力提供全面的经验，但至少在有些方面能够提供一些有用的教训。因而，我这里推荐一个网站：<a href="https://csdiy.wiki/">csdiy</a> 。它是由北京大学的同学创建并维护的，成体系地总结了各方面的课程，想要自学计算机的应该都或多或少地听说过。下面，我主要会提到一些我亲自学习过的课程（都在这个网站里面），说一说我自己的感受，不全面的地方以及具体的链接都可以参考这个网站或直接问 AI。这里我讲的不是针对有功利目标的学习方法，比如应对考研或者面试，我也十分不擅长此事。这里讲的，也是延续我整本书的思路，是一个尽可能平稳上升的、能够深入本质的学习过程。</p>
+<p>从上一个附录中的内容可以看到，我对计算机教育本身就没有什么信心，对国内的大学里的教学安排更是如此。我觉得这本身就是一个适合天赋驱动或者兴趣驱动学习的专业，但因为互联网高薪的标签而被很多人选做了自己的专业。而对于后者，很多人也都持相同观点，比如上面这个网站的作者。因此，自学的重要性也就不言而喻了。</p>
+<p>我还是建议初学者学习 C 语言，因为它是最贴近底层的，更是理解底层的一把钥匙。之后，就需要了解程序的编译、执行、运行时，也就是我这本书第2章的内容，你也可以参考正版的 CSAPP 。它作为 CMU 15-213 的教材在 csdiy 中也有介绍。我个人觉得它的内容排布有些问题，一部分内容太深了，就像我在前言中说的。这里面的实验也很经典，但难度比较大。可以把它当成工具书，在需要的时候看对应的内容。然后，是一系列基础工具，包括 bash、git、docker 等。我这里推荐 MIT 的 Missing-Semester ，这个课在 2026 年最新的版本还教了如何使用 Claude Code 这样的 agent 的工具。同时，还需要熟悉一下 Python，可以跟 UCB CS61A 写写小项目，至少能看得懂 AI 写的代码。这样基本就具备了去学习计算机下分支领域的基本能力。实话讲，随着 agent 的普及，这些基础的知识变得越来越不重要了，但还是需要先在脑子里把它们挂一个号。等到 agent 用到它们的时候，能够大概明白它在干什么。补充一点，这个时候最好对计算机网络和操作系统的基础内容有所了解，这本书里的知识便足矣。</p>
+<p>最后，我来列举一些更深入方向上的学习资源：</p>
+<ul>
+<li>
+<p>操作系统：这个主要是跟课内学的。我看过几节 jyy 老师在南京大学讲的操作系统课，但感觉更多是串联的作用。蒋老师对教学很有激情也很深入，但感觉不够新手友好。当然，绝对的新手友好对计算机本身就是伪概念。然后我还自主阅读了 MIT 6.1810 课程配套的简易操作系统的源码和对应手册，感觉很受用，<a href="https://github.com/JFAFO/xv6_with_annotation">这里</a>有我在阅读过后进行过中文标注的源码。</p>
+</li>
+<li>
+<p>网络渗透：课内对这方面的帮助近乎于零，唯一作用就是逼迫你自学。这也不是我以后要做的方向，所以只是略知一二。但这里强烈推荐 ASU CSE365 ，课程会假设你连 HTTP 都不懂，开始讲解网络安全知识。但更重要的是配套的靶场 pwn.college ，足够简单方便还免费，对新手提升自信心维持兴趣十分重要。</p>
+<blockquote>
+<p>说到这里，十分推荐做一些 fancy 但没啥用的小东西，比如个人网页或者终端的美化。学习太枯燥了，需要一些提升幸福感的小事让自己觉得学有所用。</p>
+</blockquote>
+</li>
+<li>
+<p>人工智能：机器学习入门是学吴恩达的 Stanford CS229 。深度学习和 Transformer 的入门靠的是这本书：<a href="https://zh.d2l.ai/">《动手学深度学习》</a> ，然后基本就靠拷打 AI 学习了。但也推荐以下这些看过部分的（主要是大语言模型的）：</p>
+<ul>
+<li><a href="https://cs336.stanford.edu/">Stanford CS336</a></li>
+<li><a href="https://posttrain.gaozhijun.me/">大语言模型后训练实践</a></li>
+</ul>
+<blockquote>
+<p>后面几个 csdiy 上没有，所以就给了链接。大模型这块主要靠读论文和一些研究网站，具体哪些还是请教 AI 吧。</p>
+</blockquote>
+</li>
+</ul>
+      </article>
+
+      <nav class="pager" aria-label="章节导航">
+        <a class="pager__link" href="appendix-a.html"><span class="pager__label">上一页</span><span class="pager__title">← 附录 A：最后的最后</span></a>
+        <a class="pager__link pager__link--next" href="appendix-c.html"><span class="pager__label">下一页</span><span class="pager__title">附录 C：名词清单 →</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="assets/site.js?v=20261205-1" defer></script>
+</body>
+</html>

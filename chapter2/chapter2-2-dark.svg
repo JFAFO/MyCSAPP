@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 720" width="820" height="720" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e8e4d9"/>
+    </marker>
+  </defs>
+
+  <rect x="250" y="80" width="250" height="560" rx="8" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5"/>
+  <g stroke="#e8e4d9" stroke-width="2.5">
+    <rect x="250" y="80" width="250" height="80" fill="#24282d"/>
+    <rect x="250" y="160" width="250" height="140" fill="#243544"/>
+    <rect x="250" y="300" width="250" height="140" fill="#342f27"/>
+    <rect x="250" y="440" width="250" height="80" fill="#24282d"/>
+    <rect x="250" y="520" width="250" height="60" fill="#24282d"/>
+    <rect x="250" y="580" width="250" height="60" fill="#24282d"/>
+  </g>
+  <rect x="250" y="80" width="250" height="560" rx="8" fill="none" stroke="#e8e4d9" stroke-width="3.5"/>
+
+  <g text-anchor="middle" font-size="18" fill="#e8e4d9">
+    <text x="375" y="112">command-line arguments</text>
+    <text x="375" y="134">and environment variables</text>
+    <text x="395" y="242">stack</text>
+    <text x="395" y="382">heap</text>
+    <text x="375" y="478">uninitialized data</text>
+    <text x="375" y="500">(bss)</text>
+    <text x="375" y="558">initialized data</text>
+    <text x="375" y="618">text</text>
+  </g>
+
+  <g stroke="#e8e4d9" stroke-width="3" fill="none">
+    <line x1="350" y1="180" x2="350" y2="280" marker-end="url(#arrow)"/>
+    <line x1="350" y1="420" x2="350" y2="320" marker-end="url(#arrow)"/>
+    <line x1="180" y1="640" x2="180" y2="80" marker-end="url(#arrow)"/>
+  </g>
+
+  <g stroke="#e8e4d9" stroke-width="2.5" fill="none">
+    <path d="M 512 80 Q 530 80 530 120 Q 530 160 512 160"/>
+    <path d="M 512 160 Q 530 160 530 230 Q 530 300 512 300"/>
+    <path d="M 512 300 Q 530 300 530 370 Q 530 440 512 440"/>
+    <path d="M 512 440 Q 530 440 530 480 Q 530 520 512 520"/>
+    <path d="M 512 520 Q 530 520 530 580 Q 530 640 512 640"/>
+  </g>
+
+  <g font-size="16" fill="#9c978c">
+    <text x="548" y="108">set up by exec</text>
+    <text x="548" y="128">at program start</text>
+    <text x="548" y="224">stack grows down</text>
+    <text x="548" y="364">heap grows up</text>
+    <text x="548" y="478">initialized to zero</text>
+    <text x="548" y="498">by exec</text>
+    <text x="548" y="568">read from program</text>
+    <text x="548" y="588">file by exec</text>
+  </g>
+
+  <g font-size="18" fill="#9c978c">
+    <text x="232" y="66" text-anchor="end">high address</text>
+    <text x="232" y="658" text-anchor="end">low address</text>
+    <text x="165" y="370" text-anchor="end">address increases</text>
+  </g>
+</svg>

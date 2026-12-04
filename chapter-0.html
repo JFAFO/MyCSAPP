@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第0章 在开始之前 · MyCSAPP</title>
+  <meta name="description" content="MyCSAPP 第0章 在开始之前。">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("mycsapp-theme");
+      var theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"> <!-- taste-skill-ignore: 代码字体 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@free-fonts/zhuque-fangsong@1.0.0/zhuque-fangsong.min.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="assets/site.css?v=20261205-1">
+  <link rel="stylesheet" href="assets/chapter.css?v=20261205-1">
+  <link rel="stylesheet" href="assets/book.css?v=20261205-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+  <div class="reading">
+    <aside class="sidebar" data-sidebar>
+      <a class="sidebar__book" href="index.html">
+        <span class="sidebar__name">MyCSAPP</span>
+      </a>
+
+      <button class="sidebar__toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc">
+        目录 <span aria-hidden="true">▾</span>
+      </button>
+
+      <div class="sidebar__drawer" data-drawer>
+        <nav class="sidebar__nav" id="toc" aria-label="全书目录">
+          <ul class="toc">
+            <li><a class="toc__link" href="preface.html">前言</a></li>
+            <li><a class="toc__link is-active" href="chapter-0.html">第0章 在开始之前</a>
+              <ul class="toc__sub">
+                <li><a class="toc__link" href="chapter-0.html#sec-1">0x00  一些数学</a></li>
+                <li><a class="toc__link" href="chapter-0.html#sec-2">0x01  一些计算机</a></li>
+                <li><a class="toc__link" href="chapter-0.html#sec-3">0x02 一些编程</a></li>
+              </ul></li>
+            <li><a class="toc__link" href="chapter-1.html">第1章 程序由谁执行</a></li>
+            <li><a class="toc__link" href="chapter-2.html">第2章 程序是怎么被运行的</a></li>
+            <li><a class="toc__link" href="chapter-3.html">第3章 程序是怎么排布的</a></li>
+            <li><a class="toc__link" href="chapter-4.html">第4章 程序是怎么连接的</a></li>
+            <li><a class="toc__link" href="chapter-5.html">第5章 安全的思考</a></li>
+            <li><a class="toc__link" href="appendix-a.html">附录 A：最后的最后</a></li>
+            <li><a class="toc__link" href="appendix-b.html">附录 B：CS 自学指北</a></li>
+            <li><a class="toc__link" href="appendix-c.html">附录 C：名词清单</a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__foot">
+          <div class="sidebar__foot-row">
+            <a href="https://github.com/JFAFO/MyCsapp" target="_blank" rel="noreferrer">GitHub</a>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换明暗主题">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.2"></circle>
+                <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <article class="prose">
+        <h1>第0章 在开始之前</h1>
+
+<p>首先要介绍的是理解计算机需要的最基本的概念和思想，它们是我们构建并理解整个体系的前提。就像前言中提到的那样，它们很多是诉诸直觉的，但我们需要找到一个比较明确的概念去描述，进而以此为基础组成更加复杂的系统。</p>
+<blockquote>
+<p>要说明一下，在这一章和之后的所有章节中，我提出定义和概念的描述几乎一定是不标准、不严谨的，夹杂了大量的个人理解，只是希望能够留下一个更直观更容易理解的印象，严谨学术的定义需要大家在专业教材和实践中学习。</p>
+</blockquote>
+<h2 id="sec-1">0x00  一些数学</h2>
+<p>客观来讲，数学这个学科算是计算机基础中的基础，计算机中的一切都离不开数学。但如果只是去理解计算机，而不考虑具体的实现与优化，并且跳开机器学习、密码学、图形学等领域，就只需要简单且有限的数学了。</p>
+<p>首先要说的是 <strong>集合（set）</strong> ，集合几乎是数学中最基础的概念。由它开始，数学的研究能够从具体的数扩展到各种抽象对象。</p>
+<blockquote>
+<p><strong>集合：</strong>集合就是对任意的若干个“东西”的统称，这些“东西”称为<strong>集合的元素</strong>。</p>
+<ul>
+<li>元素之间不需要有任何的关联，比如一个集合可以同时包含一只大象和一箱拖鞋。但很明显，通常我们讨论集合中元素同属于相同的类别或有相同的特征。</li>
+</ul>
+<p>在数学上，集合中的元素一般会是数字或抽象符号，在计算机中，这些元素也可以是指令、状态等。</p>
+<ul>
+<li>集合要求所有元素是 <strong>相异的</strong> ，也就是要求一个集合中的元素互不重复。</li>
+</ul>
+</blockquote>
+<p>同时，还有一个相似的概念，<strong>空间（space）</strong> 。</p>
+<blockquote>
+<p><strong>空间：</strong>空间描述了一个<strong>由所有具有某个特征的元素</strong>组成的集合，也就是说它可以包含所有具有一类特征的集合。比如说一个集合 <code>(1,2,3)</code>，这个集合中有三个自然数作为它的全部元素，此时它就只是一个集合而不是空间，因为它没有包含所有具有“自然数”这个特征的元素，而所有自然数组成的集合 $N$ 就可称为一个空间。</p>
+</blockquote>
+<p>有了集合以后，我们可以在集合上定义更复杂的“关系”或者“操作”，这被称为 <strong>映射（map）</strong> 。我认为这是最具计算机特点的数学概念，与之后要介绍的<em>抽象</em>有着异曲同工之妙。</p>
+<blockquote>
+<p><strong>映射：</strong>映射指的两个集合中元素的对应关系，就像集合一样，这种对应关系没有任何的限制，但我们倾向于去研究有着良好规律的映射，比如 $y=x+1$ 这种简单函数就描述了一个这样的映射。</p>
+<p>数学上，映射的对应方向只需要是单一的，记为 $f: X \to Y$ ，也就是从集合 $X$ 到集合 $Y$ 的一个映射。进一步可有以下特殊的三类：</p>
+<ul>
+<li>单射（Injective / One-to-One）<ul>
+<li>定义：集合 $X$ 中不同的元素，在 $Y$ 中对应的元素也不同。</li>
+<li>特点：不存在“多对一”的情况；允许 $Y$ 中有元素未被映射到。</li>
+</ul>
+</li>
+<li>
+<p>满射（Surjective / Onto）</p>
+<ul>
+<li>定义：集合 $Y$ 中的每一个元素，都是集合 $X$ 中至少一个元素的像。</li>
+<li>特点： $Y$ 中的所有元素都被覆盖；允许“多对一”。</li>
+</ul>
+</li>
+<li>
+<p>双射 / 一一映射（Bijective / One-to-One Correspondence）</p>
+<ul>
+<li>定义：既是 <strong>单射</strong> 又是 <strong>满射</strong> 的映射。</li>
+<li>特点：$X$ 与 $Y$ 的元素之间建立了完美的“一对一”且“无遗漏”的对应关系。只有双射才存在逆映射。</li>
+</ul>
+</li>
+</ul>
+</blockquote>
+<p>同时，在计算机中使用“映射”这个词的时候，我们更关注的是<strong>这种对应关系的存在</strong>，而不是一定要弄清映射的具体规则。</p>
+<p>然后是 <strong>二进制（binary）</strong>（这或许不太算数学）。这里需要先澄清一下<strong>数</strong>和<strong>数字</strong>的区别，<strong>数</strong>是对数量的一种抽象性概念性的描述，而<strong>数字</strong>则是为记录<strong>数</strong>而创造的符号。因为这种抽象的数本身的数量是无限的，所以我们不能给每一个数都创造一个独立的符号（也就是数字）来记录，因此便发明了<strong>进制</strong>，让数字在不同的位置表示不同的大小。</p>
+<blockquote>
+<p><strong>二进制：</strong>二进制中只有两个数字，也就是1和0，使用“逢二进一”的规则。每一位上的数表示的是2的若干次方，比如：</p>
+<img class="diagram-light" src="chapter0/chapter0-1-light.svg" alt="二进制位权示例：10101 等于 16 + 0 + 4 + 0 + 1 = 21">
+<img class="diagram-dark" src="chapter0/chapter0-1-dark.svg" alt="">
+<p>具体的计算规则也就是：</p>
+<ul>
+<li>$0 + 0 = 0$</li>
+<li>$0 + 1 = 1$</li>
+<li>$1 + 0 = 1$</li>
+<li>$1 + 1 = 10$（向高位进1，本位留0）</li>
+</ul>
+</blockquote>
+<p>二进制每一位上的状态都只有两种，能更好的被电路中的电压在物理世界中表出，这也就是它被计算机使用的原因。这只需要一个高电压与低电压，若仍使用十进制并用电压表示，需要十个不同级别的强度，使得难以检测与区分，再加上电路传输的损耗与元件最高电压的限制，使得工程上几乎无法实现。</p>
+<p>但是二进制也就注定了它的信息密度比较低，因为需要更多的位数表示同一个数。因而在实践中，经常用 <strong>十六进制（hexadecimal，简称hex）</strong> 的方式来表示二进制串。</p>
+<blockquote>
+<p><strong>十六进制：</strong>每一位可以是 0～15，使用大写字母 A～F 来表示 10～15。在计算机中，使用前缀 <code>0x</code> 来表示紧接着的数使用十六进制表示的</p>
+</blockquote>
+<p>十六进制的每一位对应了二进制的四位，也不用考虑进位，这对于计算机是一个十分简单的映射，而十进制的转化则需要特定的算法与循环，开销很大。</p>
+<h2 id="sec-2">0x01  一些计算机</h2>
+<p>在解决一个复杂的问题时，自然想到的就是能否将其拆分成若干个小的问题，进而分工解决。但这个过程中会遇到种种关于问题边界与相互配合的问题，因而计算机领域提出了 <strong>抽象（abstract）</strong> 。</p>
+<blockquote>
+<p><strong>抽象：</strong>抽象可被看作在不同的模块需要相互配合的时候，当前模块需要了解的关于其他模块的信息，进一步的，其他模块在当前模块视角下就会被单纯视作或者说“<strong>抽象为</strong>”提供某些资源的工具。</p>
+<p>比如一个生产水果罐头的流水线，负责装罐的机器只关心如何把水果放到罐子里，而不关心水果是怎么被摘下来的。进而，所有在装罐之前的步骤的作用，在它眼里，抽象为“在指定位置放上水果和罐子的系统”。</p>
+</blockquote>
+<p>在实际场景中，很多模块在接受其他模块提供资源支持的同时，还在为另一些模块提供资源。因此，这个模块就可以被抽象为“接受了某些资源后又提供了某些资源”。这不正是一种映射吗？只要我在“可接受的资源”组成的空间选定一个元素，它就会得到一个在“可提供的资源”组成的空间中的另一个元素。因此，类似的抽象有时也被理解成一种（非数学上的）映射。还有，这里面“可提供的资源”通常由被称为 <strong>接口（interface）</strong> 的东西提供。</p>
+<blockquote>
+<p>要补充几点：</p>
+<ul>
+<li>
+<p>接口是“提供资源的管道”，这里它一些时候提供的是<em>信息</em>，而另一种普遍的情况是接口提供的是<em>工具和服务</em>，也就是说它通常是接受某些输入后才会提供对应的结果。</p>
+</li>
+<li>
+<p>接口这个称呼就是一个复杂模块被抽象后的结果，也就是我们忽视了这个模块的内部结构，只认为它是一个这样的资源提供者。这也就是前面这句</p>
+<blockquote>
+<p><em>在计算机中使用“映射”这个词的时候，我们更关注的是<strong>这种对应关系的存在</strong>，而不是一定要弄清映射的具体规则。</em></p>
+</blockquote>
+<p>的含义。</p>
+</li>
+<li>
+<p>通常见到的接口被称为 <strong>应用程序接口（Application Programming Interface，简称API）</strong> ，但就像全称所指明的，它是软件程序层面的接口，而并不泛指所有的接口。</p>
+</li>
+</ul>
+</blockquote>
+<p>既然知道了这样一种在分解复杂问题过程中用到的重要思想，下面就需要了解对计算机，具体是怎么分解的。</p>
+<p>首先要明确的是，计算机的功能不止于计算，就像我们通常不认为普通的计算器是计算机一样。计算机至少还要具备“存储”（保存计算结果）以及“控制”（按照命令执行计算）的功能，只有三者配合才能实现最基本的功能。考虑到这些，就有了<strong>冯诺伊曼架构（von Neumann architecture）</strong>。</p>
+<blockquote>
+<p><strong>冯诺伊曼架构：</strong>它认为计算机由存储器、运算器、控制器、输入设备和输出设备，前三者分别负责存储、运算和控制。</p>
+<img class="diagram-light" src="chapter0/chapter0-2-light.svg" alt="冯诺伊曼架构示意：输入设备、存储器、运算器、控制器与输出设备之间的数据流">
+<img class="diagram-dark" src="chapter0/chapter0-2-dark.svg" alt="">
+<p>对于个人电脑来说：</p>
+<ul>
+<li>运算器和控制器被集成在 CPU（Central Processing Unit，中央处理器）中（CPU 中也包括一点存储，但更多被认为是运算器的一部分）</li>
+<li>存储器由内存实现。内存是电脑运行的实时存储，断电以后就会数据消失。</li>
+<li>输入/输出设备体现为鼠标、键盘、屏幕、音响等，其中比较特殊的是磁盘或者固态存储（也被称为外存），它负责在运行之外的时间永久存储信息。运行时会实时的将外存中需要的内容调入内存。</li>
+</ul>
+</blockquote>
+<p>当然，计算机在后续的发展中也出现过一些其他的架构，比如说分离数据存储和命令存储的哈佛架构，但整体来说并没有脱离冯诺伊曼的思路。</p>
+<p>最后，即使找到了应对系统复杂性的方法，但还有一个必须解决的问题，那就是如何用电信号表示真实的世界。在前面，我们说电信号可用0和1表示，因而，问题就变成了如何用0和1表示真实世界。这是一个很复杂的问题，解决这个问题的方法被称为<strong>编码（encoding）</strong>。</p>
+<blockquote>
+<p><strong>编码：</strong>将信息转换成某种特定表示形式的过程。在计算机中，就是转化为用0和1表示。它是一种解读数据的方式和规范，其中可以包含复杂的结构和层次（一个可执行文件某种程度上也可以理解为是对所有相关资源与执行步骤的编码），而不只是一种简单的一对一的映射（比如十进制的数字被映射为二进制）。</p>
+</blockquote>
+<p>这里还有再补充一下编码或者说整个计算机操作的基本单位：</p>
+<blockquote>
+<p>具体而言，用在编码长度的表示，计算机的运算长度、通信长度（一次通信的量）、存储长度的表示</p>
+</blockquote>
+<ul>
+<li>
+<p>一位的二进制位称为 <strong>比特（bit，简称b）</strong> 。</p>
+</li>
+<li>
+<p>八位的二进制位，也就是八比特 8b，合在一起称为 <strong>字节（byte，简称B）</strong> 。</p>
+<blockquote>
+<p>结合之前提到的，就可以用两个十六进制数字表示一个字节</p>
+</blockquote>
+</li>
+<li>
+<p>之后的单位都是字节的若干倍，比如 <strong>KB（kilobyte）</strong>、<strong>MB（megabyte）</strong> 等，但这里的倍数与常见的其他单位的倍数关系不同。通常来说，<strong>K</strong> 对应 1000， <strong>M</strong> 对应 1,000,000，也就是说两个单位之间差 $10^3$ 倍。但计算机中用 $2^{10}$ 即 1024 代替了 $10^3$ ，也就是说 $1\mathbf{MB} = 1024 \mathbf{KB} = 1024^2\mathbf{B}$ 。</p>
+</li>
+</ul>
+<h2 id="sec-3">0x02 一些编程</h2>
+<p>虽然我尽量在后续的内容中不引用具体的程序，但是关于编程语言的知识还是无法被完全绕过的，因为它的语法直接对应着计算机底层的行为，也标明了计算机的能力边界。因此，我在这里会简单的讲一些 C 语言的知识，以便更好地描绘计算机底层的面貌。</p>
+<p>首先，所有计算机语言的核心操作对象几乎都是 <strong>变量（variable）</strong> ，可以把它理解成一个存储空间：本身没有任何的内容，但可以被赋予内容。就像机场的行李柜一样，这个空间也有大有小，不是所有不同内容都能放在相同的空间中。这种空间和存储内容的类别被称为 <strong>类型（type）</strong> 。</p>
+<blockquote>
+<p>这里的类型在底层上有两个含义：</p>
+<ul>
+<li>一是存储这种数据的空间的大小，也就是这种类型变量的大小</li>
+<li>二是这种数据在这个空间内的存储格式，也就是它的编码方式</li>
+</ul>
+</blockquote>
+<p>具体而言，有以下几个常用的类型</p>
+<ul>
+<li>
+<p><code>int</code> ：常用的整数类型。</p>
+</li>
+<li>
+<p><code>unsigned int</code> ：只能表示正整数和0。</p>
+<blockquote>
+<p>这里两个都有一个 <code>int</code> ，一是代表两者都表示 integer（整数的英文），二是暗示了两者的存储空间是相同的。而后者不需要表示负整数，因此在空间相同的情况下，可以想到，对于正整数，它的表示范围是更大的。自然的，两者的编码方式就不会相同了，这就对应了类型在底层上的两个含义。</p>
+</blockquote>
+</li>
+<li>
+<p><code>float</code> ：用于表示小数。</p>
+</li>
+<li>
+<p><code>char</code> ：用于表示字符。</p>
+</li>
+</ul>
+<p>这样，创建一个变量的语句就是：</p>
+<pre><code class="language-c">int i = 1;
+</code></pre>
+<ul>
+<li>这里变量名 i 是自己任意定义的，当然有些限制。</li>
+<li><code>=</code> 在所有编程语言中的含义都是 <strong>赋值</strong> ，也就是把右边的值给予左边，因此，左边必须是一个变量。</li>
+<li><code>;</code> 是 C 语言中标志语句结束的符号。</li>
+</ul>
+<p>类型系统还有两种重要的情形：</p>
+<ul>
+<li>
+<p>一是既然变量作为存储空间，就一定有一个对它的唯一标识，否则计算机也无法找到它。那这个编号信息也可以作为一种数据被存储，这称为 <strong>地址（address）</strong> 。</p>
+</li>
+<li>
+<p>二是怎么解决若干相关联的变量。最常见的情况是对字符的处理，对于一个单词或者句子，比如 “computer” ，总不能使用八个完全独立的变量去处理吧。对于这种连续的存储，计算机语言提供了一种称为 <strong>数组（array）</strong> 的数据类型。它依附于其他的类型存在，将单个该类型的扩展成指定数量的空间，并通过 <strong>下标</strong> 来调用：</p>
+<p><code>c
+int a[3];   // 数组a的长度为3
+a[1]=1;     // 几乎所有语言的数组下标都是从0开始，因而这句是把数组a的第二个元素赋值为1</code></p>
+</li>
+</ul>
+<p>接下来，我们就可以对变量进行一些操作，比如对于数值，所有语言基本都有：</p>
+<ul>
+<li><code>+</code> ：加法</li>
+<li><code>-</code> ：减法</li>
+<li><code>*</code> ：乘法</li>
+<li><code>/</code> ：除法</li>
+</ul>
+<p>然而很多时候，具体的操作怎么写其实并不重要，更关键的是如何编排这些操作，也就是在什么时候把什么操作干多少次。这部分在编程语言中称为 <strong>控制流（control flow）</strong> ，下面简单的展现一下 C 中的语法：</p>
+<ul>
+<li>
+<p>判断：</p>
+<p>```c
+if(a &gt; 1) // a &gt; 1 这个判断如果为真，则会执行紧接着的 "{ }" 中的内容
+{</p>
+<p>}
+else         // 如果为假，则执行这之后的 "{ }" 中的内容
+{</p>
+<p>}
+```</p>
+</li>
+<li>
+<p>循环</p>
+<p>```c
+while(i&lt;10) // 当i&lt;10成立的时候，会一直执行 "{ }" 中的内容
+{
+  // 这里正常会对i的值修改，否则就是死循环
+}</p>
+<p>for(int j=0;j&lt;10;j=j+1){</p>
+<p>} // 这实际上是改版的while，中间的判断是循环执行的条件，判断之后的操作是每次循环结束自动执行的，判断之前的操作是循环开始前会执行的初始化操作。这三种只有中间的必须有，没有的话就会变成死循环
+```</p>
+</li>
+</ul>
+<p>虽然控制流已经能够实现相当一部分功能，但如果只有它，还是不够好用。试想一个以下的场景，假如我们要对三种不同的编码方式做编码转换：</p>
+<ul>
+<li>它们都是由数字组成</li>
+<li>三种编码方式分别没用到0，1，2这三个数字</li>
+</ul>
+<p>对于转换的过程，需要保证输入的内容是符合规则的（输入的是编码种类和对应的编码），那应该如何进行编码的合法性检查？</p>
+<p>最简单的思路就是用判断加循环，如果用数字表示种类的话，那代表编码种类的变量分别等于三个指定值的时候分别进入三个独立的循环，然后循环内部对整个编码序列（一般用数组存）遍历并看数字是否有等于违法数字的情形（假设序列中都是数字）。</p>
+<p>这种设计的问题在于这三个循环几乎是完全相同的，除了用于判断的值不一样，导致需要做大量重复的工作。为了提高效率，编程语言设计出了 <strong>函数（function）</strong> 。它是一块被封装好的代码，调用时输入所需的内容，得到输出。这也是 <strong>抽象</strong> 和 <strong>接口</strong> 的直接实现。</p>
+<pre><code class="language-c">int fuc(int a,int b){
+  /**
+    第一个 int 是说明返回的类型
+    括号中的是说明了输入函数的数据名称和类型
+  **/
+
+  // 函数执行的内容
+  return [返回值]；
+}
+int a1=1,a2=2;
+int res = fuc(a1,a2);
+</code></pre>
+<p>对刚才情形，就可以设置一个函数用于判断一个数字序列中是否含有某个特定的数字（第一个输入为序列，第二个输入为单个数字，内部用循环实现），返回真或者假，然后对三个编码分别调用（第二个输入分别为0、1、2）。</p>
+<ul>
+<li>
+<p>给函数传入的是 <strong>值</strong> 而不是变量本身，也就是传入的时候是赋值行为，原始变量的值不会受到影响。</p>
+<ul>
+<li>这就体现变量作为一个空间的性质，若是想要在函数中修改外部变量的值，就需要借助地址，将地址作为传入值然后直接修改这个空间上的值，也就改了这个变量对应的值</li>
+</ul>
+</li>
+<li>
+<p>若是在刚才的情形中，编码规定有了更复杂限制，比如1和2这两个数值不能同时存在，那还能把这个流程包装成函数吗？</p>
+<p>实际上，也可以。函数本身的实现也是一种内容，完全可以把函数作为一个输入传到另一个函数中。当然，在 C 语言中实现比较复杂，要用到对函数的指针。</p>
+</li>
+<li>
+<p>完整的 C 语言程序本身也是从一个函数开始的，被称为 <code>main</code> ，它可以接收一些来自程序外部的输入。</p>
+</li>
+</ul>
+<p>以上这些基本就是编程语言（乃至计算机系统设计）最核心思想和要素的具象化体现。当然这里没有提到面向对象的理念，因为它并不影响对底层执行的理解，只是为了顺从人类思维习惯产生的。它们固然重要，但与我在此介绍编程语言的目的无关。</p>
+      </article>
+
+      <nav class="pager" aria-label="章节导航">
+        <a class="pager__link" href="preface.html"><span class="pager__label">上一页</span><span class="pager__title">← 前言</span></a>
+        <a class="pager__link pager__link--next" href="chapter-1.html"><span class="pager__label">下一页</span><span class="pager__title">第1章 程序由谁执行 →</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="assets/site.js?v=20261205-1" defer></script>
+</body>
+</html>

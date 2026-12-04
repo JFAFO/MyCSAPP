@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <g stroke="#1c1b19" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="80" y1="100" x2="300" y2="100"/>
+    <line x1="160" y1="100" x2="160" y2="240"/>
+    <line x1="160" y1="240" x2="300" y2="240"/>
+
+    <line x1="80" y1="140" x2="300" y2="140"/>
+    <line x1="200" y1="140" x2="200" y2="380"/>
+    <line x1="200" y1="380" x2="300" y2="380"/>
+
+    <line x1="80" y1="280" x2="300" y2="280"/>
+    <line x1="240" y1="280" x2="240" y2="420"/>
+    <line x1="240" y1="420" x2="300" y2="420"/>
+
+    <path d="M 396 120 H 500 V 230 H 560"/>
+    <line x1="396" y1="260" x2="560" y2="260"/>
+    <path d="M 396 400 H 500 V 290 H 560"/>
+    <line x1="676" y1="260" x2="760" y2="260"/>
+  </g>
+
+  <circle cx="160" cy="100" r="5.5" fill="#1c1b19"/>
+  <circle cx="200" cy="140" r="5.5" fill="#1c1b19"/>
+  <circle cx="240" cy="280" r="5.5" fill="#1c1b19"/>
+
+  <g fill="#f7f6f2" stroke="#1c1b19" stroke-width="3.5">
+    <rect x="300" y="80" width="80" height="80" rx="4"/>
+    <circle cx="388" cy="120" r="7" fill="#f7f6f2"/>
+    <rect x="300" y="220" width="80" height="80" rx="4"/>
+    <circle cx="388" cy="260" r="7" fill="#f7f6f2"/>
+    <rect x="300" y="360" width="80" height="80" rx="4"/>
+    <circle cx="388" cy="400" r="7" fill="#f7f6f2"/>
+  </g>
+  <rect x="560" y="200" width="100" height="120" rx="4" fill="#d9e4ee" stroke="#1c1b19" stroke-width="3.5"/>
+  <circle cx="668" cy="260" r="7" fill="#d9e4ee" stroke="#1c1b19" stroke-width="3.5"/>
+
+  <g text-anchor="middle" font-size="26" fill="#1c1b19" font-weight="600">
+    <text x="340" y="130">&amp;</text>
+    <text x="340" y="270">&amp;</text>
+    <text x="340" y="410">&amp;</text>
+    <text x="610" y="270">&amp;</text>
+  </g>
+  <g font-size="22" fill="#1c1b19">
+    <text x="60" y="108" text-anchor="end">A</text>
+    <text x="60" y="148" text-anchor="end">B</text>
+    <text x="60" y="288" text-anchor="end">C</text>
+    <text x="780" y="268">F</text>
+  </g>
+</svg>

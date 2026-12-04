@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <!-- 周期虚线 -->
+  <g stroke="#a9a59b" stroke-width="1.5" stroke-dasharray="5 7">
+    <line x1="100" y1="50" x2="100" y2="500"/>
+    <line x1="200" y1="50" x2="200" y2="500"/>
+    <line x1="300" y1="50" x2="300" y2="500"/>
+    <line x1="400" y1="50" x2="400" y2="500"/>
+    <line x1="500" y1="50" x2="500" y2="500"/>
+    <line x1="600" y1="50" x2="600" y2="500"/>
+    <line x1="700" y1="50" x2="700" y2="500"/>
+    <line x1="800" y1="50" x2="800" y2="500"/>
+    <line x1="900" y1="50" x2="900" y2="500"/>
+  </g>
+
+  <!-- 输入 f：周期 100 -->
+  <path d="M 100 120 V 80 H 150 V 120 H 200 V 80 H 250 V 120 H 300 V 80 H 350 V 120 H 400 V 80 H 450 V 120 H 500 V 80 H 550 V 120 H 600 V 80 H 650 V 120 H 700 V 80 H 750 V 120 H 800 V 80 H 850 V 120 H 900"
+        fill="none" stroke="#1c1b19" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- f/2：周期 200 -->
+  <path d="M 100 240 V 200 H 200 V 240 H 300 V 200 H 400 V 240 H 500 V 200 H 600 V 240 H 700 V 200 H 800 V 240 H 900"
+        fill="none" stroke="#1c1b19" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- f/4：周期 400 -->
+  <path d="M 100 360 V 320 H 300 V 360 H 500 V 320 H 700 V 360 H 900"
+        fill="none" stroke="#1c1b19" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- f/6：周期 600 -->
+  <path d="M 100 480 V 440 H 400 V 480 H 900"
+        fill="none" stroke="#1c1b19" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <g font-size="20" fill="#1c1b19">
+    <text x="920" y="105">输入 f</text>
+    <text x="920" y="225">输出 f/2</text>
+    <text x="920" y="345">输出 f/4</text>
+    <text x="920" y="465">输出 f/6</text>
+  </g>
+</svg>

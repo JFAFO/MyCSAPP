@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>附录 C：名词清单 · MyCSAPP</title>
+  <meta name="description" content="MyCSAPP 附录 C：名词清单。">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("mycsapp-theme");
+      var theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"> <!-- taste-skill-ignore: 代码字体 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@free-fonts/zhuque-fangsong@1.0.0/zhuque-fangsong.min.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="assets/site.css?v=20261205-1">
+  <link rel="stylesheet" href="assets/chapter.css?v=20261205-1">
+  <link rel="stylesheet" href="assets/book.css?v=20261205-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+  <div class="reading">
+    <aside class="sidebar" data-sidebar>
+      <a class="sidebar__book" href="index.html">
+        <span class="sidebar__name">MyCSAPP</span>
+      </a>
+
+      <button class="sidebar__toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc">
+        目录 <span aria-hidden="true">▾</span>
+      </button>
+
+      <div class="sidebar__drawer" data-drawer>
+        <nav class="sidebar__nav" id="toc" aria-label="全书目录">
+          <ul class="toc">
+            <li><a class="toc__link" href="preface.html">前言</a></li>
+            <li><a class="toc__link" href="chapter-0.html">第0章 在开始之前</a></li>
+            <li><a class="toc__link" href="chapter-1.html">第1章 程序由谁执行</a></li>
+            <li><a class="toc__link" href="chapter-2.html">第2章 程序是怎么被运行的</a></li>
+            <li><a class="toc__link" href="chapter-3.html">第3章 程序是怎么排布的</a></li>
+            <li><a class="toc__link" href="chapter-4.html">第4章 程序是怎么连接的</a></li>
+            <li><a class="toc__link" href="chapter-5.html">第5章 安全的思考</a></li>
+            <li><a class="toc__link" href="appendix-a.html">附录 A：最后的最后</a></li>
+            <li><a class="toc__link" href="appendix-b.html">附录 B：CS 自学指北</a></li>
+            <li><a class="toc__link is-active" href="appendix-c.html">附录 C：名词清单</a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__foot">
+          <div class="sidebar__foot-row">
+            <a href="https://github.com/JFAFO/MyCsapp" target="_blank" rel="noreferrer">GitHub</a>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换明暗主题">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.2"></circle>
+                <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <article class="prose">
+        <h1>附录 C：名词清单</h1>
+
+<p><strong>集合（set）</strong>：集合就是对任意若干个“东西”的统称，这些“东西”称为集合的元素。元素之间不需要有任何关联，比如一个集合可以同时包含一只大象和一箱拖鞋；但通常我们讨论的集合，元素同属于某个类别或有相同的特征。数学上，元素一般是数字或抽象符号；在计算机中，也可以是指令、状态等。集合要求所有元素是相异的，也就是一个集合中的元素互不重复。</p>
+<p><strong>空间（space）</strong>：空间描述了一个由所有具有某个特征的元素组成的集合，也就是说它可以包含所有具有一类特征的集合。比如集合 $(1,2,3)$ 只是集合，不是空间；而所有自然数组成的集合 $N$ 就称为一个空间，因为它包含了所有具有“自然数”这个特征的元素。</p>
+<p><strong>映射（map）</strong>：映射指两个集合中元素的对应关系。就像集合一样，这种对应关系没有任何限制，但我们倾向于研究有良好规律的映射，比如 $y=x+1$ 这种简单函数就描述了一个映射。数学上，映射的方向只需要是单一的，记为 $f: X \to Y$。计算机中使用“映射”时，更关注这种对应关系的存在，而不一定要弄清具体规则。</p>
+<p><strong>二进制（binary）</strong>：二进制中只有两个数字1和0，使用“逢二进一”的规则；每一位上的数表示2的若干次方。它被计算机使用，是因为每一位只有两种状态，容易用高电压和低电压在物理世界中表示；代价是信息密度较低，所以实践中常用十六进制来表示二进制串。</p>
+<p><strong>十六进制（hexadecimal，简称hex）</strong>：每一位可以是 0～15，使用大写字母 A～F 表示 10～15。在计算机中，使用前缀 <code>0x</code> 表示紧接着的数是十六进制。十六进制的每一位对应二进制的四位，也不用考虑进位，对计算机来说是一个十分简单的映射。</p>
+<p><strong>抽象（abstract）</strong>：抽象可以看作不同模块需要相互配合时，当前模块需要了解的关于其他模块的信息；进一步说，其他模块在当前模块视角下就会被单纯视作提供某些资源的工具。比如水果罐头流水线上，负责装罐的机器只关心怎么把水果放到罐子里，不关心水果是怎么被摘下来的；所有装罐之前的步骤，在它眼里都抽象为“在指定位置放上水果和罐子的系统”。</p>
+<p><strong>接口（interface）</strong>：接口是“提供资源的管道”。它有时提供的是信息，另一种常见情况是提供工具和服务，也就是通常接受某些输入后才给出对应结果。接口这个称呼本身就是复杂模块被抽象后的结果：我们忽略模块的内部结构，只把它看成一个资源提供者。</p>
+<p><strong>应用程序接口（Application Programming Interface，简称API）</strong>：通常见到的接口被称为 API，但就像全称所指明的，它是软件程序层面的接口，并不泛指所有的接口。</p>
+<p><strong>冯诺伊曼架构（von Neumann architecture）</strong>：它认为计算机由存储器、运算器、控制器、输入设备和输出设备组成，前三者分别负责存储、运算和控制。对于个人电脑，运算器和控制器被集成在 CPU 中，存储器由内存实现，输入/输出设备体现为鼠标、键盘、屏幕、音响等；磁盘或固态存储（外存）负责在运行之外永久保存信息，运行时会实时把外存中需要的内容调入内存。</p>
+<p><strong>编码（encoding）</strong>：将信息转换成某种特定表示形式的过程。在计算机中，就是转化为用0和1表示。它是一种解读数据的方式和规范，可以包含复杂的结构和层次（一个可执行文件某种程度上也可以理解为对所有相关资源与执行步骤的编码），而不只是一种简单的一对一映射（比如十进制数字被映射为二进制）。</p>
+<p><strong>比特（bit，简称b）</strong>：一位的二进制位，也就是一个0或1，称为一个比特。</p>
+<p><strong>字节（byte，简称B）</strong>：八位的二进制位，也就是八比特 8b，合在一起称为一个字节。结合十六进制，就可以用两个十六进制数字表示一个字节。</p>
+<p><strong>KB（kilobyte）</strong>：字节的倍数单位之一。计算机中通常用2的 10 次方即 1024 代替 10 的3次方，所以 1KB = 1024B。</p>
+<p><strong>MB（megabyte）</strong>：字节的倍数单位之一。1MB = 1024KB = 1024²B。</p>
+<p><strong>变量（variable）</strong>：变量可以理解成一个存储空间：本身没有任何内容，但可以被赋予内容。就像机场的行李柜，这个空间有大小，不是所有内容都能放在相同空间中。</p>
+<p><strong>类型（type）</strong>：类型是变量这种空间和存储内容的类别。底层上有两个含义：一是存储这种数据的空间大小，也就是这种类型变量的大小；二是这种数据在空间内的存储格式，也就是它的编码方式。</p>
+<p><strong>地址（address）</strong>：变量作为存储空间，一定有一个唯一标识，否则计算机无法找到它；这个编号信息也可以作为一种数据被存储，称为地址。</p>
+<p><strong>数组（array）</strong>：对于若干个相关联的变量，比如一个单词或句子中的字符，计算机语言提供数组这种数据类型。它依附于其他类型存在，把单个该类型的空间扩展成指定数量，并通过下标调用。</p>
+<p><strong>控制流（control flow）</strong>：编程语言中，如何编排操作的执行顺序，也就是在什么时候把什么操作做多少次，称为控制流。判断和循环都是控制流的具体形式。</p>
+<p><strong>函数（function）</strong>：函数是一块被封装好的代码，调用时输入所需内容，得到输出。它也是抽象和接口的直接实现。对于严格意义上的函数，我们只关心输入和输出，而不太关心执行中的具体行为。</p>
+<p><strong>布尔代数（Boolean algebra）</strong>：布尔代数是用公式化方式表达二进制映射规则的一套方法。它有三个最基础的操作：与、或、非；由这些操作组合，可以表示全部二进制下任意位数的映射。</p>
+<p><strong>与（and）</strong>：输入两个、输出一个。两个二进制中只要有一个是0，输出就是0；只有两个输入都为1时，输出才为1。</p>
+<p><strong>或（or）</strong>：输入两个、输出一个。两个二进制中只要有一个是1，输出就是1；只有两个输入都为0时，输出才为0。</p>
+<p><strong>非（not）</strong>：输入一个、输出一个，输入与输出正好相反：0变1，1变0。</p>
+<p><strong>异或（Exclusive-OR，简称xor）</strong>：输入两个、输出一个。输入相同时输出为0，输入不同时输出为1。</p>
+<p><strong>半加器（half adder）</strong>：不考虑进位的加法电路，称为半加器。它由一个异或门和一个与门组成。</p>
+<p><strong>全加器（full adder）</strong>：考虑来自下方进位的加法电路，称为全加器。把全加器依次相连，就能实现任意位数的加法。</p>
+<p><strong>补码（two's complement）</strong>：一种表示二进制有符号数的编码方式。在补码下，可以通过简单的形式变换把减法变成与之等价的加法，因此计算机可以复用全加器的结构。</p>
+<p><strong>寄存器（register）</strong>：直接与计算电路相连的存储，也直接受控制电路控制，数量最少（出于成本和电路设计难度的考量）。</p>
+<p><strong>缓存（cache）</strong>：这里特指内存和寄存器之间的缓存。它的读写速度比内存快但比寄存器慢，用来弥补内存和寄存器之间的速度差异。cache 可以理解成内存部分内容的映射：收到数据请求后，先在 cache 中查找内容是否存在（若存在，称为“缓存命中”），不存在才去内存中找；cache 有一套复杂的算法来更新内容，以保证最大概率的命中。</p>
+<p><strong>内存/主存（main memory）</strong>：运行时主要的存储空间。寄存器主要用于计算时存储中间值，其他情况下都需要写回内存；缓存可以看作是内存的一部分，至少对外界（指 CPU 或者软件程序员）是这样的。</p>
+<p><strong>外存（secondary storage）</strong>：属于 I/O 也就是输入输出设备的一部分，算是计算机的外部，但它和计算机的关系又相对紧密。外存的核心作用是在断电的时候保存数据，直接由软件完全控制（比如 U 盘就不是由计算机，而是由人决定什么时候读取）。</p>
+<p><strong>非易失性存储（non-volatile memory）</strong>：断电后仍然能保存数据的存储，比如外存。</p>
+<p><strong>易失性存储（volatile memory）</strong>：会因为断电而失去数据的存储，比如寄存器、缓存和内存。</p>
+<p><strong>算术逻辑单元（Arithmetic Logic Unit，简称ALU）</strong>：把之前说过的加法器、乘法器、除法器合并在一起的产物，形成了一层抽象。对外界只提供两个数据输入端、一个运算选择端、一个数据输出端和一组状态标记位。</p>
+<p><strong>溢出（overflow）</strong>：得到的结果大于了编码能表示的上界，或者小于了编码表示范围的下界，导致产生的编码对应的数值和实际结果的数值不相同。这个词也会出现在其他场合，基本上是指超过存储（或者表示）上限的东西仍被放入这个空间的情形，一般会带来不好的后果。</p>
+<p><strong>通用寄存器（General-Purpose Register，简称GPR）</strong>：负责存储所有“中间流程”产生的数据，以减少写回内存再读出的开销。我们后面会看到，这实际上是一个相当广泛的场景。</p>
+<p><strong>程序计数器（Program Counter，简称PC）</strong>：本质上是一个寄存器，某种程度上可以翻译为“程序指针”。它存储的数据永远都是一个地址，对应了在讲 C 语言时提到的指针的概念。它存储了下一条指令的地址。</p>
+<p><strong>控制器（Control Unit，简称CU）</strong>：处理器中负责控制的部分。它会按照指令寄存器中的内容，控制处理器剩下的部分完成对应操作。</p>
+<p><strong>指令寄存器（Instruction Register，简称IR）</strong>：虽然是一个寄存器，但可以放到控制器中理解；它负责存储指令，供控制器的其他组件读取。</p>
+<p><strong>汇编语言（Assembly Language，简称ASM）</strong>：由处理器架构设定的所有指令（也可称指令集）组成的、并用字母加以表示得到的计算机语言。指令本身是0和1组成的二进制串；汇编和处理器架构强相关，不同的架构有不同的汇编语言。</p>
+<p><strong>指令集（Instruction Set Architecture，简称ISA）</strong>：处理器架构设定的所有指令的集合。指令集和汇编语言实际上并不完全等价，汇编语言会在指令集的基础上提供一些简单的功能，比如宏。</p>
+<p><strong>并发（concurrency）</strong>：在一个时间段内，多个任务都被完成了。看上去这好像并不符合“同一时间同时处理多个任务”的描述；在单核 CPU 上，两个程序没有同时执行过，但在观感上，它们就是同一时间段内同时完成的。</p>
+<p><strong>并行（parallelism）</strong>：两个或两个以上的任务同一时刻真正在被同时处理的情形。</p>
+<p><strong>单指令多数据（Single Instruction Multiple Data，简称SIMD）</strong>：一种并行架构。它增加 ALU 的数量，并重新设计控制器与数据传输的部分，使处理器能同时读入多个数据并对它们做同样的操作。</p>
+<p><strong>图形处理器（Graphics Processing Unit，简称GPU）</strong>：最早为了加速图形而产生的处理器，现在被更广泛地用在 AI 和科学计算等领域。一个 GPU 显卡中包含若干个流多处理器（SM），每个 SM 有独立的指令译码器、寄存器、缓存和内存，以及受译码器控制的成百上千个 ALU。</p>
+<p><strong>超标量处理器（superscalar processor）</strong>：处理器执行的指令序列不一定有前后依赖关系，因此可以在一个指令没有完全结束的时候就开始处理下一条指令，实现类似工厂流水线的效果。为此，处理器至少需要增加用于缓存的寄存器，同时要解决一系列矛盾与冲突。</p>
+<p><strong>编译（compile）</strong>：一般是指把高级语言转化成汇编语言的过程，通过编译器实现。实际上编译就是指两种语言之间的转换，比如很多后发明的语言只用自己的语言翻译成 C 语言，就可以借助 C 语言的编译器变成汇编。</p>
+<p><strong>操作系统（operating system，简称OS）</strong>：一层软件，用来解决多个程序同时执行时的内存隔离、外设调用冲突等问题。它将一个程序表示为一个进程；从操作系统（实际上是操作系统内核）的视角来看，它不关心进程具体干了什么，只关心进程向它请求的资源能不能以及如何分配给它。</p>
+<p><strong>进程（process）</strong>：操作系统对程序的一种表示。教科书上把进程称为“程序和其拥有资源的总和”，但从内核的视角看，它更关心进程请求的资源能否以及如何分配。</p>
+<p><strong>副作用（side effect）</strong>：函数执行中造成的对外界的影响。严格意义上的函数只关心输入和输出，原则上不应该对外部变量造成影响；之所以有这样的设定，是源于函数最原始的作用：代码复用。</p>
+<p><strong>栈（stack）</strong>：一种数据只有一个出入口、先进后出的存储结构，就像压入弹夹的子弹，最先放入的最后射出。它明确对应了多层函数调用时的关系（调用者在下方，被调用者在上面），更简洁地标明了每一层的边界；函数调用完成并返回时，只需要修改栈的出入口位置，就等价于删除了那个函数的临时变量。</p>
+<p><strong>栈帧（frame）</strong>：一个时刻，程序记录的栈只对应最上层的函数，又称为栈帧。函数调用发生时，会先把调用者的栈底地址压入栈，然后把栈底地址置为当前栈顶地址；函数结束时再从栈中弹出，恢复调用者的栈帧。</p>
+<p><strong>堆（heap）</strong>：一套独立于栈帧的数据存储空间。在 C 语言中，可以通过 <code>malloc</code> 在堆中分配一片空间，它会返回一个指针；这个指针可以在任意函数中被传入或使用。堆用来存放需要持续存储、或者体积可能很大的数据。</p>
+<p><strong>全局变量（global variable）</strong>：可以在程序中的任意位置或任意函数被使用的变量。它不一定有初始值（可以在程序开始时被赋值，比如游戏登录的身份信息），所以需要单独的区域存储。</p>
+<p><strong>复杂指令集计算机（Complex Instruction Set Computer，简称CISC）</strong>：核心特点是指令可以变长（长度可以不一样），这就需要对应的译码器有更强大的功能；同时，它的指令支持直接对内存中的数据做直接修改。</p>
+<p><strong>精简指令集计算机（Reduced Instruction Set Computer，简称RISC）</strong>：核心特点是指令要求定长（长度相同）且长度一般较短；只有 <code>load</code> 和 <code>store</code> 两个指令能够访问内存。想要做加法，必须把数据读到寄存器中，得到结果后再写回内存。</p>
+<p><strong>可执行文件（executable file）</strong>：程序对应的静态文件。静态文件中，内部结构一定会比运行时小且不同，因为不需要栈和堆这种运行时的存储空间。程序启动时，操作系统需要把文件中的各个部分放到对应的内存中，因此程序文件需要具有特定的结构让操作系统能够识别。</p>
+<p><strong>可移植可执行格式（Portable Executable，简称PE）</strong>：Windows 上可执行文件遵循的格式。</p>
+<p><strong>可执行与可链接格式（Executable and Linkable Format，简称ELF）</strong>：Linux 上可执行文件遵循的格式。这并不是说这个文件一定可以独立运行，也可能是作为一部分参与到另一个程序的运行。</p>
+<p><strong>预处理（preprocessing）</strong>：用来初步处理程序，比如将宏展开为实际的字符串。</p>
+<p><strong>编译器（compiler）</strong>：实现编译过程的工具软件，把高级语言转化成汇编语言。</p>
+<p><strong>汇编（assemble）</strong>：把汇编语言变成一个可重定位目标文件的过程，由汇编器实现。</p>
+<p><strong>可重定位目标文件（relocatable object file）</strong>：汇编得到的中间产物。在 Linux 下的后缀为 <code>.o</code>，在 Windows 下为 <code>.obj</code>。它会暴露一些信息给外界，告诉外界自己有哪些接口，或者需要哪些接口。</p>
+<p><strong>汇编器（assembler）</strong>：实现汇编过程的工具软件。</p>
+<p><strong>链接（link）</strong>：把所有 <code>.o</code> 文件暴露的信息连接起来，让它们作为一个整体变成可执行文件。</p>
+<p><strong>链接器（linker）</strong>：实现链接过程的工具软件。这一步得到的可执行文件在 Linux 下的后缀默认为 <code>.out</code>，在 Windows 下为 <code>.exe</code>。</p>
+<p><strong>静态链接库（static library）</strong>：<code>.o</code> 文件的集合。把它作为链接对象时，链接器可以自动匹配其中被需要的一个 <code>.o</code> 文件，组成新的可执行文件。在 Linux 下的后缀为 <code>.a</code>，在 Windows 下为 <code>.lib</code>。</p>
+<p><strong>动态链接库（dynamic library）</strong>：涉及一种更复杂的动态链接，也就是在程序运行的时候，再把包含所需函数的文件引入到程序的地址空间。程序本体可以维持在一个较小的体积。在 Linux 下的后缀为 <code>.so</code>，在 Windows 下为 <code>.dll</code>。</p>
+<p><strong>解释（interpretation）</strong>：一种程序运行方式。这样运行的源文件不会变成可执行文件，而是直接被另一个程序作为输入执行。</p>
+<p><strong>解释器（interpreter）</strong>：执行解释过程的程序。解释器像一架通过原程序操控的机器，帮助原程序直接和底层交互；原程序会被解释器变成一个中间的表达方式（比如在 Python 中称为 bytecode）。</p>
+<p><strong>内核（kernel）</strong>：操作系统中的协调者和调度者。它将程序包装成进程；所有进程想要获取什么，都需要通过内核，内核就可以将底层的功能抽象为接口供进程调用。</p>
+<p><strong>进程控制块（Process Control Block，简称PCB）</strong>：内核中表示进程的数据结构。它标明了进程的状态（涉及调度）和进程的资源等，比如进程占用的内存、进程可以读写的文件。</p>
+<p><strong>系统调用（system call）</strong>：进程通过内核提供的接口调用底层功能的机制。进程可以直接发一个字符串让内核显示在屏幕上，而不用指定具体是哪几个像素点亮起。</p>
+<p><strong>异步（asynchronous）</strong>：进程从 CPU 上调出后被调回时，进程本身察觉不到这个过程，全部的环境与行为都不受影响。这种“无感”被称为异步。</p>
+<p><strong>共享（sharing）</strong>：资源在内核的协调下被不同进程使用。</p>
+<p><strong>虚拟（virtual）</strong>：进程看到的（主要是资源）和实际的不一样，主要体现在后面的内存机制。</p>
+<p><strong>陷入（trap）</strong>：进程的执行被打断，从而被动进入内核的过程。具体有系统调用、异常、中断三种。</p>
+<p><strong>异常（exception）</strong>：进程内部有了非法行为（比如除零错误，故意将除数设为0）。</p>
+<p><strong>中断（interrupt）</strong>：来自设备的（并非进程行为带来的）信号。</p>
+<p><strong>中断向量号（interrupt vector number）</strong>：芯片接收信号后，在一个特殊寄存器中写入的编号，对应了信号的来源。</p>
+<p><strong>时钟中断（timer interrupt）</strong>：隔一段时间计时器就会发送一个信号，用来提供一个进入调度的契机。</p>
+<p><strong>上下文（进程上下文，context）</strong>：包括寄存器在内的一个进程运行时的所有状态和存储。进程被切换出去时，需要把上下文存到内存的进程控制块中；切换回来时，再把新进程的上下文写入寄存器。</p>
+<p><strong>虚拟内存（virtual memory）</strong>：现代操作系统为每个进程提供的内存空间。进程看到的连续地址空间在硬件层面并不是真正连续的，而是由分散在整个内存上的不同块拼起来的，也就是建立起了进程虚拟内存和真实物理内存之间的映射关系。</p>
+<p><strong>交换（swap）</strong>：把进入阻塞状态的进程的部分空间先放到外存中，等需要时再装回内存；甚至一些执行过、在剩余生命周期不再需要的页面，也可以放到外存中。这种技术称为交换。</p>
+<p><strong>页（page）</strong>：操作系统把内存划分成的完全相同的若干小空间，作为内存分配、地址转换以及实现交换的基本单位。</p>
+<p><strong>页表（page table）</strong>：进程的 PCB 中的一种数据结构，记录的是页在虚拟内存中的起始地址和在物理内存中起始地址的映射关系。若要实现交换，还需要在页表内部记录页面的状态（即是否在内存中），以及它对应在外存中的位置。</p>
+<p><strong>页面地址</strong>：地址中用于标识页的那一部分。因为块的大小都是2的若干次方，页表开头的地址后几位一定是0；这样就能轻松地把一个地址分为页面地址和页内地址，方便地址转换。</p>
+<p><strong>页内地址</strong>：地址中用于标识页内偏移的那一部分。与页面地址配合，可以把虚拟地址转换成物理地址。</p>
+<p><strong>快表（Translation Lookaside Buffer）</strong>：专门针对页表的 cache。页表是 PCB 的一部分，存储在内存中，但又需要频繁访问，所以有了快表。</p>
+<p><strong>缺页中断（page fault）</strong>：访问的页面不在内存中时触发的异常。虽然称为缺页中断，但本质是一种异常，因为这是由程序运行本身所产生的；缺页引发的异常，又作为让内核开启交换机制的起始。</p>
+<p><strong>懒加载（lazy loading）</strong>：请求内存时，内核不会给进程实际分配，而是在真正要用到这个地址的时候，才通过触发的缺页中断来给进程分配空间。</p>
+<p><strong>信号量（semaphore）</strong>：一种资源管理机制。它有一个变量来记录这类资源的数量：如果数量大于0，就直接分配；若数量等于0，就直接阻塞这个进程，并维护一个等待队列；若有资源被释放，就唤醒等待队列中的第一个，并把资源给这个进程。</p>
+<p><strong>死锁（deadlock）</strong>：A 占有了1号资源但还需要2号资源，B 占有了2号资源但还需要1号资源，两者谁也不释放。这个现象至今也没有特别好的预测和解决方法。</p>
+<p><strong>IP 地址（Internet Protocol Address）</strong>：网络中的一种名字，用来确定目标设备的位置。现代移动设备的 IP 地址与地理位置（也就是路由器）相关，连入网络时由交换机动态赋予。</p>
+<p><strong>MAC 地址（Media Access Control Address）</strong>：网络中的一种名字，用来在局域网内部标识设备。设备通过地址解析协议（ARP）建立 MAC 地址与 IP 地址的映射关系，供交换机确定目标。</p>
+<p><strong>端口（port）</strong>：网络中的一种名字，用来确定是这台机器上的哪个进程。通信的双方本质都是进程，所以除了设备地址，还需要一个标识来确定进程。</p>
+<p><strong>地址解析协议（Address Resolution Protocol，简称ARP）</strong>：在网络内部建立 MAC 地址与 IP 地址映射关系的协议。具体做法是向网络中的每个设备询问对应的 MAC 地址。</p>
+<p><strong>动态主机配置协议（Dynamic Host Configuration Protocol，简称DHCP）</strong>：路由器用来维护本网络可使用的 IP 地址池，并在设备接入时进行分配的协议。</p>
+<p><strong>协议栈（protocol stack）</strong>：把各种协议组成的一种层层依赖的结构：下层的协议给上层的协议提供服务，每一层的协议对应一个通信主体的层次。</p>
+<p><strong>因特网（Internet）</strong>：今天负责连接全球设备的、使用我们讲的这种特定设计的网络，也是现在的主要体系。</p>
+<p><strong>互联网（internet）</strong>：只要实现了某种程度上的大规模设备互联，都可以称为互联网。因特网是互联网的一种特定实现。</p>
+<p><strong>开放系统互连参考模型（Open Systems Interconnection，简称OSI）</strong>：国际标准化组织（ISO）制定的计算机网络通信的理论标准，一共由7层协议组成。</p>
+<p><strong>传输控制协议/网际协议（Transmission Control Protocol/Internet Protocol，简称TCP/IP）</strong>：如今因特网内使用的协议栈（或者说“协议族”），它将7层的结构简化成了4层。</p>
+<p><strong>超文本传输协议（Hypertext Transfer Protocol，简称HTTP）</strong>：现在主流的应用层协议，规定了浏览器向服务端的请求格式，并提供了状态码来表示文件找不到、文件被转移走等意外。</p>
+<p><strong>传输控制协议（Transmission Control Protocol，简称TCP）</strong>：传输层的主要协议之一。TCP 会“建立连接”，双方在传输实际内容前先沟通一些内容，以实现通信质量保证，以及其他功能（比如加密）。</p>
+<p><strong>用户数据报协议（User Datagram Protocol，简称UDP）</strong>：传输层的主要协议之一。UDP 没有 TCP 那些保障，优先追求速度。比如在玩游戏时，有一个时间点的玩家位置信息丢失，即使重传了也没意义，所以此时要用 UDP 而不是 TCP。</p>
+<p><strong>网际协议（Internet Protocol，简称IP）</strong>：网络层的协议，围绕 IP 地址构建的体系。一个协议只对相同层次的对象生效，IP 协议只对有独立 IP 地址的对象成立；它考虑的也就是如何在这些节点中寻路。</p>
+<p><strong>网络地址转换（Network Address Translation，简称NAT）</strong>：给设备分配内部地址，送到路由器时，路由器将 IP 地址改写为其可分配的公网 IP，然后通过改写不同的端口号，区分被映射到相同公网 IP 的不同设备。</p>
+<p><strong>虚拟专用网络（Virtual Private Network，简称VPN）</strong>：一个位于外网的设备和内网（准确来说是内网网关）之间的通道。内网的路由器会分发给这个设备一个属于内网的 IP，进而使这台设备拥有内网的效力。</p>
+<p><strong>代理（proxy）</strong>：将机器的数据先发到另一台机器上，再由这台机器以自己的身份发送给目标。</p>
+<p><strong>标记语言（Markup Language）</strong>：像 HTML 这样的语言，用标签表示数据或者信息的结构关系，而不是真正的编程语言。</p>
+<p><strong>样式表语言（stylesheet language）</strong>：用来描述文档样式、负责声明数据对象的信息和关系的语言。CSS 就是一种样式表语言，负责标识各个元素具体的样式，主要是装饰性的部分。</p>
+<p><strong>统一资源定位符（Uniform Resource Locator，简称URL）</strong>：浏览器用来确定要请求哪个资源的结构。它包括协议、域名、路径、参数等部分。</p>
+<p><strong>域名（domain name）</strong>：IP 地址的别名，为了让人们不再记忆没规律的 IP 地址。浏览器会先通过 DNS 协议和存储着域名对应 IP 地址的服务器通信，得到对应的地址，再发送实际的请求。</p>
+<p><strong>域名系统（Domain Name System，简称DNS）</strong>：存储域名与 IP 地址对应关系、并负责把域名解析成 IP 地址的系统。</p>
+<p><strong>密码学（cryptography）</strong>：研究如何将信息通过密钥加密，使其原本内容变得不可理解，同时可以实现解密恢复原文的技术；也研究如何证明身份或文件的正确性。</p>
+<p><strong>密钥（key）</strong>：加密和解密过程中必须用到的关键信息。对于现代公开算法，全部安全性都依赖于密钥本身。</p>
+<p><strong>加密（encrypt）</strong>：将信息通过密钥转换成不可理解的形式。</p>
+<p><strong>解密（decrypt）</strong>：用密钥把加密后的信息恢复成原文。</p>
+<p><strong>口令（password）</strong>：日常生活中的“密码”，主要用于身份的认证。</p>
+<p><strong>恩尼格玛（Enigma）</strong>：德国在二战使用的古典密码机械，是古典密码的巅峰；图灵等一众英国科学家为了破解它做出了一系列努力，也同时推动了计算机的诞生。</p>
+<p><strong>柯克霍夫原则（Kerckhoffs's principle）</strong>：密码系统的安全性不应依赖于算法的保密，而应依赖于密钥的保密。</p>
+<p><strong>分组加密（block cipher）</strong>：每次将固定长度的明文映射成对应长度的密文的加密算法，具体算法有 DES 和 AES。本质就是在二进制串上的映射。</p>
+<p><strong>对称密码体制（symmetric cryptography）</strong>：加密和解密使用相同密钥的密码体制。它要求双方有完全安全的手段通信去同步这个密钥，而这在互联网环境中不太现实。</p>
+<p><strong>非对称密码体制（asymmetric cryptography，也称公钥密码体制）</strong>：加密密钥和解密密钥不一样的密码体制。加密密钥可以公开，并且无法用它解密；通过构建一类数学难题（单向陷门函数）实现安全性。它一般用来协商对称密码的密钥，然后通过对称加密方式进行通信。</p>
+<p><strong>单向陷门函数（one-way trapdoor function）</strong>：一类特殊的计算结构，类似于已知 A 得到 B 很困难，但得到 B 以后能很快得到 A，从而实现非对称密码体制。</p>
+<p><strong>哈希函数（hash function）</strong>：能够把任意长度的二进制信息映射到一个确定长度的二进制空间的算法。它满足单向性、抗弱碰撞性和抗强碰撞性。</p>
+<p><strong>消息认证码（Message Authentication Code，简称MAC）</strong>：能够通过一个公钥去验证文本是否符合对应认证码的机制。只有拥有对应私钥的主体才能产生信息对应的消息认证码，因此在证明信息认证性的同时，也证明了消息确实来自这个主体。</p>
+<p><strong>栈溢出（stack overflow）</strong>：在存储字符串时，程序不会自动检查输入是否真的能放进分配的空间；存入的字符串会占满自己的空间后沿着栈的方向继续写入，覆盖其他信息。如果栈中存放了身份验证结果等重要信息，就可能被改写，实现非法访问。</p>
+<p><strong>人工智能（artificial intelligence，简称AI）</strong>：一个目标，就是要实现一种人类制造出来的能力。</p>
+<p><strong>机器学习（machine learning）</strong>：在计算机里实现人工智能的路径，也就是让机器学会人类的知识。</p>
+<p><strong>假设函数（hypothesis）</strong>：机器学习中构造的一个函数，使得对指定输入的输出与实际的答案相匹配。</p>
+<p><strong>损失函数（loss function）</strong>：基于假设函数输出和标准答案构造的表达式，用来衡量两者的差异；训练的目标就是不断调整假设函数的参数，使这个表达式的值最小。</p>
+<p><strong>梯度（gradient）</strong>：描述函数在某一点的变化规律：输出是变大还是变小；通过它可以得到如何修改函数中的每个参数。</p>
+<p><strong>梯度下降（gradient descent）</strong>：利用梯度逐个更新每个可优化参数、使损失函数变小的过程。</p>
+<p><strong>自然语言处理（Natural Language Processing，简称NLP）</strong>：理解语言乃至生成文字的研究方向。</p>
+<p><strong>大语言模型（Large Language Model，简称LLM）</strong>：如今自然语言处理的主要成果，能够理解语言乃至生成文字；原则上，它就是一个能不断输出下一个词的机器。</p>
+<p><strong>神经网络（neural network）</strong>：一种让模型自己产生复杂函数结构的做法。输入首先映射到一组隐藏状态，然后再由隐藏状态映射到输出；每一个神经元就是一个处于不同处理阶段和不同位置的数据，它们之间的连接代表数值关系或者说映射关系。</p>
+<p><strong>激活函数（activation function）</strong>：在隐藏层让每个值经过的一个固定参数的非线性函数。因为线性映射的叠加还是线性，隐藏层本身没有意义；加入激活函数后才能表示更复杂的输出。</p>
+<p><strong>反向传播（backpropagation）</strong>：将梯度逐个作用到每个可优化参数的过程。</p>
+<p><strong>全连接（fully connected）</strong>：一层的神经元与上一层每个神经元都相关。多层的神经网络不一定需要全连接。</p>
+<p><strong>残差（residual）</strong>：网络的输出不再代表最后的结果，而是结果和输入的差值。残差神经网络在每一个块结束后，都会把神经网络的输出更新到这个块的结果中；下一个块的输入就是上一个块的输入加上上一个块神经网络的输出。</p>
+<p><strong>归一化（normalization）</strong>：在每块结束后对数据进行的处理，使数据变化到一个固定的区间内，同时保留它们的相对大小关系。</p>
+<p><strong>隐状态（hidden state）</strong>：一组数据，会按顺序受到序列中每个元素的影响（由每个元素算出一个新的值加在隐状态上），然后通过这个隐状态去实现功能。</p>
+<p><strong>注意力机制（attention mechanism）</strong>：模型直接在输入最后一个元素的基础上不断构造得到输出，而这个元素会在模型的每一块中的注意力层被叠加上来自之前所有元素的一个映射的值。换句话说，它在每一块同时接受了所有之前的信息。</p>
+<p><strong>Transformer</strong>：2017 年论文《Attention Is All You Need》提出的架构，奠定了如今大模型的基础。它完全启用了注意力机制，至今也没有正规的中文译名。</p>
+<p><strong>词元（token）</strong>：输入的文字被拆分成的序列单位元素，基本可以理解成一个词或一个特殊符号。实际会有一些单独拆分的情况，比如 <code>ist</code> 作为后缀却通常是一个独立的词元。</p>
+<p><strong>嵌入（embedding）</strong>：把每个词元映射成一组数（一个词向量）的过程。这个映射基本上可以理解为写死的规则。</p>
+<p><strong>位置编码（positional encoding）</strong>：因为 attention 本身不具有方向性，需要让处理的信息本身包含一部分位置特征，这个处理过程称为位置编码。</p>
+<p><strong>编码器（encoder）</strong>：Transformer 架构中负责将输入转化成一个处理过的中间量的部分。</p>
+<p><strong>解码器（decoder）</strong>：Transformer 架构中负责使用编码器产生的中间量和已经输出的内容，继续输出之后内容的部分。</p>
+<p><strong>前馈神经网络（Feedforward Neural Network，简称FFN）</strong>：Transformer 中的一个全连接层。从直觉上讲，网络不能只叠加已有的信息，也需要让现有的词向量向目标的词向量做转变，所以需要有这样的一层。</p>
+<p><strong>预训练（pre-training）</strong>：在领域数据上进行大规模训练，让模型学会这个领域基本的知识。对于语言模型，预训练的目标就是预测下一个字应该是什么。</p>
+<p><strong>后训练（post-training）</strong>：在预训练之后，对特定任务进行少量架构调整并进行专业化的训练。</p>
+<p><strong>少样本学习（few-shot learning）</strong>：不进行后训练，直接在输入中给模型举几个该问题该如何回答的例子，模型也能实现很好的效果。这种能力提升也因为模型规模的扩大和预训练更多语料的输入。</p>
+<p><strong>缩放定律（scaling law）</strong>：模型能力随规模扩大和预训练语料增加而提升的规律。</p>
+<p><strong>上下文（大模型上下文，context）</strong>：模型的全部输入。日常使用的对话功能，就是每次程序把所有历史记录统统放到上下文中，模型针对这些文字预测概率。</p>
+<p><strong>上下文学习（in-context learning）</strong>：根据上下文中的案例学习如何回答问题的能力。</p>
+<p><strong>思维链（chain-of-thought）</strong>：让模型学会输出思考过程的技术。这样它看着之前的思考痕迹，就有机会识别出其中的错误，并获取一个相对稳定的输出。</p>
+<p><strong>智能体（agent）</strong>：让大模型与周围产生交互、实现实际功能的概念。具体来说，可以让大模型的输出满足一定格式，通过程序解析找到大模型希望执行的指令，放到环境中执行，得到结果后继续放到上下文中反馈给模型。</p>
+      </article>
+
+      <nav class="pager" aria-label="章节导航">
+        <a class="pager__link" href="appendix-b.html"><span class="pager__label">上一页</span><span class="pager__title">← 附录 B：CS 自学指北</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="assets/site.js?v=20261205-1" defer></script>
+</body>
+</html>

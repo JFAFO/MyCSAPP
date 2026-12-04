@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <g stroke="#e8e4d9" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="80" y1="120" x2="450" y2="120"/>
+    <path d="M 80 240 H 292 A 8 8 0 0 1 308 240 H 450"/>
+    <line x1="300" y1="500" x2="300" y2="450"/>
+
+    <!-- S0 到下方与门 -->
+    <path d="M 300 470 H 220 V 270 H 292 A 8 8 0 0 1 308 270 H 450"/>
+    <circle cx="300" cy="470" r="5.5" fill="#e8e4d9"/>
+
+    <!-- 非门输出到上方与门 -->
+    <path d="M 300 374 V 150 H 450"/>
+
+    <!-- 与门输出到或门，或门到 Y -->
+    <path d="M 560 130 H 620 V 180 H 688"/>
+    <path d="M 560 250 H 620 V 220 H 688"/>
+    <line x1="780" y1="200" x2="880" y2="200"/>
+  </g>
+
+  <path d="M 450 80 H 510 A 50 50 0 0 1 510 180 H 450 Z" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5"/>
+  <path d="M 450 200 H 510 A 50 50 0 0 1 510 300 H 450 Z" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5"/>
+  <!-- 或门：上下各走一段直线，再由圆弧收向尖端 -->
+  <path d="M 680 150 H 700 A 89 89 0 0 1 780 200 A 89 89 0 0 1 700 250 H 680 Q 700 200 680 150 Z" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5"/>
+  <path d="M 260 450 L 300 390 L 340 450 Z" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="300" cy="382" r="8" fill="#24282d" stroke="#e8e4d9" stroke-width="3.5"/>
+
+  <g font-size="24" fill="#e8e4d9">
+    <text x="60" y="128" text-anchor="end">I0</text>
+    <text x="60" y="248" text-anchor="end">I1</text>
+    <text x="300" y="525" text-anchor="middle">S0</text>
+    <text x="900" y="208">Y</text>
+  </g>
+</svg>

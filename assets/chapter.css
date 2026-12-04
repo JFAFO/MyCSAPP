@@ -1,0 +1,411 @@
+/* 正文阅读页：Rust Book 式布局（左栏 300px，正文 750px，无右侧目录） */
+
+.reading {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  min-height: 100svh;
+}
+
+/* ---------- 左栏 ---------- */
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  padding: 26px 22px 32px;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 0 var(--radius-block) var(--radius-block) 0;
+}
+
+.sidebar__book {
+  display: block;
+  margin-bottom: 30px;
+}
+
+.sidebar__name {
+  display: block;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.sidebar__toggle {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-item);
+  background: var(--surface-2);
+  font-size: 14px;
+}
+
+.sidebar__drawer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sidebar__nav {
+  flex: 1;
+}
+
+.toc {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc > li + li {
+  margin-top: 2px;
+}
+
+.toc__link {
+  display: block;
+  padding: 7px 10px;
+  border-radius: var(--radius-item);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.toc__link:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.toc__link.is-active {
+  background: var(--surface-2);
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.toc__sub {
+  margin: 2px 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.toc__sub .toc__link {
+  padding-left: 24px;
+  font-size: 14px;
+}
+
+.sidebar__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 28px;
+  padding-top: 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sidebar__foot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sidebar__foot a:hover {
+  color: var(--accent);
+}
+
+.sidebar__foot .theme-toggle {
+  color: var(--ink);
+}
+
+/* ---------- 正文 ---------- */
+.main {
+  min-width: 0;
+  padding: clamp(28px, 4.5vw, 56px) var(--page-pad) 96px;
+}
+
+/* 开篇两块内容轻微入场，阅读页其余部分保持静止 */
+@keyframes read-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.prose {
+  max-width: 750px;
+  margin: 0 auto;
+  font-size: calc(var(--prose-size) * var(--reading-zoom));
+}
+
+.prose h1 {
+  margin: 0 0 30px;
+  font-size: 3em;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  animation: read-in 600ms ease both;
+}
+
+.prose h2 {
+  margin: 56px 0 18px;
+  font-size: 1.8em;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.prose h3 {
+  margin: 40px 0 14px;
+  font-size: 1.4em;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.prose p {
+  margin: 0 0 1.45em;
+  font-size: 1em;
+  line-height: 1.9;
+}
+
+
+.prose ul,
+.prose ol {
+  margin: 0 0 1.45em;
+  padding-left: 1.4em;
+}
+
+.prose li {
+  margin-bottom: 0.45em;
+  font-size: 1em;
+  line-height: 1.85;
+}
+
+.prose strong {
+  font-weight: 700;
+}
+
+.prose code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-family: var(--font-code);
+  font-size: 0.9em;
+}
+
+.prose pre {
+  margin: 28px 0;
+  padding: 20px 22px;
+  overflow-x: auto;
+  border-radius: var(--radius-block);
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-family: var(--font-code);
+  font-size: 0.875em;
+  line-height: 1.7;
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* 定义块：用整块浅色底面，不使用细线分隔 */
+.prose blockquote {
+  margin: 28px 0;
+  padding: 24px 28px;
+  border-radius: var(--radius-block);
+  background: var(--surface);
+}
+
+/* 引用套引用：内层换一种底色，区分层次 */
+.prose blockquote blockquote {
+  margin: 18px 0;
+  padding: 18px 22px;
+  background: var(--surface-2);
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.prose blockquote p {
+  font-size: 1em;
+  line-height: 1.85;
+}
+
+.prose blockquote ul {
+  margin-bottom: 0;
+}
+
+.prose blockquote img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 18px 0;
+}
+
+.prose blockquote .diagram-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .prose blockquote .diagram-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .prose blockquote .diagram-dark {
+  display: block;
+}
+
+/* 上一页 / 下一页 */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 750px;
+  margin: 80px auto 0;
+}
+
+.pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 0;
+  border-radius: var(--radius-block);
+  background: none;
+  transition: color 160ms ease;
+}
+
+.pager__link:hover {
+  color: var(--accent);
+}
+
+.pager__link--next {
+  text-align: right;
+}
+
+.pager__label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pager__title {
+  font-size: var(--step-lead);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+/* ---------- 窄屏：左栏变成顶部抽屉 ---------- */
+@media (max-width: 900px) {
+  .reading {
+    display: block;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: auto;
+    padding: 12px var(--page-pad);
+    overflow: visible;
+    border-radius: 0 0 var(--radius-block) var(--radius-block);
+  }
+
+  .sidebar__book {
+    margin-bottom: 0;
+  }
+
+  .sidebar__toggle {
+    display: inline-flex;
+  }
+
+  .sidebar__drawer {
+    display: none;
+  }
+
+  .sidebar[data-open="true"] .sidebar__drawer {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: flex;
+    max-height: 70svh;
+    padding: 16px var(--page-pad) 20px;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: 0 0 var(--radius-block) var(--radius-block);
+  }
+
+  .sidebar[data-open="true"] .sidebar__nav {
+    flex: none;
+  }
+
+  .sidebar[data-open="true"] .sidebar__foot {
+    margin-top: 18px;
+    padding-top: 0;
+  }
+
+  .main {
+    padding-top: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .prose h1 {
+    font-size: 1.8em;
+  }
+
+  .prose p {
+    line-height: 1.85;
+  }
+
+  .prose blockquote {
+    padding: 20px 20px;
+  }
+
+  .pager {
+    grid-template-columns: 1fr;
+    margin-top: 56px;
+  }
+
+  .pager__link--next {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose h1 {
+    animation: none;
+  }
+}
+
+@media print {
+  .sidebar,
+  .pager,
+  .progress {
+    display: none;
+  }
+
+  .reading {
+    display: block;
+  }
+
+  .main {
+    padding: 0;
+  }
+
+  .prose {
+    max-width: none;
+  }
+}

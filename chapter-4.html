@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第4章 程序是怎么连接的 · MyCSAPP</title>
+  <meta name="description" content="MyCSAPP 第4章 程序是怎么连接的。">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("mycsapp-theme");
+      var theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"> <!-- taste-skill-ignore: 代码字体 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@free-fonts/zhuque-fangsong@1.0.0/zhuque-fangsong.min.css">
+  
+  <link rel="stylesheet" href="assets/site.css?v=20261205-1">
+  <link rel="stylesheet" href="assets/chapter.css?v=20261205-1">
+  <link rel="stylesheet" href="assets/book.css?v=20261205-1">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+  <div class="reading">
+    <aside class="sidebar" data-sidebar>
+      <a class="sidebar__book" href="index.html">
+        <span class="sidebar__name">MyCSAPP</span>
+      </a>
+
+      <button class="sidebar__toggle" type="button" data-toc-toggle aria-expanded="false" aria-controls="toc">
+        目录 <span aria-hidden="true">▾</span>
+      </button>
+
+      <div class="sidebar__drawer" data-drawer>
+        <nav class="sidebar__nav" id="toc" aria-label="全书目录">
+          <ul class="toc">
+            <li><a class="toc__link" href="preface.html">前言</a></li>
+            <li><a class="toc__link" href="chapter-0.html">第0章 在开始之前</a></li>
+            <li><a class="toc__link" href="chapter-1.html">第1章 程序由谁执行</a></li>
+            <li><a class="toc__link" href="chapter-2.html">第2章 程序是怎么被运行的</a></li>
+            <li><a class="toc__link" href="chapter-3.html">第3章 程序是怎么排布的</a></li>
+            <li><a class="toc__link is-active" href="chapter-4.html">第4章 程序是怎么连接的</a>
+              <ul class="toc__sub">
+                <li><a class="toc__link" href="chapter-4.html#sec-1">0x00 网络的搭建</a></li>
+                <li><a class="toc__link" href="chapter-4.html#sec-2">0x01 互联网协议</a></li>
+                <li><a class="toc__link" href="chapter-4.html#sec-3">0x02 开始上网</a></li>
+              </ul></li>
+            <li><a class="toc__link" href="chapter-5.html">第5章 安全的思考</a></li>
+            <li><a class="toc__link" href="appendix-a.html">附录 A：最后的最后</a></li>
+            <li><a class="toc__link" href="appendix-b.html">附录 B：CS 自学指北</a></li>
+            <li><a class="toc__link" href="appendix-c.html">附录 C：名词清单</a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__foot">
+          <div class="sidebar__foot-row">
+            <a href="https://github.com/JFAFO/MyCsapp" target="_blank" rel="noreferrer">GitHub</a>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换明暗主题">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.2"></circle>
+                <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+              </svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <article class="prose">
+        <h1>第4章 程序是怎么连接的</h1>
+
+<p>这一章是计算机网络有关的知识。从上一章的操作系统的角度来说，网络功能是由内核实现的一类特殊的 I/O ，但站在计算机网络本身的角度上看，这只是其体系中最边缘的一个。网络技术的核心在于如何构建连接任意两个设备的体系，并将其在物理世界中实现出来。在这里，我想讲的是和普通人日常使用最相关的部分，或者进一步的，要开发一个网站或软件需要具备的计网知识。这听上去很困难，但我们一般接触的软件层已经做了相当程度的抽象，所以只需了解基本原理即可。这里想先纠正一个观念：现在的计算机网络连接的其实不是设备与设备，而是一个进程与一个进程，某种程度上，你可以就在自己的电脑上让几个进程组成一个模拟的网络。</p>
+<h2 id="sec-1">0x00 网络的搭建</h2>
+<p>计算机网络其实源于一个非常原始的问题，即一方如何与另一方联系。如果只有两台设备，那可以简单的用光纤等物理介质让它们直接相连。但是，我们要面对的是数以亿计的设备，这就不能两两之间架设专用管线了。现代计算机网络的回答是通过专用的设备进行层层转发，直到将信息发到目标设备。此时，最核心的问题就是如何确定目标的位置和身份。</p>
+<p>一个想法是根据设备所在的地理位置起名字，比如在亚洲的设备都是 A 开头、欧洲的都是 B 开头，一步步细分确定更小的地理区域和对应的命名格式。但是，并不是所有的设备位置都是不变的，所以也需要对每台设备有独立的编号。最后，我们说过，通信的双方本质都是进程，所以还需要一个标识来确定是这台机器上的哪个进程。这三个名字被分别称为 <strong>IP 地址（Internet Protocol Address）</strong> 、<strong>MAC 地址（Media Access Control Address）</strong> 、<strong>端口（port）</strong> 。</p>
+<img class="diagram-light" src="chapter4/chapter4-1-light.svg" alt="image-20261130175144417">
+<img class="diagram-dark" src="chapter4/chapter4-1-dark.svg" alt="">
+<p>这里有几点要说明：</p>
+<ul>
+<li>
+<p>在很多书里，直接说网络内部、网络外部，让人很费解，后来发现就是上面的划分标准。</p>
+</li>
+<li>
+<p>IP 地址和端口是发送信息方提供的所有目标身份信息，但在网络内部，不同网络实现的方法不一样（无线的、有线的、各种协议），因此很难让交换机适配其中每一种。所以在这一层，设备通过 <strong>地址解析协议（Address Resolution Protocol，简称ARP）</strong> 建立 MAC 地址与 IP 地址的映射关系，进而供交换机确定目标。</p>
+<ul>
+<li>ARP 协议的具体做法就向网络中的每个设备询问对应的 MAC 地址</li>
+<li>在网络内部可以有很多通信协议，不是所有的都是需要 MAC 地址来通信的，但上面描述的是一般的情况。</li>
+</ul>
+</li>
+<li>
+<p>对于现代的移动设备，因为 IP 地址是和地理位置（也就是路由器）相关的，所以现在连入网络时，设备的 IP 地址是由交换机动态（就是每次不一样）赋予的，这个实现分配的协议称为 <strong>动态主机配置协议（Dynamic Host Configuration Protocol，简称DHCP）</strong> 。</p>
+<blockquote>
+<p>路由器就是负责空间上相近的一片区域的设备，因而它和这个网络中的其他设备的 IP 本身就会有相似特征（细节可以自行了解），寻路算法也是靠这个确定方向的。</p>
+</blockquote>
+</li>
+</ul>
+<h2 id="sec-2">0x01 互联网协议</h2>
+<p>协议，实际上就是一种规则，它告诉计算机应当如何理解接受到的信息、如何处理这些信息。而在计算机网络的实现中则是把各种协议组成了一种被称为 <strong>协议栈（protocol stack）</strong> 的结构，因为这些协议形成了一层层的依赖关系：下层的给上层的提供服务。具体而言，每一层的协议对应了一个通信主体的层次。比如最上层的协议是给进程和进程间通信指定的规则，那它就需要下层的协议保证这个数据能被正确的送给目标进程。结合之前说的，这又是一种抽象：协议只需要保证两个相同层次的主体能够正确理解即可，其他层发生了什么完全不关心。这样讲可能不是很好理解，下面会通过现在 <strong>因特网（Internet）</strong> 正在使用的协议栈具体展开讲。</p>
+<blockquote>
+<p>严格的来说，只要是实现了某种程度上的大规模设备互联，都可以称为 <strong>互联网（internet）</strong> 。而今天负责连接全球设备的、使用我们讲的这种特定设计的（也是现在主要体系的），称为 <strong>因特网</strong> 。</p>
+</blockquote>
+<p>国际标准化组织（ISO）制定了一个计算机网络通信的理论标准，称为 <strong>开放系统互连参考模型（Open Systems Interconnection，简称OSI）</strong> ，它一共由7层的协议组成（标准建议需要实现这样七层的功能，每层可能会有若干个相关协议）。而如今因特网内使用的协议栈（或者说“协议族”，不强调依赖关系了）称为 <strong>传输控制协议/网际协议（Transmission Control Protocol/Internet Protocol，简称TCP/IP）</strong> ，它将7层的结构简化成了4层：</p>
+<ul>
+<li>
+<p>应用层：是两个应用（也就是实际使用通信功能的两个进程）之间的协议，它结合 OSI 标准中的应用层、表示层和会话层。现在主流的位于这一层的协议就是 <strong>超文本传输协议（Hypertext Transfer Protocol，简称HTTP）</strong> 。</p>
+</li>
+<li>
+<p>传输层：实现端到端传输、数据分段与重组以及流量/差错控制。具体而言，就是要通过端侧的手段保证传输的质量（比如说因为硬件原因少了一个数据包，怎么补救或重传），使传输能够适配任何大小的数据（涉及将数据分块的问题），将数据能够完整地交给上层的进程。这层的主要的两个协议是 <strong>传输控制协议（Transmission Control Protocol，简称TCP）</strong> 和 <strong>用户数据报协议（User Datagram Protocol，简称UDP）</strong> 。</p>
+<blockquote>
+<p>TCP 协议会“建立连接”，简单的说就是双方在传输实际内容前会先沟通一些内容，以实现上面说的通信质量保证，以及其他功能（比如加密）。而 UDP 就没有这些保障，优先追求速度。比如在玩游戏时，有一个时间点的玩家位置信息丢失，即使重传了也没意义了，所以此时就要用 UDP 而不是 TCP 。</p>
+</blockquote>
+</li>
+<li>
+<p>网络层：这一层的任务就是要进行路由器寻路，这层的协议被称为 <strong>网际协议（Internet Protocol，简称IP）</strong> ，也就是上一节中讲的，围绕着 IP 地址构建的体系。就像之前说的，一个协议只对相同层次的对象生效，进而这个 IP 协议只对有独立 IP 地址的对象成立。具体而言，有独立 IP 地址就会被认为是网络中的一个节点，而 IP 协议考虑的也就是如何在这些个节点中寻路。</p>
+</li>
+<li>
+<p>网络接口层：解决的是两个节点之间怎么进行传输，本质上 TCP/IP 在这一层是没有定义的。</p>
+<blockquote>
+<p>从名字也能看出，TCP/IP 核心规定的就是传输层和网络层的协议。某种程度上讲，对其他协议都没有规定，只是需要适配这两个层次指定协议的规范。</p>
+<ul>
+<li>这里再补充一下关于应用层的内容：某种程度上这一层的协议是可以没有的，下层的这些已经能够实现把数据交给对应进程了。假如说口头约定了理解这串被送过来的 0-1 串的方法，就不需要协议了。但这里的协议更多是一个通用的能保持鲁棒性（robustness，也就是稳定性）的方法，比如就要解决无数不同的网站服务和若干不同的浏览器之间顺畅的沟通。</li>
+</ul>
+</blockquote>
+<p>上一章中讲述的交换机是通常在一个网络内部连接两个节点的方式，自然在其他的尺度上还有其他连接方式。交换机严格来说属于 OSI 的数据链路层，可以理解为更小尺度的两个端点（比如电脑和交换机）之间连接的协议，而更低一层的物理层则是解决每一个字节具体该如何发送的问题。这两者在 TCP/IP 中被合并成了网络接口层。</p>
+</li>
+</ul>
+<img class="diagram-light" src="chapter4/chapter4-2-light.svg" alt="网络编程【网络编程基本概念、 网络通信协议、IP 地址、 TCP 协议和UDP 协议】(一)-全面详解（学习总结---从入门到深化）-阿里云开发者社区">
+<img class="diagram-dark" src="chapter4/chapter4-2-dark.svg" alt="">
+<p>在实践上，每个协议会在数据包上增加一个自己的信息头，用来传递自己这层协议要和对方确认的信息。可以想到的是，TCP 协议头后面的数据包就只有给进程的原始数据，而 IP 协议头后面携带的数据包就包含了 TCP 头本身。每一层在处理完后，都要把自己的数据头剥离并将数据部分交给上一层。所以我们说下层的协议对当前的协议是透明的（或者直接理解为一个映射），也就是双方的这一层都不知道下层的存在，只知道我的数据会顺畅的让对方的这一层接收到。同样的，这样的一层也在为上层维系着这种透明性。</p>
+<p>计算机网络的协议族实际上是一个十分庞大复杂的体系，还有很多没有讲到的或者我也不甚了解的技术。在我看来，最核心的部分还是上一节中讲的，以一个路由器为出口的“网络”的概念，而那些网络间如何寻路、设备上如何稳定连接都是相对次要的技术细节。因为很多的技术（而且生活中实打实会接触到的）都是围绕网络这个单位展开的，比如下面这几个：</p>
+<blockquote>
+<p>这里补充一点 IP 地址的：</p>
+<ul>
+<li>IP 地址有两个编码标准，IPv4 和 IPv6 ，目前主要用前者。</li>
+<li>
+<p>标准规定了地址最大的长度，进而地址总量是有上限的。同时，部分地址码被设定成了网络内部地址，路由器收到后会看网络内部有没有使用这个地址的（没有的话就会返回找不到）。因此，这些地址在公网上也不可用了。比如有些学校的教务系统就部署在内部的 IP 上，因而只能连接内网使用</p>
+</li>
+<li>
+<p>而公网 IP ，就是在排除上述特殊的内部地址和留给各种路由器的地址，剩下可供终端设备使用的地址。</p>
+</li>
+</ul>
+</blockquote>
+<ul>
+<li>
+<p>之前提过的 DHCP 协议是路由器维护了这个网络可以使用的 IP 地址池，然后在设备接入时进行分配。同时，若没有那么多公网 IP ，可以使用 <strong>网络地址转换（Network Address Translation，简称NAT）</strong> 技术。具体而言，就是给设备分配内部地址，送到路由器的时候，路由器将 IP 地址改写为其可分配的公网 IP，然后通过改写不同的端口号区分被映射到相同公网 IP 的不同设备。</p>
+<blockquote>
+<p>正是因为 IP 地址的短缺，才会设计 IPv6 的标准，它比一开始的 IPv4 更长，容纳的设备数也能更大。</p>
+</blockquote>
+</li>
+<li>
+<p>因为有内部 IP 以及其他网络内特殊的机制，才需要有 <strong>虚拟专用网络（Virtual Private Network，简称VPN）</strong> 。它是一个位于外网的设备和内网（准确来说是内网网关）之间的通道，内网的路由器会分发给这个设备一个属于内网的 IP ，进而使这台设备拥有内网的效力。设备上所有流量都先通过通道发送到内网的路由器上，再由这个路由器决定是否需要往外部发。</p>
+<p>还有一个类似的行为：将机器的数据先发到另一台机器上，再由这台机器以自己的身份发送给目标，这被称为 <strong>代理（proxy）</strong> 。</p>
+<blockquote>
+<p>实际上，在 VPN 或代理完成连接后，我们可以通过规则来确定哪些流量要走这个特殊通道。</p>
+<p>同时，虽然我们在之前简化了网络外部的结构，但可以想到的是，路由器的上级还会有更高层次的路由设备统领更大范围的通信，并且作为边界有种种对外来流量的审计和限制。所以，VPN 这样的技术也更多的是实现这样“大型”的网络之间的联通。</p>
+</blockquote>
+</li>
+</ul>
+<h2 id="sec-3">0x02 开始上网</h2>
+<p>虽然我们在前面呈现了计算机网络极其复杂的一面，包括各种层次的协议和各级的通信设备，但大多数人对网络的直观印象还是打开浏览器、输入网址后看到的网页。下面，我们来讲一讲这个过程发生了什么。</p>
+<p>我们看到的网页本质上是由若干个文件组成的，它们一部分是特殊的计算机语言源文件，另一部分是资源文件。后者就是像图片、视频这种，而前者主要是以下三种：</p>
+<ul>
+<li><code>HTML</code> ：用来记录网页上主要的文字内容，以及各个元素（包括文本、其他资源、各种装饰纹样）之间的位置关系和来源。</li>
+<li><code>CSS</code> ：用来标识各个元素具体的样式，主要是负责装饰的元素</li>
+<li><code>JavaScript</code> ：负责定义动作与交互。</li>
+</ul>
+<p>其中前两者本质上是一种标签，告诉浏览器如何显示文件定义的内容。而 JavaScript 是一个独立的脚本语言（也就是解释型语言），它的解释器被集成在了浏览器中，因而浏览器能够正确的对交互做出反应。JavaScript 和 C、Python 一样，能够实现完整的应用功能。</p>
+<blockquote>
+<p>JavaScript 和之前出现的语言一样，是真正的编程语言，具备完整的逻辑控制、计算和数据处理能力。而 HTML 和 CSS 则分别被称为 <strong>标记语言（Markup Language）</strong> 和 <strong>样式表语言（stylesheet language）</strong> ，只是负责声明数据对象的信息和关系。</p>
+</blockquote>
+<p>这些文件，最初以文件的形式存储在服务器上，而服务器在收到请求后，将其中内容以数据流的方式发送给客户机，浏览器利用这些数据渲染出我们看到的网页。所以，服务器本质上就是在识别客户端具体需要哪个文件，然后把它发过去。具体而言，它是根据客户端提供的 <strong>统一资源定位符（Uniform Resource Locator，简称URL）</strong> 确定要发送。其结构具体如下：</p>
+<img class="diagram-light" src="chapter4/chapter4-3-light.svg" alt="iT 邦幫忙::一起幫忙解決難題，拯救IT 人的一天">
+<img class="diagram-dark" src="chapter4/chapter4-3-dark.svg" alt="">
+<ul>
+<li>
+<p>Protocol 也就是协议，这里是指应用层的协议。之前说过应用层之下就已经能够实现数据传输，但在这样的场景下，浏览器需要能够识别服务器上可能发生的各种意外诸如文件找不到了、文件被转移走了等。之前说过的 HTTP 协议就是提供了一系列的状态码来实现这点（比如有时会出现的 404 就代表请求的这个文件不存在了），同时也规定了浏览器向服务端的请求格式。这里的 HTTPS 就是在此基础之上增加了加密和认证功能。</p>
+</li>
+<li>
+<p>之后的三个通常合称为 <strong>域名（domain name）</strong> ，它本质上就是 IP 地址的别名，为了让人们不再记忆没规律的 IP 地址。浏览器会先通过 <strong>域名系统（Domain Name System，简称DNS）</strong> 和存储着域名对应 IP 地址的服务器进行通信得到对应的地址，再发送实际的请求。这里实际上还忽视了端口，理论上我们需要提供它来标定目标进程，但 HTTP 的服务约定部署在 80 端口，所以这里就被省略了。更一般的情况下的格式是 <code>...[域名]:[端口(port)]...</code> 。</p>
+<blockquote>
+<p>DNS 和域名的设计也有很丰富的内容，这里就不展开了。</p>
+</blockquote>
+</li>
+<li>
+<p>下一项虽然被称为 subfolder 子文件夹，但这并不十分准确。在服务器上，提供网页服务的软件会设定某个文件夹为这个网站的根目录，URL 中的路径即为相对于这个根目录的路径。这里的路径包括了 subfolder 和 slug ，实际上就对应了文件实际存储的相对路径。slug 在这里特指请求的文件名。所以 slug 和域名之间完全可以有更多层次的文件夹嵌套结构。</p>
+</li>
+<li>
+<p>最后的一项 parameters 也就是参数，是 HTTP 协议特定请求指令下一种传递请求参数的方式。</p>
+</li>
+</ul>
+<p>通常，我们只会手动请求一个文件，也就是网页对应的 HTML 文件，之后浏览器会自动解析其中提到的其他文件，并将它们请求过来。同时，提供网络服务的软件也会设定一个默认界面，在用户没在 URL 中指定文件路径时发送。此外，既然服务器本质上就是解析一个路径传回一个信息，那完全就可以只用这个路径标识唯一的资源，而不是呆板的只能读取对应文件并全部回传。在早期，JavaScript 这种在前端执行动作的技术不成熟的时候，请求多是需要发送新的整页内容。后来，很多功能在前端都能实现，服务器便主要用于提供各种页面上的更新信息了。</p>
+      </article>
+
+      <nav class="pager" aria-label="章节导航">
+        <a class="pager__link" href="chapter-3.html"><span class="pager__label">上一页</span><span class="pager__title">← 第3章 程序是怎么排布的</span></a>
+        <a class="pager__link pager__link--next" href="chapter-5.html"><span class="pager__label">下一页</span><span class="pager__title">第5章 安全的思考 →</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="assets/site.js?v=20261205-1" defer></script>
+</body>
+</html>

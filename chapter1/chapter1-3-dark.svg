@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e8e4d9"/>
+    </marker>
+  </defs>
+
+  <g stroke="#e8e4d9" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 80 70 H 452"/>
+    <path d="M 80 130 H 332 A 8 8 0 0 1 348 130 H 452"/>
+    <path d="M 340 70 V 295 H 452" marker-end="url(#arrow)"/>
+    <path d="M 240 130 V 355 H 452" marker-end="url(#arrow)"/>
+  </g>
+
+  <circle cx="340" cy="70" r="6" fill="#e8e4d9"/>
+  <circle cx="240" cy="130" r="6" fill="#e8e4d9"/>
+
+  <!-- 异或门 -->
+  <path d="M 438 30 C 453 70 453 130 438 170" fill="none" stroke="#e8e4d9" stroke-width="3.5"/>
+  <path d="M 452 30 C 487 50 507 75 552 100 C 507 125 487 150 452 170 C 467 130 467 70 452 30 Z"
+        fill="#24282d" stroke="#e8e4d9" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="552" y1="100" x2="790" y2="100" stroke="#e8e4d9" stroke-width="3.5"/>
+
+  <!-- 与门 -->
+  <path d="M 452 260 H 502 A 65 65 0 0 1 502 390 H 452 Z"
+        fill="#24282d" stroke="#e8e4d9" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="567" y1="325" x2="790" y2="325" stroke="#e8e4d9" stroke-width="3.5"/>
+
+  <g font-size="26" fill="#e8e4d9">
+    <text x="64" y="78" text-anchor="end">A</text>
+    <text x="64" y="138" text-anchor="end">B</text>
+    <text x="800" y="108">和 S</text>
+    <text x="800" y="333">进位 C</text>
+  </g>
+</svg>

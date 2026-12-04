@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <!-- 上排：ANSI 符号 -->
+  <g stroke="#e8e4d9" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 180 70 H 240 A 50 50 0 0 1 240 170 H 180 Z" fill="#24282d"/>
+    <line x1="120" y1="95" x2="180" y2="95"/>
+    <line x1="120" y1="145" x2="180" y2="145"/>
+    <line x1="290" y1="120" x2="320" y2="120"/>
+
+    <!-- 或门：上下各走一段直线，再由圆弧收向尖端 -->
+    <path d="M 480 70 H 500 A 115 115 0 0 1 595 120 A 115 115 0 0 1 500 170 H 480 Q 500 120 480 70 Z" fill="#24282d"/>
+    <line x1="420" y1="95" x2="488" y2="95"/>
+    <line x1="420" y1="145" x2="488" y2="145"/>
+    <line x1="595" y1="120" x2="630" y2="120"/>
+
+    <path d="M 780 80 L 860 120 L 780 160 Z" fill="#24282d"/>
+    <line x1="720" y1="120" x2="780" y2="120"/>
+    <circle cx="868" cy="120" r="8" fill="#24282d"/>
+    <line x1="876" y1="120" x2="940" y2="120"/>
+  </g>
+
+  <g font-size="26" fill="#e8e4d9">
+    <text x="100" y="103" text-anchor="end">A</text>
+    <text x="100" y="153" text-anchor="end">B</text>
+    <text x="335" y="128">Y</text>
+    <text x="400" y="103" text-anchor="end">A</text>
+    <text x="400" y="153" text-anchor="end">B</text>
+    <text x="645" y="128">Y</text>
+    <text x="700" y="128" text-anchor="end">A</text>
+    <text x="955" y="128">Y</text>
+  </g>
+
+  <g text-anchor="middle" font-size="28" fill="#e8e4d9">
+    <text x="235" y="215">与</text>
+    <text x="537" y="215">或</text>
+    <text x="820" y="215">非</text>
+  </g>
+
+  <!-- 下排：IEC 符号 -->
+  <g stroke="#e8e4d9" stroke-width="3.5" fill="none" stroke-linejoin="round">
+    <rect x="180" y="300" width="120" height="100" rx="6" fill="#24282d"/>
+    <line x1="120" y1="325" x2="180" y2="325"/>
+    <line x1="120" y1="375" x2="180" y2="375"/>
+    <line x1="300" y1="350" x2="330" y2="350"/>
+
+    <rect x="480" y="300" width="120" height="100" rx="6" fill="#24282d"/>
+    <line x1="420" y1="325" x2="480" y2="325"/>
+    <line x1="420" y1="375" x2="480" y2="375"/>
+    <line x1="600" y1="350" x2="630" y2="350"/>
+
+    <rect x="770" y="300" width="80" height="100" rx="6" fill="#24282d"/>
+    <line x1="710" y1="350" x2="770" y2="350"/>
+    <circle cx="858" cy="350" r="8" fill="#24282d"/>
+    <line x1="866" y1="350" x2="930" y2="350"/>
+  </g>
+
+  <g text-anchor="middle" font-size="30" fill="#e8e4d9" font-weight="600">
+    <text x="240" y="362">&amp;</text>
+    <text x="540" y="362">≥1</text>
+    <text x="810" y="362">1</text>
+  </g>
+
+  <g font-size="26" fill="#e8e4d9">
+    <text x="100" y="333" text-anchor="end">A</text>
+    <text x="100" y="383" text-anchor="end">B</text>
+    <text x="345" y="358">Y</text>
+    <text x="400" y="333" text-anchor="end">A</text>
+    <text x="400" y="383" text-anchor="end">B</text>
+    <text x="645" y="358">Y</text>
+    <text x="690" y="358" text-anchor="end">A</text>
+    <text x="945" y="358">Y</text>
+  </g>
+
+  <g text-anchor="middle" font-size="28" fill="#e8e4d9">
+    <text x="240" y="445">与</text>
+    <text x="540" y="445">或</text>
+    <text x="810" y="445">非</text>
+  </g>
+</svg>

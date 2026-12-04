@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" width="800" height="640" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1c1b19"/>
+    </marker>
+    <marker id="arrow-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1c1b19"/>
+    </marker>
+  </defs>
+
+  <g text-anchor="middle" font-size="20" font-weight="600" fill="#1c1b19">
+    <text x="200" y="55">OSI 参考模型</text>
+    <text x="560" y="55">TCP/IP 参考模型</text>
+  </g>
+
+  <!-- OSI 七层 -->
+  <g stroke="#1c1b19" stroke-width="3">
+    <rect x="100" y="80" width="240" height="70" fill="#f7f6f2"/>
+    <rect x="100" y="150" width="240" height="70" fill="#d9e4ee"/>
+    <rect x="100" y="220" width="240" height="70" fill="#f7f6f2"/>
+    <rect x="100" y="290" width="240" height="70" fill="#d9e4ee"/>
+    <rect x="100" y="360" width="240" height="70" fill="#f7f6f2"/>
+    <rect x="100" y="430" width="240" height="70" fill="#d9e4ee"/>
+    <rect x="100" y="500" width="240" height="70" fill="#f7f6f2"/>
+  </g>
+  <g text-anchor="middle" font-size="21" fill="#1c1b19">
+    <text x="220" y="121">应用层</text>
+    <text x="220" y="191">表示层</text>
+    <text x="220" y="261">会话层</text>
+    <text x="220" y="331">传输层</text>
+    <text x="220" y="401">网络层</text>
+    <text x="220" y="471">数据链路层</text>
+    <text x="220" y="541">物理层</text>
+  </g>
+
+  <!-- TCP/IP 四层 -->
+  <g stroke="#1c1b19" stroke-width="3">
+    <rect x="440" y="80" width="240" height="210" fill="#d9e4ee"/>
+    <rect x="440" y="290" width="240" height="70" fill="#f7f6f2"/>
+    <rect x="440" y="360" width="240" height="70" fill="#d9e4ee"/>
+    <rect x="440" y="430" width="240" height="140" fill="#f7f6f2"/>
+  </g>
+  <g text-anchor="middle" font-size="21" fill="#1c1b19">
+    <text x="560" y="191">应用层</text>
+    <text x="560" y="331">传输层</text>
+    <text x="560" y="401">网络层</text>
+    <text x="560" y="506">网络接口层</text>
+  </g>
+
+  <!-- 层间映射：仅从左向右，短连接 -->
+  <g stroke="#1c1b19" stroke-width="3" fill="none">
+    <line x1="340" y1="115" x2="380" y2="115"/>
+    <line x1="340" y1="185" x2="440" y2="185" marker-end="url(#arrow-s)"/>
+    <line x1="340" y1="255" x2="380" y2="255"/>
+    <line x1="380" y1="115" x2="380" y2="255"/>
+
+    <line x1="340" y1="325" x2="440" y2="325" marker-end="url(#arrow-s)"/>
+    <line x1="340" y1="395" x2="440" y2="395" marker-end="url(#arrow-s)"/>
+
+    <line x1="340" y1="465" x2="380" y2="465"/>
+    <line x1="340" y1="535" x2="380" y2="535"/>
+    <line x1="380" y1="465" x2="380" y2="535"/>
+    <line x1="380" y1="500" x2="440" y2="500" marker-end="url(#arrow-s)"/>
+  </g>
+  <circle cx="380" cy="185" r="4.5" fill="#1c1b19"/>
+  <circle cx="380" cy="500" r="4.5" fill="#1c1b19"/>
+
+</svg>

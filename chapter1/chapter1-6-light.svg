@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" width="1100" height="720" font-family="PingFang SC, Hiragino Sans GB, Noto Sans SC, Microsoft YaHei, sans-serif">
+  <g stroke="#1c1b19" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 输入 -->
+    <path d="M 60 150 H 272 A 8 8 0 0 1 288 150 H 300"/>
+    <path d="M 60 410 H 192 A 8 8 0 0 1 208 410 H 300"/>
+    <path d="M 60 310 H 90 H 110 V 290 H 130 V 310 H 150 H 200"/>
+    <path d="M 200 310 V 180 H 272 A 8 8 0 0 1 288 180 H 300"/>
+    <path d="M 200 310 V 440 H 300"/>
+
+    <!-- 输入与非门输出到锁存器 -->
+    <path d="M 428 180 H 540 V 190 H 560"/>
+    <path d="M 428 440 H 540 V 410 H 560"/>
+
+    <!-- 锁存器交叉耦合 -->
+    <line x1="688" y1="210" x2="560" y2="450"/>
+    <line x1="688" y1="440" x2="560" y2="230"/>
+
+    <!-- Q / Qbar 输出：伸出锁存器虚线框外，作为输出端口 -->
+    <path d="M 688 210 H 900"/>
+    <path d="M 688 440 H 900"/>
+
+    <!-- 反馈：Qbar 走上方回 J 门，Q 走下方回 K 门（参照原图）；交叉处加跨线小弧 -->
+    <path d="M 780 440 V 218 A 8 8 0 0 1 780 202 V 80 H 280 V 210 H 300"/>
+    <path d="M 760 210 V 432 A 8 8 0 0 1 760 448 V 600 H 280 V 470 H 300"/>
+  </g>
+
+  <circle cx="700" cy="210" r="5" fill="#1c1b19"/>
+  <circle cx="700" cy="440" r="5" fill="#1c1b19"/>
+  <!-- 输出线上的反馈分叉点 -->
+  <circle cx="760" cy="210" r="5" fill="#1c1b19"/>
+  <circle cx="780" cy="440" r="5" fill="#1c1b19"/>
+
+  <!-- 输入与非门 -->
+  <path d="M 300 120 H 360 A 60 60 0 0 1 360 240 H 300 Z" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3.5"/>
+  <circle cx="428" cy="180" r="8" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3.5"/>
+  <path d="M 300 380 H 360 A 60 60 0 0 1 360 500 H 300 Z" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3.5"/>
+  <circle cx="428" cy="440" r="8" fill="#f7f6f2" stroke="#1c1b19" stroke-width="3.5"/>
+
+  <!-- 基本 SR 锁存器 -->
+  <rect x="540" y="120" width="180" height="440" rx="14" fill="none" stroke="#a9a59b" stroke-width="2.5" stroke-dasharray="7 7"/>
+  <path d="M 560 160 H 620 A 50 50 0 0 1 620 260 H 560 Z" fill="#d9e4ee" stroke="#1c1b19" stroke-width="3.5"/>
+  <circle cx="688" cy="210" r="8" fill="#d9e4ee" stroke="#1c1b19" stroke-width="3.5"/>
+  <path d="M 560 380 H 620 A 50 50 0 0 1 620 480 H 560 Z" fill="#d9e4ee" stroke="#1c1b19" stroke-width="3.5"/>
+  <circle cx="688" cy="440" r="8" fill="#d9e4ee" stroke="#1c1b19" stroke-width="3.5"/>
+  <text x="630" y="540" text-anchor="middle" font-size="18" fill="#6b6860">基本 SR 锁存器</text>
+
+  <g font-size="24" fill="#1c1b19">
+    <text x="40" y="158" text-anchor="end">J</text>
+    <text x="40" y="418" text-anchor="end">K</text>
+    <text x="40" y="318" text-anchor="end">Clk</text>
+    <text x="912" y="218">Q</text>
+    <text x="912" y="448">Q</text>
+  </g>
+  <!-- Q̄ 上方的横线，正压在字母 Q 的正上方 -->
+  <g stroke="#6b6860" stroke-width="2">
+    <line x1="914" y1="424" x2="934" y2="424"/>
+  </g>
+  <g font-size="20" fill="#6b6860">
+    <text x="456" y="170" text-anchor="middle">S</text>
+    <text x="456" y="430" text-anchor="middle">R</text>
+  </g>
+  <!-- S̄、R̄ 上方的横线，正压在字母的正上方 -->
+  <g stroke="#6b6860" stroke-width="2">
+    <line x1="449" y1="150" x2="463" y2="150"/>
+    <line x1="449" y1="410" x2="463" y2="410"/>
+  </g>
+</svg>

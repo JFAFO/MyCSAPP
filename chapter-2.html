@@ -223,26 +223,26 @@
 <ul>
 <li>
 <p><code>mov</code> ：把 <code>src</code> 位置的值放到 <code>dst</code> 处</p>
-<p><code>assembly
-mov rax 10</code></p>
+<pre><code class="language-assembly">mov rax 10
+</code></pre>
 </li>
 <li>
 <p><code>lea</code> ：也就是 Load Effective Address ，将第二个操作数当作数值放到第一个的位置，也就是取地址。</p>
-<p><code>assembly
-mov rax, [rbx]</code></p>
+<pre><code class="language-assembly">mov rax, [rbx]
+</code></pre>
 <blockquote>
 <p>没办法，这里必须要再介绍一种操作数了。<code>[]</code> 符号代表讲这个地址上存储的数值取出来作为指令的参数输入。这与对汇编指令的解析是两个层次：指令接收的是参数，并在大多数情况下将输入作为地址处理。但有的时候，操作数需要被解析才能作为输入，也就是这种情况。这个解析操作数的过程，对应了第一章提到的 CPU 执行周期中的间址周期。</p>
 </blockquote>
 </li>
 <li>
 <p><code>pop</code> ：用来从栈中弹出一个值，放到指定位置。也就是集成了从 <code>rsp</code> 取值和将 <code>rsp</code> 减8（对应 64 位）两个操作。</p>
-<p><code>assembly
-pop rbx(是dst)</code></p>
+<pre><code class="language-assembly">pop rbx(是dst)
+</code></pre>
 </li>
 <li>
 <p><code>push</code> ：用来向栈中压入一个值，也就是集成了将 <code>rsp</code> 加8和向 <code>rsp</code> 中放入值两个操作。</p>
-<p><code>assembly
-push rbx(是src)</code></p>
+<pre><code class="language-assembly">push rbx(是src)
+</code></pre>
 </li>
 </ul>
 <h3 id="sec-4">0x01 运算操作</h3>
